@@ -3,3 +3,34 @@
 Notes and labs for the COMP 115 course at Capilano University.  Most of this material is based on [*Think Python*, 3rd edition](https://greenteapress.com/wp/think-python-3rd-edition), by Allen B. Downey, which he has generously released under the [MIT](https://mit-license.org/) and [Creative Commons](https://creativecommons.org/licenses/by-nc-sa/4.0/) licences.  Modifications by Andrew Hamilton are also released under the [MIT](https://mit-license.org/) and [Creative Commons](https://creativecommons.org/licenses/by-nc-sa/4.0/) licences.
 
 
+
+## Course website
+
+The course website is written in Markdown in the `book/` folder and built with [Jupyter Book 2](https://jupyterbook.org) (MyST Markdown). Each lesson and lab is a page whose code cells students can run in the browser: Python runs on the student's computer through [JupyterLite](https://jupyterlite.readthedocs.io) and [Pyodide](https://pyodide.org), so the site is a static site on GitHub Pages with no server.
+
+* `book/myst.yml` sets the site title and the table of contents.
+* `book/index.md` is the home page.
+* `book/lessons/*.md` and `book/labs/*.md` are the pages. Prose is ordinary Markdown; a cell students can run is written as
+
+  ````
+  ```{code-cell}
+  print('Hello')
+  ```
+  ````
+
+To regenerate the pages from the student workbooks (the solutions are not used):
+
+```
+pip install jupytext nbformat
+python workflow/notebooks_to_myst.py
+```
+
+To preview the site locally:
+
+```
+pip install "jupyter-book>=2.2,<3"
+cd book
+jupyter-book start      # live preview at http://localhost:3000
+```
+
+The GitHub Actions workflow `.github/workflows/deploy-book.yml` builds the site and publishes it to GitHub Pages on every push to `main` that changes `book/`. It needs **Settings → Pages → Source: GitHub Actions**.
