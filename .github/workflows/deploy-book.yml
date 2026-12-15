@@ -39,6 +39,10 @@ jobs:
           # the site is served from https://<owner>.github.io/<repo>/
           BASE_URL: /${{ github.event.repository.name }}
         run: jupyter-book build --html
+      - name: Add the editable-cells script to every page
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
+        run: python workflow/add_site_scripts.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: book/_build/html
