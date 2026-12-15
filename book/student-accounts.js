@@ -20,7 +20,7 @@
   // ---- Configuration: public values, safe to commit -----------------------
   var CONFIG = {
     endpoint: 'https://tor.cloud.appwrite.io/v1', // Toronto region
-    project: '',                                   // Appwrite project ID
+    project: '6b20c7a600122733d69b',                                   // Appwrite project ID
     database: 'comp115',
     table: 'progress'
   };
