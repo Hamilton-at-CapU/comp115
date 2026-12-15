@@ -19,7 +19,7 @@ Students can sign in on the course website, and the code they edit in each cell 
 ## One-time setup
 
 1. **Create an Appwrite Cloud account and project** at [cloud.appwrite.io](https://cloud.appwrite.io). When it asks for a region, choose **Toronto** (see *Privacy* below). Note the **Project ID** on the project's Overview page.
-2. **Add the website as a platform**, so Appwrite accepts requests from it: Overview → **Add platform** → **Web**, hostname `hamilton-at-capu.github.io`. Add `localhost` too if you preview the site on your computer.
+2. **Add the website as a platform**, so Appwrite accepts requests from it: Overview → **Add platform** → **Web**, hostname `comp115.ca`. Add `localhost` too if you preview the site on your computer.
 3. **Create an API key** for the setup script: Overview → **API keys** → **Create API key**, with the scopes `databases.read`, `databases.write`, `tables.read`, `tables.write`, `columns.read`, `columns.write`. Give it an expiry of a day; it is only needed once.
 4. **Run the setup script** on your computer, from the repository root (Node 18 or later):
 

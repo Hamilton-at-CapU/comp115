@@ -35,4 +35,4 @@ jupyter-book start      # live preview at http://localhost:3000
 
 `book/editable-cells.js` makes the code cells editable (the theme shows them read-only) and blocks pasting and drag-and-drop into them (set `BLOCK_PASTE = false` at the top of that file to allow pasting), and `book/student-accounts.js` lets students sign in and saves their edited code (see [STUDENT_ACCOUNTS.md](STUDENT_ACCOUNTS.md) for the Appwrite setup); `workflow/add_site_scripts.py` adds both to every page after the build.
 
-The GitHub Actions workflow `.github/workflows/deploy-book.yml` builds the site and publishes it to GitHub Pages on every push to `main` that changes `book/`. It needs **Settings → Pages → Source: GitHub Actions**.
+The GitHub Actions workflow `.github/workflows/deploy-book.yml` builds the site and publishes it to GitHub Pages on every push to `main` that changes `book/`. It needs **Settings → Pages → Source: GitHub Actions**, and **Custom domain: comp115.ca** (the site is built for the root of that domain; `hamilton-at-capu.github.io/comp115/` redirects there).
