@@ -7,17 +7,47 @@ kernelspec:
 
 # Lab: Trip Planner
 
++++
+
+**Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser.
+
 ```{code-cell}
-# Run this cell first. It sets up Python in your browser.
+:tags: [hide-input]
+
+# Sets up Python to run in your browser. It does nothing in Colab or Jupyter.
 import sys
 if sys.platform == 'emscripten':
     import builtins
+
+    # input() can't pause the browser to wait for typing
     def input(prompt=''):
         print(prompt, end='')
         raise RuntimeError("input() can't wait for typing on the course website. "
                            "Open this page in Colab to try it, or use a value instead, "
                            "for example: name = 'Arthur'")
     builtins.input = input
+
+    # cut off very long output, which would freeze the page
+    class LimitedOutput:
+        def __init__(self, stream, limit=20000):
+            self.stream, self.limit, self.used = stream, limit, 0
+        def write(self, text):
+            if self.used < self.limit:
+                self.stream.write(text[:self.limit - self.used])
+                if self.used + len(text) >= self.limit:
+                    self.stream.write('\n... (output cut off: too long to show here)\n')
+            self.used += len(text)
+            return len(text)
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+
+    def limit_output(*args):
+        for name in ['stdout', 'stderr']:
+            stream = getattr(sys, name)
+            if isinstance(stream, LimitedOutput):
+                stream = stream.stream
+            setattr(sys, name, LimitedOutput(stream))
+    get_ipython().events.register('pre_run_cell', limit_output)
     print('Python is ready.')
 ```
 

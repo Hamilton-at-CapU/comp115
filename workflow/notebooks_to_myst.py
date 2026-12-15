@@ -76,35 +76,64 @@ def convert_cell(cell):
     return cell
 
 
-def setup_cell(nb):
-    """A first cell that prepares Python in the browser; it does nothing in Colab."""
+SETUP_CODE = """\
+# Sets up Python to run in your browser. It does nothing in Colab or Jupyter.
+import sys
+if sys.platform == 'emscripten':
+{install}    import builtins
+
+    # input() can't pause the browser to wait for typing
+    def input(prompt=''):
+        print(prompt, end='')
+        raise RuntimeError("input() can't wait for typing on the course website. "
+                           "Open this page in Colab to try it, or use a value instead, "
+                           "for example: name = 'Arthur'")
+    builtins.input = input
+
+    # cut off very long output, which would freeze the page
+    class LimitedOutput:
+        def __init__(self, stream, limit=20000):
+            self.stream, self.limit, self.used = stream, limit, 0
+        def write(self, text):
+            if self.used < self.limit:
+                self.stream.write(text[:self.limit - self.used])
+                if self.used + len(text) >= self.limit:
+                    self.stream.write('\\n... (output cut off: too long to show here)\\n')
+            self.used += len(text)
+            return len(text)
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+
+    def limit_output(*args):
+        for name in ['stdout', 'stderr']:
+            stream = getattr(sys, name)
+            if isinstance(stream, LimitedOutput):
+                stream = stream.stream
+            setattr(sys, name, LimitedOutput(stream))
+    get_ipython().events.register('pre_run_cell', limit_output)
+    print('Python is ready.')
+"""
+
+
+def setup_cells(nb):
+    """A note and a first cell that prepare Python in the browser."""
     code = "\n".join(c.source for c in nb.cells if c.cell_type == "code")
-    lines = [
-        "# Run this cell first. It sets up Python in your browser.",
-        "import sys",
-        "if sys.platform == 'emscripten':",
-    ]
-    if "diagram" in code or "matplotlib" in code:
-        lines.append("    %pip install -q matplotlib")
-    lines.append("    import builtins")
-    lines += [
-        "    def input(prompt=''):",
-        "        print(prompt, end='')",
-        "        raise RuntimeError(\"input() can't wait for typing on the course website. \"",
-        "                           \"Open this page in Colab to try it, or use a value instead, \"",
-        "                           \"for example: name = 'Arthur'\")",
-        "    builtins.input = input",
-        "    print('Python is ready.')",
-    ]
-    cell = nbformat.v4.new_code_cell("\n".join(lines))
-    return cell
+    needs_matplotlib = "diagram" in code or "matplotlib" in code
+    install = "    %pip install -q matplotlib\n" if needs_matplotlib else ""
+    note = nbformat.v4.new_markdown_cell(
+        "**Start here:** press the power button ⏻ at the top of the page, "
+        "then run the cell below (▶) to set up Python in your browser."
+    )
+    cell = nbformat.v4.new_code_cell(SETUP_CODE.format(install=install).rstrip("\n"))
+    cell.metadata = {"tags": ["hide-input"]}
+    return [note, cell]
 
 
 def convert(src: Path, dst: Path):
     nb = nbformat.read(src, as_version=4)
     nb.cells = [c for c in (convert_cell(c) for c in nb.cells) if c is not None]
-    # put the setup cell right after the title cell
-    nb.cells.insert(1, setup_cell(nb))
+    # put the setup cells right after the title cell
+    nb.cells[1:1] = setup_cells(nb)
     nb.metadata = {
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
         "jupytext": {"notebook_metadata_filter": "kernelspec", "cell_metadata_filter": "tags"},
