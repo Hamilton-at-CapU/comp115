@@ -39,7 +39,7 @@ jobs:
           # the site is served from https://<owner>.github.io/<repo>/
           BASE_URL: /${{ github.event.repository.name }}
         run: jupyter-book build --html
-      - name: Add the editable-cells script to every page
+      - name: Add the site scripts (editable cells, student accounts) to every page
         env:
           BASE_URL: /${{ github.event.repository.name }}
         run: python workflow/add_site_scripts.py
