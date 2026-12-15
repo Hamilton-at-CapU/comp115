@@ -1,8 +1,10 @@
 """Add the site's own scripts to every page of the built site.
 
-The scripts are book/editable-cells.js (editable code cells) and
+The scripts are book/editable-cells.js (editable code cells),
 book/student-accounts.js (sign-in and saved work, which loads the Appwrite
-SDK from book/vendor/ when it needs it).
+SDK from book/vendor/ when it needs it) and book/keystroke-recorder.js
+(records typing on the lab pages). It also copies the instructor's page
+book/keystroke-replay.html, which gets none of the scripts.
 
 Run after `jupyter-book build --html`, from the repository root:
 
@@ -18,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "book" / "_build" / "html"
-SCRIPTS = ["editable-cells.js", "student-accounts.js"]  # in this order
+SCRIPTS = ["editable-cells.js", "student-accounts.js", "keystroke-recorder.js"]  # in this order
+PAGES = ["keystroke-replay.html"]  # copied as they are, after the others
 FOLDERS = ["vendor"]
 
 
@@ -36,6 +39,8 @@ def main():
             continue
         page.write_text(text.replace("</head>", tags + "</head>", 1))
         count += 1
+    for extra in PAGES:
+        shutil.copy(ROOT / "book" / extra, HTML / extra)
     print(f"added {', '.join(SCRIPTS)} to {count} pages")
 
 

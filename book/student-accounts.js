@@ -302,6 +302,8 @@
 
   async function signOut() {
     await saveNow();
+    // keystroke-recorder.js: save the last of the lab recording while signed in
+    if (window.COMP115Recorder) { try { await window.COMP115Recorder.flush(); } catch (e) { /* best effort */ } }
     var id = user && user.$id;
     try { await cloud.account.deleteSession({ sessionId: 'current' }); } catch (e) { /* already gone */ }
     user = null;
@@ -441,6 +443,9 @@
       p.appendChild(el('h3', { text: user.name || 'Your account' }));
       p.appendChild(el('p', { text: user.email }));
       p.appendChild(el('p', { text: 'Your edited code is saved as you type and comes back when you return, on any computer.' }));
+      if (window.COMP115Recorder && window.COMP115Recorder.recordsThisPage()) {
+        p.appendChild(el('p', { text: window.COMP115Recorder.NOTICE }));
+      }
       p.appendChild(el('button', { 'class': 'c115-secondary', type: 'button', text: 'Reset this page’s code', onclick: function () {
         resetPage();
         ui.message = 'This page’s code is back to the original.';
@@ -517,6 +522,16 @@
     .observe(document.documentElement, { childList: true, subtree: true });
   setInterval(tick, 500);
   tick();
+
+  // For keystroke-recorder.js, which records typing on lab pages.
+  window.COMP115Accounts = {
+    config: CONFIG,
+    user: function () { return user; },
+    cloud: function () { return cloud; },
+    page: function () { return pageKey || currentPage(); },
+    cells: cells,
+    codeText: codeText
+  };
 
   if (CONFIG.project) {
     var startUi = function () { buildUi(); render(); };
