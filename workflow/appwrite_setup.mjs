@@ -53,23 +53,41 @@ async function call(method, path, body) {
   return data;
 }
 
+// True if a GET of path finds something, false if it is not there.
+async function exists(path) {
+  const res = await fetch(endpoint + path, {
+    headers: { 'X-Appwrite-Project': project, 'X-Appwrite-Key': key },
+  });
+  if (res.status === 404) return false;
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(`GET ${path}: ${res.status} ${data.message || ''}`);
+  }
+  return true;
+}
+
+// Look first, then create: Appwrite checks plan limits (such as the free
+// plan's one database) before it notices that the thing already exists.
+async function ensure(label, path, body) {
+  const there = await exists(`${path}/${body.databaseId || body.tableId || body.teamId}`);
+  await step(label, () => (there ? null : call('POST', path, body)));
+}
+
 async function step(label, fn) {
   const made = await fn();
   console.log(`${made ? 'created' : 'exists '}  ${label}`);
 }
 
-await step(`database "${DATABASE}"`, () =>
-  call('POST', '/tablesdb', { databaseId: DATABASE, name: 'COMP 115' }));
+await ensure(`database "${DATABASE}"`, '/tablesdb', { databaseId: DATABASE, name: 'COMP 115' });
 
 // Signed-in students may add rows; each row can be read and changed only by
 // the student who made it (row security).
-await step(`table "${TABLE}"`, () =>
-  call('POST', `/tablesdb/${DATABASE}/tables`, {
+await ensure(`table "${TABLE}"`, `/tablesdb/${DATABASE}/tables`, {
     tableId: TABLE,
     name: 'Saved work',
     permissions: ['create("users")'],
     rowSecurity: true,
-  }));
+  });
 
 await step('column "page"', () =>
   call('POST', `/tablesdb/${DATABASE}/tables/${TABLE}/columns/varchar`, { key: 'page', size: 255, required: true }));
@@ -79,19 +97,17 @@ await step('column "cells"', () =>
 
 // ---- Keystroke recordings of the lab pages (book/keystroke-recorder.js) ----
 
-await step(`team "${TEAM}"`, () =>
-  call('POST', '/teams', { teamId: TEAM, name: 'COMP 115 instructors' }));
+await ensure(`team "${TEAM}"`, '/teams', { teamId: TEAM, name: 'COMP 115 instructors' });
 
 // Signed-in students may add rows; each row can be read and changed by the
 // student who made it (row security), and every row can be read by the
 // instructors team (table permission). Students cannot delete their rows.
-await step(`table "${KEYSTROKES}"`, () =>
-  call('POST', `/tablesdb/${DATABASE}/tables`, {
+await ensure(`table "${KEYSTROKES}"`, `/tablesdb/${DATABASE}/tables`, {
     tableId: KEYSTROKES,
     name: 'Lab keystrokes',
     permissions: ['create("users")', `read("team:${TEAM}")`],
     rowSecurity: true,
-  }));
+  });
 
 const ksColumns = [
   ['student', 'varchar', { size: 36 }],
