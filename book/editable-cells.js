@@ -7,11 +7,17 @@
  *
  * It is added to every page by the build (see .github/workflows/deploy-book.yml).
  * Shift+Enter in a cell runs it.
+ *
+ * Students type their code: pasting and dropping text into a cell are blocked.
+ * This is a speed bump, not real protection (the browser's developer tools get
+ * around it). Set BLOCK_PASTE to false to allow pasting again.
  */
 (function () {
   'use strict';
 
   var RUN_SELECTOR = 'button[aria-label="Run cell"]';
+  var BLOCK_PASTE = true;
+  var PASTE_MESSAGE = 'Pasting is turned off in code cells. Type your code.';
 
   // The theme keeps each cell (an object with `source` and `execute()`) in
   // React state. Find it by walking up from the cell's Run button.
@@ -82,6 +88,7 @@
     pre.style.cursor = 'text';
     pre.title = 'You can edit this code. Shift+Enter runs it.';
     target.addEventListener('input', function () { pre.dataset.edited = '1'; });
+    if (BLOCK_PASTE) blockPaste(target);
     target.addEventListener('keydown', function (event) {
       if (event.key === 'Tab') {
         event.preventDefault();
@@ -92,6 +99,46 @@
         if (button) button.click();
       }
     });
+  }
+
+  // Block every way of inserting text other than typing: paste (keyboard,
+  // menu, middle click), drag-and-drop, and the browser's beforeinput events
+  // for both, which also cover paste buttons on phone keyboards.
+  function blockPaste(target) {
+    function stop(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.type !== 'dragover' && event.type !== 'dragenter') showNotice(target);
+    }
+    ['paste', 'drop', 'dragover', 'dragenter'].forEach(function (type) {
+      target.addEventListener(type, stop, true);
+    });
+    target.addEventListener('beforeinput', function (event) {
+      var type = event.inputType || '';
+      if (type === 'insertFromPaste' || type === 'insertFromPasteAsQuotation' ||
+          type === 'insertFromDrop') {
+        stop(event);
+      }
+    }, true);
+  }
+
+  var noticeTimer = null;
+  function showNotice(target) {
+    var note = document.getElementById('comp115-paste-notice');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'comp115-paste-notice';
+      note.setAttribute('role', 'status');
+      note.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);' +
+        'background:#b91c1c;color:#fff;padding:8px 14px;border-radius:6px;' +
+        'font:14px/1.4 system-ui,sans-serif;z-index:10000;box-shadow:0 2px 8px rgba(0,0,0,.3);' +
+        'pointer-events:none;';
+      document.body.appendChild(note);
+    }
+    note.textContent = PASTE_MESSAGE;
+    note.style.display = 'block';
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { note.style.display = 'none'; }, 2500);
   }
 
   function runButtonFor(pre) {
