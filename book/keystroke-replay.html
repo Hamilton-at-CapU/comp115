@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>COMP 115 · Lab typing replay</title>
+<link rel="icon" href="favicon.svg">
+<style>
+  :root { --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f9fafb; --accent:#2563eb; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--fg); background:var(--soft); }
+  header { background:var(--bg); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  header .who { margin-left:auto; color:var(--muted); font-size:13px; }
+  main { padding:16px 20px; max-width:1200px; margin:0 auto; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  label { font-size:12px; color:var(--muted); display:block; margin-bottom:3px; }
+  select, input, button { font:inherit; }
+  select, input[type=email], input[type=password] { padding:6px 8px; border:1px solid #d1d5db; border-radius:6px; background:#fff; min-width:220px; }
+  button { padding:6px 12px; border:1px solid #d1d5db; border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+  .msg { color:var(--bad); margin-top:8px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .stat { background:var(--soft); border-radius:8px; padding:8px 10px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; color:var(--muted); }
+  .flag { color:var(--warn); }
+  .controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .controls input[type=range] { flex:1; min-width:240px; }
+  .now { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; min-height:1.4em; margin-top:6px; }
+  .cells { display:grid; gap:10px; }
+  .cell h3 { margin:0 0 4px; font-size:12px; color:var(--muted); font-weight:600; }
+  .cell pre { margin:0; padding:10px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:6px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre-wrap; word-break:break-word; min-height:2.2em; }
+  .cell.current pre { border-color:var(--accent); box-shadow:0 0 0 2px #bfdbfe; }
+  mark { background:#bbf7d0; }
+  mark.big { background:#fde68a; }
+  .caret { border-left:2px solid var(--accent); margin-left:-1px; }
+  .events { max-height:220px; overflow:auto; font-size:12.5px; }
+  .events a { color:var(--accent); cursor:pointer; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); font-size:13px; vertical-align:top; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lab typing replay</h1>
+  <div class="who" id="who"></div>
+  <button id="signout" class="hidden">Sign out</button>
+</header>
+<main>
+  <div class="card hidden" id="login">
+    <p>Sign in with the course-site account that is in the <b>instructors</b> team.</p>
+    <form id="loginForm" class="row">
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+      <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div class="card hidden" id="pick">
+    <div class="row">
+      <div><label for="lab">Lab</label><select id="lab"></select></div>
+      <div><label for="student">Student</label><select id="student"></select></div>
+      <button id="refresh" type="button">Reload list</button>
+    </div>
+    <div class="msg" id="pickMsg"></div>
+  </div>
+
+  <div id="view" class="hidden">
+    <div class="card">
+      <div class="stats" id="stats"></div>
+      <div id="bigList"></div>
+    </div>
+    <div class="card">
+      <div class="controls">
+        <button id="play" class="primary" type="button">▶ Play</button>
+        <button id="back" type="button" title="Previous change">◀</button>
+        <button id="fwd" type="button" title="Next change">▶</button>
+        <input id="slider" type="range" min="0" max="0" value="0" aria-label="Position in the recording">
+        <label style="margin:0">Speed
+          <select id="speed">
+            <option value="1">1×</option><option value="2">2×</option><option value="5" selected>5×</option>
+            <option value="20">20×</option><option value="100">100×</option>
+          </select>
+        </label>
+        <label style="margin:0"><input id="skip" type="checkbox" checked> Skip pauses</label>
+      </div>
+      <div class="now" id="now"></div>
+    </div>
+    <div class="cells" id="cells"></div>
+    <div class="card" style="margin-top:14px">
+      <b>Visits</b>
+      <div class="events" id="visits"></div>
+    </div>
+  </div>
+</main>
+
+<script src="vendor/appwrite.js"></script>
+<script>
+(async function () {
+  'use strict';
+  var TABLE = 'keystrokes';
+  var BIG = 30;          // an insertion of this many characters at once is flagged
+  var IDLE = 60000;      // gaps longer than this don't count as working time
+  var PAUSE = 1500;      // "Skip pauses" shortens any gap to this
+
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id, on) { $(id).classList.toggle('hidden', !on); }
+
+  // The project settings live in student-accounts.js; read them from there.
+  var CONFIG = { database: 'comp115' };
+  try {
+    var src = await (await fetch('student-accounts.js')).text();
+    CONFIG.endpoint = (src.match(/endpoint: '([^']*)'/) || [])[1];
+    CONFIG.project = (src.match(/project: '([^']*)'/) || [])[1];
+    CONFIG.database = (src.match(/database: '([^']*)'/) || [])[1] || CONFIG.database;
+  } catch (e) { /* shown below */ }
+  if (!CONFIG.project) {
+    show('login', true);
+    $('loginMsg').textContent = 'No Appwrite project ID in student-accounts.js.';
+    return;
+  }
+
+  var A = window.Appwrite;
+  var client = new A.Client().setEndpoint(CONFIG.endpoint).setProject(CONFIG.project);
+  var account = new A.Account(client);
+  var tables = new A.TablesDB(client);
+  var Query = A.Query;
+  var me = null;
+  var meta = [];   // every row, without its data
+  var loaded = null;
+
+  async function start() {
+    try { me = await account.get(); } catch (e) { me = null; }
+    $('who').textContent = me ? (me.name || '') + ' · ' + me.email : '';
+    show('signout', !!me);
+    show('login', !me);
+    show('pick', !!me);
+    if (me) await loadList();
+  }
+
+  $('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    $('loginMsg').textContent = '';
+    try {
+      await account.createEmailPasswordSession({ email: $('email').value.trim(), password: $('password').value });
+      await start();
+    } catch (err) { $('loginMsg').textContent = err.message || String(err); }
+  });
+  $('signout').addEventListener('click', async function () {
+    try { await account.deleteSession({ sessionId: 'current' }); } catch (e) { /* gone */ }
+    show('view', false);
+    await start();
+  });
+  $('refresh').addEventListener('click', loadList);
+
+  // ---- The list of recordings ----------------------------------------------
+
+  async function loadList() {
+    $('pickMsg').textContent = 'Loading…';
+    meta = [];
+    var cursor = null;
+    try {
+      for (;;) {
+        var q = [Query.select(['$id', '$createdAt', '$updatedAt', 'student', 'name', 'email', 'page', 'session', 'part']),
+          Query.orderAsc('$createdAt'), Query.limit(100)];
+        if (cursor) q.push(Query.cursorAfter(cursor));
+        var res = await tables.listRows({ databaseId: CONFIG.database, tableId: TABLE, queries: q });
+        meta = meta.concat(res.rows);
+        if (res.rows.length < 100) break;
+        cursor = res.rows[res.rows.length - 1].$id;
+      }
+    } catch (err) {
+      $('pickMsg').textContent = (err.code === 401 || err.code === 404)
+        ? 'Can’t read the recordings: is this account in the instructors team, and has workflow/appwrite_setup.mjs made the keystrokes table? (' + err.message + ')'
+        : (err.message || String(err));
+      return;
+    }
+    $('pickMsg').textContent = meta.length ? '' : 'No recordings yet.';
+    var labs = {};
+    meta.forEach(function (r) { labs[r.page] = true; });
+    fill($('lab'), Object.keys(labs).sort().map(function (p) {
+      return { value: p, text: p.replace(/^.*\/labs\//, '') };
+    }), 'Choose a lab');
+    fillStudents();
+  }
+
+  function fill(select, options, placeholder) {
+    var keep = select.value;
+    select.textContent = '';
+    var first = document.createElement('option');
+    first.value = ''; first.textContent = placeholder;
+    select.appendChild(first);
+    options.forEach(function (o) {
+      var opt = document.createElement('option');
+      opt.value = o.value; opt.textContent = o.text;
+      select.appendChild(opt);
+    });
+    if (options.some(function (o) { return o.value === keep; })) select.value = keep;
+  }
+
+  function fillStudents() {
+    var page = $('lab').value;
+    var people = {};
+    meta.forEach(function (r) {
+      if (r.page !== page) return;
+      var p = people[r.student] || (people[r.student] = { name: r.name, email: r.email, last: r.$updatedAt, visits: {} });
+      p.visits[r.session] = true;
+      if (r.$updatedAt > p.last) p.last = r.$updatedAt;
+    });
+    fill($('student'), Object.keys(people).map(function (id) {
+      var p = people[id];
+      return { value: id, text: (p.name || '(no name)') + ' · ' + p.email + ' · ' +
+        Object.keys(p.visits).length + ' visit(s), last ' + new Date(p.last).toLocaleString() };
+    }).sort(function (a, b) { return a.text.localeCompare(b.text); }), page ? 'Choose a student' : '—');
+  }
+
+  $('lab').addEventListener('change', function () { fillStudents(); loadStudent(); });
+  $('student').addEventListener('change', loadStudent);
+
+  // ---- One student's recording ---------------------------------------------
+
+  async function loadStudent() {
+    stop();
+    var page = $('lab').value, student = $('student').value;
+    if (!page || !student) { show('view', false); return; }
+    $('pickMsg').textContent = 'Loading…';
+    var ids = meta.filter(function (r) { return r.page === page && r.student === student; });
+    try {
+      var rows = await Promise.all(ids.map(function (r) {
+        return tables.getRow({ databaseId: CONFIG.database, tableId: TABLE, rowId: r.$id });
+      }));
+    } catch (err) { $('pickMsg').textContent = err.message || String(err); return; }
+    $('pickMsg').textContent = '';
+
+    // Put the parts of each visit together, then the visits in time order.
+    var visits = {};
+    rows.forEach(function (row) {
+      var d = JSON.parse(row.data);
+      var v = visits[row.session] || (visits[row.session] = { started: d.started, parts: [] });
+      v.parts[row.part] = d.events;
+    });
+    var events = [];
+    var list = Object.keys(visits).map(function (k) { return visits[k]; })
+      .sort(function (a, b) { return a.started - b.started; });
+    list.forEach(function (v, n) {
+      var missing = false;
+      var all = [];
+      for (var i = 0; i < v.parts.length; i++) {
+        if (!v.parts[i]) { missing = true; continue; }
+        all = all.concat(v.parts[i]);
+      }
+      v.missing = missing;
+      v.first = events.length;
+      events.push({ at: v.started, type: 'visit', visit: n });
+      all.forEach(function (e) {
+        events.push({ at: v.started + e[0], type: e[1], cell: e[2], a: e[3], b: e[4], c: e[5] });
+      });
+      v.count = all.length;
+    });
+    loaded = { visits: list, events: events };
+    show('view', true);
+    stats();
+    $('slider').max = events.length;
+    seek(events.length);
+  }
+
+  function fmtDuration(ms) {
+    var s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h ? h + 'h ' + m + 'm' : m ? m + 'm ' + (s % 60) + 's' : s + 's';
+  }
+
+  function stats() {
+    var ev = loaded.events;
+    var working = 0, typed = 0, deleted = 0, edits = 0, runs = 0, pastes = 0, away = 0, big = [];
+    for (var i = 0; i < ev.length; i++) {
+      var e = ev[i];
+      if (i > 0 && e.type !== 'visit' && ev[i - 1].type !== 'h') {
+        var gap = e.at - ev[i - 1].at;
+        if (gap > 0 && gap <= IDLE) working += gap;
+      }
+      if (e.type === 'e') {
+        edits++; typed += e.c.length; deleted += e.b;
+        if (e.c.length >= BIG) big.push(i);
+      } else if (e.type === 'r' || e.type === 'R') runs++;
+      else if (e.type === 'p') pastes++;
+      else if (e.type === 'h') away++;
+    }
+    var real = ev.filter(function (e) { return e.type !== 'visit'; });
+    var span = real.length ? new Date(real[0].at).toLocaleString() + ' to ' + new Date(real[real.length - 1].at).toLocaleString() : '';
+    var tiles = [
+      [fmtDuration(working), 'working time (gaps over a minute left out)'],
+      [loaded.visits.length, 'visits to the page'],
+      [edits, 'changes (mostly single keys)'],
+      [typed, 'characters typed'],
+      [deleted, 'characters deleted'],
+      [runs, 'runs'],
+      [big.length, 'insertions of ' + BIG + '+ characters at once', big.length > 0],
+      [pastes, 'blocked paste attempts', pastes > 0],
+      [away, 'times the tab was left']
+    ];
+    var box = $('stats');
+    box.textContent = '';
+    tiles.forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'stat' + (t[2] ? ' flag' : '');
+      var b = document.createElement('b'); b.textContent = t[0];
+      var s = document.createElement('span'); s.textContent = t[1];
+      d.appendChild(b); d.appendChild(s); box.appendChild(d);
+    });
+    var bl = $('bigList');
+    bl.textContent = '';
+    if (span) { var p = document.createElement('p'); p.style.cssText = 'margin:10px 0 0;color:#6b7280;font-size:13px'; p.textContent = 'Recorded ' + span + '.'; bl.appendChild(p); }
+    if (big.length) {
+      var p2 = document.createElement('p'); p2.style.margin = '6px 0 0';
+      p2.appendChild(document.createTextNode('Large insertions (autocomplete, a browser extension, or code added some other way): '));
+      big.forEach(function (i, n) {
+        var a = document.createElement('a');
+        a.textContent = new Date(ev[i].at).toLocaleTimeString() + ' (' + ev[i].c.length + ' chars, cell ' + (ev[i].cell + 1) + ')';
+        a.style.cssText = 'color:#2563eb;cursor:pointer';
+        a.onclick = function () { stop(); seek(i + 1); };
+        p2.appendChild(a);
+        if (n < big.length - 1) p2.appendChild(document.createTextNode(', '));
+      });
+      bl.appendChild(p2);
+    }
+    var vt = $('visits');
+    vt.textContent = '';
+    var table = document.createElement('table');
+    table.innerHTML = '<tr><th>Started</th><th>Events</th><th></th></tr>';
+    loaded.visits.forEach(function (v) {
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.textContent = new Date(v.started).toLocaleString();
+      var td2 = document.createElement('td'); td2.textContent = v.count + (v.missing ? ' (a part is missing)' : '');
+      var td3 = document.createElement('td');
+      var a = document.createElement('a'); a.textContent = 'Jump to start'; a.style.cssText = 'color:#2563eb;cursor:pointer';
+      a.onclick = function () { stop(); seek(v.first + 1); };
+      td3.appendChild(a);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); table.appendChild(tr);
+    });
+    vt.appendChild(table);
+  }
+
+  // ---- Replay --------------------------------------------------------------
+  // The state after the first `pos` events: each cell's text, and the last change.
+
+  var pos = 0, texts = {}, lastChange = null, timer = null;
+
+  function apply(e) {
+    if (e.type === 'f') { texts[e.cell] = e.a; lastChange = { cell: e.cell, from: 0, to: 0, caret: 0 }; }
+    else if (e.type === 'e') {
+      var t = texts[e.cell] || '';
+      texts[e.cell] = t.slice(0, e.a) + e.c + t.slice(e.a + e.b);
+      lastChange = { cell: e.cell, from: e.a, to: e.a + e.c.length, caret: e.a + e.c.length, big: e.c.length >= BIG };
+    } else if (e.type === 'r' || e.type === 'p') lastChange = { cell: e.cell, from: 0, to: 0, caret: -1 };
+  }
+
+  function seek(n) {
+    var ev = loaded.events;
+    n = Math.max(0, Math.min(ev.length, n));
+    if (n < pos) { pos = 0; texts = {}; lastChange = null; }
+    while (pos < n) apply(ev[pos++]);
+    draw();
+  }
+
+  function describe(e) {
+    switch (e.type) {
+      case 'visit': return 'Opened the page';
+      case 'f': return 'Cell ' + (e.cell + 1) + ': starting text';
+      case 'e': return 'Cell ' + (e.cell + 1) + ': ' + (e.c ? 'typed ' + JSON.stringify(e.c.length > 40 ? e.c.slice(0, 40) + '…' : e.c) : '') +
+        (e.b ? (e.c ? ', ' : '') + 'deleted ' + e.b : '');
+      case 'r': return 'Ran cell ' + (e.cell + 1);
+      case 'R': return 'Ran all cells';
+      case 'p': return 'Tried to paste ' + e.a + ' characters into cell ' + (e.cell + 1) + ' (blocked)';
+      case 'h': return 'Left the tab';
+      case 'v': return 'Came back to the tab';
+    }
+    return e.type;
+  }
+
+  function draw() {
+    var ev = loaded.events;
+    $('slider').value = pos;
+    var e = ev[pos - 1];
+    $('now').textContent = e ? new Date(e.at).toLocaleString() + ' · ' + pos + ' / ' + ev.length + ' · ' + describe(e) : 'Start · 0 / ' + ev.length;
+    var box = $('cells');
+    box.textContent = '';
+    Object.keys(texts).map(Number).sort(function (a, b) { return a - b; }).forEach(function (i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'cell card' + (lastChange && lastChange.cell === i ? ' current' : '');
+      wrap.style.margin = '0';
+      var h = document.createElement('h3'); h.textContent = 'Cell ' + (i + 1);
+      var pre = document.createElement('pre');
+      var t = texts[i];
+      if (lastChange && lastChange.cell === i && lastChange.caret >= 0) {
+        var c = lastChange;
+        pre.appendChild(document.createTextNode(t.slice(0, c.from)));
+        if (c.to > c.from) {
+          var m = document.createElement('mark'); if (c.big) m.className = 'big';
+          m.textContent = t.slice(c.from, c.to); pre.appendChild(m);
+        }
+        var caret = document.createElement('span'); caret.className = 'caret'; pre.appendChild(caret);
+        pre.appendChild(document.createTextNode(t.slice(c.to)));
+      } else pre.textContent = t;
+      wrap.appendChild(h); wrap.appendChild(pre); box.appendChild(wrap);
+    });
+  }
+
+  function stop() {
+    clearTimeout(timer); timer = null;
+    $('play').textContent = '▶ Play';
+  }
+
+  function step() {
+    var ev = loaded.events;
+    if (pos >= ev.length) { stop(); return; }
+    seek(pos + 1);
+    if (pos >= ev.length) { stop(); return; }
+    var gap = ev[pos].at - ev[pos - 1].at;
+    if ($('skip').checked) gap = Math.min(gap, PAUSE);
+    timer = setTimeout(step, Math.max(0, gap / Number($('speed').value)));
+  }
+
+  $('play').addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (pos >= loaded.events.length) seek(0);
+    $('play').textContent = '❚❚ Pause';
+    step();
+  });
+  $('slider').addEventListener('input', function () { stop(); seek(Number($('slider').value)); });
+  $('back').addEventListener('click', function () { stop(); seek(pos - 1); });
+  $('fwd').addEventListener('click', function () { stop(); seek(pos + 1); });
+
+  await start();
+})();
+</script>
+</body>
+</html>
