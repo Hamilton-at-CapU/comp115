@@ -7,7 +7,7 @@ site:
   hide_title_block: true
 ---
 
-**Start here:** press **Start Python** (⏻). It starts Python in your browser and runs the setup code below, which loads the code this lesson uses. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
+Press **Start Python** to start Python in your browser and run the setup code for this lesson. Wait until it says *Lesson is ready.*
 
 ```{code-cell}
 :tags: [hide-input]
@@ -73,7 +73,7 @@ download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/module
 
 import thinkpython
 
-print('Python is ready.')
+print('Lesson is ready.')
 ```
 
 # Dictionaries, Sets, and Files

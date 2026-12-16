@@ -7,7 +7,7 @@ site:
   hide_title_block: true
 ---
 
-**Start here:** press **Start Python** (⏻). It starts Python in your browser and runs the setup code below. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
+Press **Start Python** to start Python in your browser and run the setup code for this lab. Wait until it says *Lab is ready.*
 
 ```{code-cell}
 :tags: [hide-input]
@@ -46,7 +46,7 @@ if sys.platform == 'emscripten':
                 stream = stream.stream
             setattr(sys, name, LimitedOutput(stream))
     get_ipython().events.register('pre_run_cell', limit_output)
-    print('Python is ready.')
+    print('Lab is ready.')
 ```
 
 # Lab: Trip Planner

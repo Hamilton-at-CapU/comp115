@@ -13,7 +13,7 @@
  *
  * Pressing the power button also runs the page's hidden setup cell once Python
  * is ready, so students start a page with one click (see "One-step start").
- * The "Start here" note and setup cell are shaded as one header block with a
+ * The "Start Python" note and setup cell are shaded as one header block with a
  * "Start Python" button that stands in for the theme's power button (see
  * "Start banner").
  *
@@ -359,7 +359,7 @@
   }
 
   // ---- One-step start ------------------------------------------------------
-  // Pressing the power button starts Python. The page's hidden "Start here"
+  // Pressing the power button starts Python. The page's hidden
   // setup cell is then run by itself as soon as Python is ready, so starting
   // a page is one click. The same happens after "Reset notebook and restart
   // kernel", which forgets everything the setup cell did.
@@ -402,7 +402,7 @@
   }
 
   // ---- Start banner ---------------------------------------------------------
-  // The "Start here" note and the setup cell under it are shaded as one block,
+  // The "Start Python" note and the setup cell under it are shaded as one block,
   // like a header at the top of the page, with a "Start Python" button in it.
   // That button presses the theme's own power button, which is then hidden
   // from the toolbar so there is only one place to start Python.
@@ -415,13 +415,16 @@
   }
 
   // The note's block: the child of the setup block's parent (or of one of its
-  // ancestors) that holds the "Start here:" text.
+  // ancestors) that holds the bold "Start Python" text (with or
+  // without a power symbol). Only text above the setup cell counts, so a bold
+  // "Start Python" later in the lesson is never taken for the note.
   function startParts() {
     var pre = setupCell();
     var cell = pre && pre.closest('.myst-jp-nb-block');
     if (!cell) return null;
     var strong = Array.prototype.find.call(document.querySelectorAll('strong'), function (el) {
-      return /^\s*Start here:?\s*$/.test(el.textContent);
+      return /^\s*(\(?⏻\uFE0E?\)?\s*)?Start Python\s*$/.test(el.textContent) &&
+        (el.compareDocumentPosition(cell) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
     var note = null;
     if (strong) {
@@ -471,11 +474,11 @@
       starting = false;
       setStartLabel('✓ Python is running', 'on');
     } else if (power && (starting || power.disabled)) {
-      setStartLabel('⏻ Starting Python…', 'starting');
+      setStartLabel('Starting Python…', 'starting');
     } else if (power) {
-      setStartLabel('⏻ Start Python', 'off');
+      setStartLabel('Start Python', 'off');
     } else {
-      setStartLabel('⏻ Start Python', 'missing'); // the theme offers no Python here
+      setStartLabel('Start Python', 'missing'); // the theme offers no Python here
     }
   }
 
@@ -488,11 +491,11 @@
       ' margin-left: 0; margin-right: 0; }\n' +
       '.c115-start-note { border-bottom: 0; border-radius: 12px 12px 0 0; padding-top: 14px; padding-bottom: 2px;' +
       ' margin-bottom: 0 !important; }\n' +
-      '.c115-start-note p { margin: 0 0 8px; }\n' +
+      '.c115-start-note p { margin: 0 0 8px; display: flow-root; }\n' +
       '.c115-start-cell { border-top: 0; border-radius: 0 0 12px 12px; padding-bottom: 12px;' +
       ' margin-top: 0 !important; margin-bottom: 28px !important; }\n' +
       'html.dark .c115-start { background: #1b2433; border-color: #33435c; }\n' +
-      '.c115-power { display: inline-flex; align-items: center; gap: 6px; margin: 0 10px 6px 0;' +
+      '.c115-power { float: right; display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px 16px;' +
       ' padding: 5px 14px; border: 0; border-radius: 999px; background: #2563eb; color: #fff;' +
       ' font: 600 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; vertical-align: middle; }\n' +
       '.c115-power:hover { background: #1d4ed8; }\n' +

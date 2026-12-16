@@ -7,7 +7,7 @@ Lessons and labs for the COMP 115 course at Capilano University.
 Every lesson and lab is a page you can read **and** run. The Python runs right in your web browser, so there is nothing to install and no account to sign in to.
 
 1. Open a lesson or lab.
-2. Press **⏻ Start Python** in the shaded *Start here* box at the top of the page. It starts Python and then runs the page's setup cell for you. Wait until it says *Python is ready.* The first start takes a few seconds while Python downloads.
+2. Press **Start Python** in the shaded box at the top of the page. It starts Python and then runs the page's setup cell for you. Wait until it says *Lesson is ready.* (or *Lab is ready.*) The first start takes a few seconds while Python downloads.
 3. Press the **▶ Run** button on a code cell to run it, or **Run all** to run the whole page. You can edit any cell, including the empty cells left for exercises, and run it again.
 
 Run the cells in order, because later cells use what earlier cells define.

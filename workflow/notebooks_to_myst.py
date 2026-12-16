@@ -16,7 +16,7 @@ Changes made on the way:
   * the `download()` helper is replaced with a version that also works in the browser
     (Pyodide cannot open network sockets, so urllib cannot download files there);
   * download URLs point at raw.githubusercontent.com, which allows browser downloads;
-  * a "Start here" note and setup cell are added at the very top, above the title (the
+  * a "Start Python" note and setup cell are added at the very top, above the title (the
     cell is shown folded, with a "Source" button);
   * in lessons, the "Before you begin" download/import cell (and its heading and note)
     is moved into that setup cell, so students run a single cell before the lesson.
@@ -118,7 +118,7 @@ if sys.platform == 'emscripten':
 {ending}
 """
 
-READY = "print('Python is ready.')"
+READY = "print('{page} is ready.')"
 
 # Markdown cells that introduce the "Before you begin" cell, removed along with it
 PREAMBLE_NOTE = re.compile(
@@ -148,35 +148,33 @@ def take_preamble(nb):
     return code
 
 
-def start_note(loads_code):
-    """The "Start here" note. On the site, editable-cells.js puts a "Start Python"
-    button in front of it, shades it and the setup cell as one block, and runs
+def start_note(page):
+    """The "Start Python" note; page is "lesson" or "lab". On the site,
+    editable-cells.js finds it by its bold "Start Python", puts a "Start Python"
+    button at its upper right, shades it and the setup cell as one block, and runs
     the setup cell by itself once Python has started."""
-    what = "runs the setup code below"
-    if loads_code:
-        what += ", which loads the code this lesson uses"
-    return ("**Start here:** press **Start Python** (⏻). "
-            f"It starts Python in your browser and {what}. "
-            "Wait until it says *Python is ready.* "
-            "(If nothing happens, run the cell below with ▶.)")
+    return ("Press **Start Python** to start Python in your browser and run the "
+            f"setup code for this {page}. Wait until it says *{page.capitalize()} is ready.*")
 
 
-def setup_cells(nb, preamble=None):
+def setup_cells(nb, page, preamble=None):
     """A note and a first cell that prepare Python in the browser.
 
+    page: "lesson" or "lab", for the note's wording.
     preamble: the lesson's own download/import code, run at the end of the cell.
     """
     code = "\n".join(c.source for c in nb.cells if c.cell_type == "code")
     code += "\n" + (preamble or "")
     needs_matplotlib = "diagram" in code or "matplotlib" in code
     install = "    %pip install -q matplotlib\n" if needs_matplotlib else ""
-    note = nbformat.v4.new_markdown_cell(start_note(bool(preamble)))
+    note = nbformat.v4.new_markdown_cell(start_note(page))
+    ready = READY.format(page=page.capitalize())
     if preamble:
         colab = "In Colab or Jupyter it only loads the lesson's code."
-        ending = f"\n# Downloads and imports the code this lesson uses.\n{preamble}\n\n{READY}"
+        ending = f"\n# Downloads and imports the code this lesson uses.\n{preamble}\n\n{ready}"
     else:
         colab = "It does nothing in Colab or Jupyter."
-        ending = "    " + READY
+        ending = "    " + ready
     source = SETUP_CODE.format(install=install, colab=colab, ending=ending)
     cell = nbformat.v4.new_code_cell(source.rstrip("\n"))
     cell.metadata = {"tags": ["hide-input"]}
@@ -196,7 +194,7 @@ def convert(src: Path, dst: Path, kind: str):
     # The title then can't be the theme's title block (which would show it a
     # second time, above everything), so that block is hidden; MyST still
     # takes the page title for the menu and browser tab from the heading.
-    nb.cells[0:0] = setup_cells(nb, preamble)
+    nb.cells[0:0] = setup_cells(nb, "lesson" if kind == "lessons" else "lab", preamble)
     nb.metadata["site"] = {"hide_title_block": True}
     text = jupytext.writes(nb, fmt="md:myst")
     # keep only the kernelspec (and site options) in the front matter
