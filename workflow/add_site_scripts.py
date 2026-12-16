@@ -17,6 +17,7 @@ The MyST book theme has no setting for extra JavaScript, so this copies the
 scripts into book/_build/html and adds <script> tags to each HTML file.
 """
 
+import json
 import os
 import shutil
 from pathlib import Path
@@ -32,6 +33,15 @@ def main():
     base = os.environ.get("BASE_URL", "").rstrip("/")
     for script in SCRIPTS:
         shutil.copy(ROOT / "book" / script, HTML / script)
+    # Tell the keystroke recorder which pages are labs: the site's addresses
+    # leave out the labs/ folder, so it matches on the lab files' names.
+    labs = sorted(p.stem for p in (ROOT / "book" / "labs").glob("*.md"))
+    recorder = HTML / "keystroke-recorder.js"
+    code = recorder.read_text()
+    marker = "var LAB_FILES = [];"
+    if marker not in code:
+        raise SystemExit(f"keystroke-recorder.js has no '{marker}' line")
+    recorder.write_text(code.replace(marker, f"var LAB_FILES = {json.dumps(labs)};", 1))
     for folder in FOLDERS:
         shutil.copytree(ROOT / "book" / folder, HTML / folder, dirs_exist_ok=True)
     tags = "".join(f'<script src="{base}/{s}" defer></script>' for s in SCRIPTS)
@@ -44,7 +54,7 @@ def main():
         count += 1
     for extra in PAGES:
         shutil.copy(ROOT / "book" / extra, HTML / extra)
-    print(f"added {', '.join(SCRIPTS)} to {count} pages")
+    print(f"added {', '.join(SCRIPTS)} to {count} pages; lab pages: {', '.join(labs)}")
 
 
 if __name__ == "__main__":

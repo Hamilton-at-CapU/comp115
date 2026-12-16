@@ -1,7 +1,7 @@
 /*
  * Record how students type their code on the lab pages of the COMP 115 site.
  *
- * On lab pages only (RECORD_PAGES), and only for signed-in students, every
+ * On lab pages only (isLab), and only for signed-in students, every
  * change to a code cell is logged with the time it happened, together with
  * runs of a cell, blocked paste attempts, and switching away from the tab.
  * The log is saved to the Appwrite table "keystrokes" every few seconds.
@@ -29,7 +29,13 @@
 (function () {
   'use strict';
 
-  var RECORD_PAGES = /\/labs\//;   // pages whose path matches are recorded
+  // The lab pages. The site's addresses don't keep the labs/ folder
+  // (book/labs/Hello_World.md is served as /hello-world), so the build puts
+  // the names of the files in book/labs/ here (workflow/add_site_scripts.py),
+  // and a page is a lab if the last part of its address is one of them,
+  // ignoring case and punctuation. An address with /labs/ in it also counts.
+  var LAB_FILES = []; // filled in by the build
+  var RECORD_PAGES = /\/labs\//;
   var TABLE = 'keystrokes';
   var SAVE_EVERY = 5000;           // ms between saves while there is news
   var PART_LIMIT = 60000;          // characters of events per row before a new row
@@ -41,16 +47,24 @@
   var saving = null;   // the save in progress (a promise)
   var label = null;
 
+  function squash(text) { return String(text).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  function isLab(page) {
+    if (RECORD_PAGES.test(page)) return true;
+    var last = squash(page.split('/').pop());
+    return !!last && LAB_FILES.some(function (f) { return squash(f) === last; });
+  }
+
   function accounts() { return A || (A = window.COMP115Accounts || null); }
 
   function recordsThisPage() {
     var a = accounts();
-    return !!(a && RECORD_PAGES.test(a.page()));
+    return !!(a && isLab(a.page()));
   }
 
   function active() {
     var a = accounts();
-    return !!(a && a.user() && a.cloud() && RECORD_PAGES.test(a.page()));
+    return !!(a && a.user() && a.cloud() && isLab(a.page()));
   }
 
   function cellOf(target) {

@@ -2,7 +2,7 @@
 
 On the **lab pages only**, the course website records how signed-in students type their code, so you can replay it later. Lesson pages are not recorded, and nothing is recorded for students who are not signed in. Paste blocking is unchanged: it still applies to every code cell on the site.
 
-* `book/keystroke-recorder.js` does the recording. Which pages are recorded is set by `RECORD_PAGES` at the top (any page whose address contains `/labs/`).
+* `book/keystroke-recorder.js` does the recording. The lab pages are the files in `book/labs/`: when the site is built, `workflow/add_site_scripts.py` gives the recorder their names, so a new lab file is recorded with no other change. (The site's addresses leave out the `labs/` folder, so `labs/Hello_World.md` is served as `/hello-world`.)
 * `keystroke-replay.html` (at `https://comp115.ca/keystroke-replay.html`) is your replay page. It is not linked from the site.
 * Recordings are stored in Appwrite, in the table `keystrokes` of the `comp115` database.
 
