@@ -1,0 +1,73 @@
+# CLAUDE.md
+
+COMP 115 (intro Python, Capilano University) course website. Content comes from *Think Python* 3e. Most work here is small edits and fixes to lesson/lab pages and the site scripts.
+
+## Layout
+
+- `book/` is the site (MyST Markdown, Jupyter Book 2). `book/myst.yml` holds the title and table of contents; `book/lessons/*.md` and `book/labs/*.md` are the pages.
+- `book/editable-cells.js`, `book/student-accounts.js`, `book/keystroke-recorder.js` are our own scripts. `book/keystroke-replay.html` is the instructor's replay page. `book/vendor/appwrite.js` is the vendored Appwrite SDK.
+- `workflow/add_site_scripts.py` runs after the build and injects the scripts into every HTML page (the MyST theme has no setting for extra JS).
+- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). `solutions/` are the answer notebooks; never publish them.
+- `workflow/appwrite_setup.mjs` sets up the Appwrite backend (see below).
+- `README.md`, `STUDENT_ACCOUNTS.md` and `docs/keystroke-recording.md` are the human docs. Keep them in step when behaviour changes.
+
+## Build and preview
+
+```
+pip install "jupyter-book>=2.2,<3"
+cd book
+jupyter-book start          # or: myst start  -> http://localhost:3000
+```
+
+`start` does **not** run `add_site_scripts.py`, so the live preview has no editable cells, sign-in or recording. To test those, build the real thing:
+
+```
+cd book && jupyter-book build --html && cd ..
+python workflow/add_site_scripts.py
+python -m http.server -d book/_build/html 8000
+```
+
+`book/_build/` is ignored; don't commit it.
+
+## Deploy
+
+- `.github/workflows/deploy-book.yml` builds and publishes to GitHub Pages on every push to `main` that touches `book/`.
+- The site is at **https://comp115.ca** (Pages custom domain), served from the domain root, so **no `BASE_URL`**. The repo is still named `comp115`; `hamilton-at-capu.github.io/comp115/` redirects to comp115.ca. Don't add a `/comp115` base path back.
+
+## Code windows
+
+- Python runs in the browser via JupyterLite/Pyodide (`jupyter: lite: true` in `myst.yml`). No server.
+- A runnable cell is a ```` ```{code-cell} ```` block. `editable-cells.js` makes cells editable (the theme shows them read-only).
+- **Paste and drag-and-drop are blocked in every code cell** (`BLOCK_PASTE = true` in `editable-cells.js`). Keep it that way unless asked.
+
+## Student accounts and saved work (Appwrite)
+
+- Appwrite Cloud, **Toronto region** (`https://tor.cloud.appwrite.io/v1`), Free plan, which allows **one database**. Everything goes in the `comp115` database: tables `progress` (saved code) and `keystrokes` (lab recordings). Add tables there; don't create a second database.
+- `instructors` team: members can read every student's keystrokes.
+- Web platforms registered in Appwrite: `comp115.ca` and `hamilton-at-capu.github.io` (plus `localhost` if added for local testing). A new hostname needs a new platform or Appwrite rejects requests (CORS).
+- The project ID and endpoint in `student-accounts.js` are public. **API keys are secret: never commit one, never put one in site code.** The setup script reads it from the environment:
+  ```
+  APPWRITE_PROJECT=<id> APPWRITE_API_KEY=<key> [INSTRUCTOR_EMAIL=<email>] node workflow/appwrite_setup.mjs
+  ```
+  It is safe to re-run (existing things print `exists`). Extend it rather than telling the user to click things in the console.
+
+### Keep saved-work IDs stable
+
+Saved work and recordings are keyed by **page ID** = `'/comp115' + location.pathname` (normalised in `currentPage()` in `student-accounts.js`). The `/comp115` prefix is deliberate: it keeps work saved on the old github.io URL matching. Within a page, saved code is matched to a cell by position and a hash of its original code.
+
+So, unless the user accepts students losing saved work:
+- don't change `currentPage()` or the prefix;
+- don't rename lesson/lab files or change their slugs (the URL comes from the file name);
+- be aware that reordering cells or editing a cell's starter code stops that cell's saved edits from being restored (they stay in Appwrite, just aren't shown).
+
+## Keystroke recording
+
+- **Lab pages only**, and only for signed-in students. A red "● Typing recorded" label shows on those pages.
+- MyST drops the folder from URLs: `book/labs/Hello_World.md` is served at `/hello-world`, not `/labs/Hello_World`. So `add_site_scripts.py` writes the file names from `book/labs/` into `LAB_FILES` in the built `keystroke-recorder.js`, and `isLab()` compares the last URL segment against them ignoring case and punctuation. A new lab file is picked up automatically. (Matching on `/labs/` in the URL was a real bug: nothing was ever recorded.)
+- `keystroke-replay.html` (at `https://comp115.ca/keystroke-replay.html`, not linked from the site) lets instructors replay recordings. It gets none of the injected scripts and reads the project ID from `student-accounts.js`.
+
+## Testing
+
+- Test against the **real URL shapes** the deployed site produces (`/hello-world`, `/hello-world.html`, trailing slashes, the old `/comp115/...` prefix), not paths you assume from the folder layout. Build with `add_site_scripts.py` and look at the actual output, or check the live site.
+- There is no test suite. For script changes, a Playwright run against the locally served build is the best check (Chromium is usually available).
+- Appwrite calls only work from a registered hostname, so sign-in and saving can't be fully tested from an arbitrary local port.
