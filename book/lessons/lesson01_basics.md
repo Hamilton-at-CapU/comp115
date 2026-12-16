@@ -7,7 +7,7 @@ kernelspec:
 
 # The Basics
 
-We will start with the most basic elements of programming and work our way up.  In this lesson, we'll see how Python represents numbers, letters, and words as well as how to perform arithmetic operations and simple repetitions.
+We will start with the most basic elements of programming and work our way up.  In this lesson, we'll see how Python represents numbers, letters, and words, and how to perform arithmetic operations and simple repetitions.
 
 You will also start to learn the vocabulary of programming, including terms like **operator**, **expression**, **value**, and **type**.
 This vocabulary is important -- you will need it to understand the rest of the lessons, to communicate with other programmers, and to use and understand virtual assistants.
@@ -89,7 +89,7 @@ print('Python is ready.')
 
 **Formal languages** are languages that are designed by people for specific applications.
 For example, the notation that mathematicians use is a formal language that is particularly good at denoting relationships among numbers and symbols.
-Similarly, programming languages are formal languages that have been designed to express computations.
+Similarly, programming languages are formal languages designed to express computations.
 
 +++
 
@@ -110,11 +110,11 @@ common there are important differences:
 +++
 
 Because we all grow up speaking natural languages, it is sometimes hard to adjust to formal languages.
-Formal languages are more dense than natural languages, so it takes longer to read them.
-Also, the structure is important, so it is not always best to read from top to bottom, left to right.
+Formal languages are denser than natural languages, so they take longer to read.
+Also, structure matters, so it is not always best to read from top to bottom, left to right.
 Finally, the details matter. Small errors in spelling and
 punctuation, which you can get away with in natural languages, can make
-a big difference in a formal language.  As you work on learning Python, remeber that it is a formal langauge.
+a big difference in a formal language.  As you learn Python, remember that it is a formal language.
 
 +++
 
@@ -196,15 +196,15 @@ remainder
 7%3
 ```
 
-Why is `7%3 = 1`?  Because `7 / 3` has a quotient of `2` with a remainder `1`.  The operator is sometimes called the **modulus**, the **modulo**, or the **remainder** operator.
+Why is `7%3 = 1`?  Because `7 / 3` has a quotient of `2` with a remainder of `1`.  The operator is sometimes called the **modulus**, the **modulo**, or the **remainder** operator.
 
 +++
 
 The modulo operator is more useful than it might seem.
 For example, it can check whether one number is divisible by another -- if `x % y` is zero, then `x` is divisible by `y`.
 
-Also, it can extract the right-most digit or digits from a number.
-For example, `x % 10` yields the right-most digit of `x` (in base 10).
+It can also extract the rightmost digit or digits from a number.
+For example, `x % 10` yields the rightmost digit of `x` (in base 10).
 Similarly, `x % 100` yields the last two digits.
 
 ```{code-cell}
@@ -267,7 +267,7 @@ For example, here's an expression that contains two operators.
 ```
 
 Notice that exponentiation happens before addition.
-Python follows the order of operations you might have learned in a math class: exponentiation happens before multiplication and division, which happen before addition and subtraction.
+Python follows the order of operations you might have learned in math class: exponentiation comes before multiplication and division, which come before addition and subtraction.
 
 In the following example, multiplication happens before addition.
 
@@ -275,7 +275,7 @@ In the following example, multiplication happens before addition.
 12 + 5 * 6
 ```
 
-If you want the addition to happen first, you can use parentheses.
+To make addition happen first, you can use parentheses.
 
 ```{code-cell}
 (12 + 5) * 6
@@ -301,7 +301,7 @@ round(42.4)
 round(42.6)
 ```
 
-When you hover your cursor over a function, Colab will give you a pop-up window that provides some information about the function.  This is called a `docstring`, we will learn more about those later, but for now, remember that you can learn what a function does simply by hovering your cursor over it.
+When you hover your cursor over a function, Colab shows a pop-up window with information about the function.  This is called a `docstring`, we will learn more about those later, but for now, remember that you can learn what a function does simply by hovering your cursor over it.
 
 +++
 
@@ -321,7 +321,7 @@ abs(-42)
 When we use a function like this, we say we're **calling** the function.
 An expression that calls a function is a **function call**.
 
-When you call a function, the parentheses are required.
+When you call a function, you need parentheses.
 If you leave them out, you get an error message.
 
 +++
@@ -335,9 +335,9 @@ abs 42
 ```
 
 You can ignore the first line of this error message; it doesn't contain any information we need to understand right now.
-The second line is the code that contains the error, with a caret (`^`) beneath it to indicate where the error was discovered.
+The second line shows the code with the error, with a caret (`^`) beneath it indicating where the error was found.
 
-The last line indicates that this is a **syntax error**, which means that there is something wrong with the structure of the expression.
+The last line indicates a **syntax error**, meaning something is wrong with the structure of the expression.
 In this example, the problem is that a function call requires parentheses.
 
 Let's see what happens if you leave out the parentheses *and* the value.
@@ -346,8 +346,8 @@ Let's see what happens if you leave out the parentheses *and* the value.
 abs
 ```
 
-A function name all by itself is a legal expression that has a value.
-When it's displayed, the value indicates that `abs` is a function, and it includes some additional information I'll explain later.
+A function name by itself is a legal expression with a value.
+When it's displayed, the value indicates that `abs` is a function and includes additional information I'll explain later.
 
 +++
 
@@ -362,7 +362,7 @@ To write a string, we can put a sequence of letters inside straight quotation ma
 'Hello'
 ```
 
-It is also legal to use double quotation marks.
+You can also use double quotation marks.
 
 ```{code-cell}
 "world"
@@ -386,7 +386,7 @@ The `+` operator works with strings; it joins two strings into a single string, 
 'Well, ' + "it's a small " + 'world.'
 ```
 
-The `*` operator also works with strings; it makes multiple copies of a string and concatenates them.
+The `*` operator also works with strings; it repeats a string.
 
 ```{code-cell}
 'Spam, ' * 4
@@ -394,15 +394,15 @@ The `*` operator also works with strings; it makes multiple copies of a string a
 
 The other arithmetic operators don't work with strings.
 
-Python provides a function called `len` that computes the length of a string.
+Python provides a function called `len` that computes a string's length.
 
 ```{code-cell}
 len('Spam')
 ```
 
-Notice that `len` counts the letters between the quotes, but not the quotes.
+Notice that `len` counts the letters between the quotes, not the quotes themselves.
 
-When you create a string, be sure to use straight quotes.
+When you create a string, use straight quotes.
 The back quote, also known as a backtick, causes a syntax error.
 
 ```{code-cell}
@@ -488,7 +488,7 @@ If you try to use it like a number, you might get an error.
 ```
 
 This example generates a `TypeError`, which means that the values in the expression, which are called **operands**, have the wrong type.
-The error message indicates that the `/` operator does not support the types of these values, which are `str` and `int`.
+The error message indicates that the `/` operator does not support these types (`str` and `int`).
 
 If you have a string that contains digits, you can use `int` to convert it to an integer.
 
@@ -523,7 +523,7 @@ You can use underscores to make large numbers easier to read.
 
 +++
 
-If we want to execute some code multiple times, we can use a `for` statement.  Here's a simple example.
+To run code multiple times, we can use a `for` statement.  Here's a simple example.
 
 ```{code-cell}
 for i in range(2):
@@ -534,12 +534,12 @@ The first line is a **header** that ends with a colon.
 The second line is the **body**, which has to be indented.
 
 The header starts with the keyword `for`, a new variable named `i`, and another keyword, `in`.
-It uses the `range` function to create a sequence of two values, which are `0` and `1`.  
-In Python, when we start counting, we usually start from `0`.  Remeber that you can hover your cursor over the function name to get information about the function, try it with the `range` function above.
+It uses the `range` function to create a sequence of two values: `0` and `1`.  
+In Python, we usually start counting from `0`.  Remember, you can hover your cursor over the function name to see information about it; try it with the `range` function above.
 
 When this `for` statement runs, it assigns the first value from `range` to `i` and then runs the `print` function in the body, which displays `0`.
 
-When it gets to the end of the body, it loops back around to the header, which is why this statement is called a **loop**.
+When it reaches the end of the body, it loops back to the header, which is why this statement is called a **loop**.
 The second time through the loop, it assigns the next value from `range` to `i`, and displays it.
 Then, because that's the last value from `range`, the loop ends.
 
@@ -551,22 +551,22 @@ Then, because that's the last value from `range`, the loop ends.
 
 Programmers make mistakes. For whimsical reasons, programming errors are called **bugs** and the process of tracking them down is called **debugging**. Programming, and especially debugging, sometimes brings out strong emotions. If you are struggling with a difficult bug, you might feel angry, sad, or embarrassed.  Preparing for these reactions might help you deal with them. Or maybe purchase an extra laptop for when your frustrations get the better of you and you decide to toss your laptop out the window.  
 
-Learning to debug can be frustrating, but it is a valuable skill that is useful for many activities beyond programming. At the end of each chapter there is a section, like this one, with suggestions for debugging. Hopefully they help!
+Learning to debug can be frustrating, but it is a valuable skill that is useful for many activities beyond programming. At the end of each chapter, there is a section like this one with debugging suggestions. Hopefully they help!
 
 +++
 
 ### Kinds of Errors
 
-We have seen one error message in this workbook, the `TypeError` created when we tried to divide a string by an integer.  Broadly speaking, there are two different kinds of errors:
+We have seen one error message in this workbook: the `TypeError` we got when we tried to divide a string by an integer.  Broadly speaking, there are two different kinds of errors:
 
 1. **Syntax Errors**
-Syntax errors happen when your code violates Python's grammatical rules. The program will not run until these are fixed.  These errors produce Python error messages, like the `TypeError` we encountered earlier.  
+Syntax errors happen when your code violates Python's grammatical rules. The program will not run until you fix them.  These errors produce Python error messages, like the `TypeError` we encountered earlier.  
 
 2. **Runtime Errors**
-Runtime errors occur while a program is running because the operation requested (perhaps a division by zero) is invalid or cannot be executed with the values present during that particular run of the program. The program typically terminates or throws an exception when this happens.
+Runtime errors occur while a program is running because the requested operation (perhaps division by zero) is invalid or cannot be executed with the values present during that run. The program typically terminates or throws an exception when this happens.
 
 3. **Logic Errors**
-Logic errors are more subtle, as the code runs without stopping but produces an incorrect result because the program's logic is flawed.  Logic errors are also called **semantic errors**, because they are a mistake in the semantic (or meaning) of the code. These errors don't generate Python error messages and must be found through careful testing and debugging of the code's output.
+Logic errors are more subtle, as the code runs without stopping but produces an incorrect result because the program's logic is flawed.  Logic errors are also called **semantic errors**, because they are a mistake in the semantics (or meaning) of the code. These errors don't generate Python error messages and must be found through careful testing and debugging of the code's output.
 
 +++
 
@@ -596,7 +596,7 @@ A combination of variables, values, and operators.
 A type that represents integers and numbers with decimal parts.
 
 **formal language:**
-Any of the languages that people have designed for specific purposes, such as representing mathematical ideas or computer programs.
+Any language designed for specific purposes, such as representing mathematical ideas or computer programs.
 
 **function:**
 A named sequence of statements that performs some useful operation.
@@ -607,7 +607,7 @@ An expression -- or part of an expression -- that runs a function.
 It consists of the function name followed by an argument list in parentheses.
 
 **header:**
-The first line of a block of code.  Header lines end with a colon.
+The first line of a code block.  Header lines end with a colon.
 
 **integer division:**
 An operator, `//`, that divides two numbers and rounds down to an integer.
@@ -622,16 +622,16 @@ An error in a program that makes it produce incorrect output.
 A piece of code that repeats itself.
 
 **natural language:**
-Any of the languages that people speak that evolved naturally.
+Any language that people speak and that evolved naturally.
 
 **operand:**
-One of the values on which an operator operates.
+One of the values an operator operates on.
 
 **string:**
  A type that represents sequences of characters.
 
 **syntax error:**
-An error in a program that makes it impossible to run.
+An error in a program that prevents it from running.
 
 **type:**
 A category of values.
@@ -648,7 +648,7 @@ An integer, floating-point number, or string -- or one of other kinds of values 
 
 ### Ask a virtual assistant
 
-As you work through this book, there are several ways you can use a virtual assistant or chatbot (ChatGPT or Google Gemini) to help you learn.
+As you work through this book, you can use a virtual assistant or chatbot (ChatGPT or Google Gemini) in several ways to help you learn.
 
 * If you want to learn more about a topic in the chapter, or anything is unclear, you can ask for an explanation.
 
@@ -662,7 +662,7 @@ In each chapter, I'll suggest exercises you can do with a virtual assistant, but
 
 Here are some topics you could ask a virtual assistant about:
 
-* Earlier I mentioned bitwise operators but I didn't explain why the value of `7 ^ 2` is 5. Try asking "What are the bitwise operators in Python?" or "What is the value of `7 XOR 2`?"
+* Earlier I mentioned bitwise operators, but I didn't explain why the value of `7 ^ 2` is 5. Try asking "What are the bitwise operators in Python?" or "What is the value of `7 XOR 2`?"
 
 * I also mentioned the order of operations. For more details, ask "What is the order of operations in Python?"
 
@@ -680,17 +680,17 @@ If you get code from a chatbot, test it!
 
 ### Code Generation
 
-In addition to asking a virtual assistant for help, most IDE's now come with a built in Artificial Intelligence code completion feature.  These can be very useful in helping write code quickly, but they (generally) make it challenging to learn to code because they remove the step that uses your brain.  Using your brain is a necessary part of learning.  In Colab, you can turn the AI generation on by going to `Settings` ➡ `AI Assistance` and selecting `Show AI-powered inline completions`.  Turn it on and try it in the code blocks below.  When you start typing some code, `for` in the first example and `def` in the second example, the assistant will complete the code for you.  
+In addition to asking a virtual assistant for help, most IDEs now come with built-in AI code completion.  These can be very useful for writing code quickly, but they (generally) make it harder to learn to code because they remove the step that uses your brain.  Using your brain is a necessary part of learning.  In Colab, you can turn the AI generation on by going to `Settings` ➡ `AI Assistance` and selecting `Show AI-powered inline completions`.  Turn it on and try it in the code blocks below.  When you start typing some code, `for` in the first example and `def` in the second example, the assistant will complete the code for you.  
 
 ```{code-cell}
 # use AI Assistance to write a program that prints every even number between 0 and 50 (start by typing for)
 ```
 
 ```{code-cell}
-# use AI Assistance write a function that checks if a string is a palindrome (start by typing def)
+# use AI Assistance to write a function that checks if a string is a palindrome (start by typing def)
 ```
 
-Did you learn much here?  Do you know what the `%` sign means in the first example, or what the `[::-1]` means in the second?  Would you be able to use these pieces of code in a different context?  I strongly suggest that you ***do not use AI powered code generation*** when you are learning to program.  Wait until you do know how to program so that it can help you code more efficiently.  Until then, it is likely to just make coding seem more difficult.
+Did you learn much here?  Do you know what the `%` sign means in the first example, or what the `[::-1]` means in the second?  Can you use these pieces of code in a different context?  I strongly suggest that you ***do not use AI-powered code generation*** when you are learning to program.  Wait until you do know how to program so that it can help you code more efficiently.  Until then, it is likely to just make coding seem more difficult.
 
 +++
 
@@ -713,7 +713,7 @@ Did you learn much here?  Do you know what the `%` sign means in the first examp
 
 You might wonder what `round` does if a number ends in `0.5`.
 The answer is that it sometimes rounds up and sometimes rounds down.
-Try these examples and see if you can figure out what rule it follows.
+Try these examples and see what rule it follows.
 
 ```{code-cell}
 round(42.5)
@@ -731,9 +731,9 @@ If you are curious, ask a virtual assistant, "If a number ends in 0.5, does Pyth
 
 +++
 
-When you learn about a new feature, you should try it out and make mistakes on purpose.
+When you learn a new feature, try it out and make mistakes on purpose.
 That way, you learn the error messages, and when you see them again, you will know what they mean.
-It is better to make mistakes now and deliberately than later and accidentally.
+It is better to make mistakes deliberately now than accidentally later.
 
 1.  You can use a minus sign to make a negative number like `-2`. What happens if you put a plus sign before a number? What about `2++2`?
 
@@ -768,7 +768,7 @@ What is the type of the value of the following expressions? Make your best guess
 * `type`
 
 ```{code-cell}
-# use the type() function to find the type of a object
+# use the type() function to find the type of an object
 type(42)
 ```
 
@@ -780,9 +780,9 @@ The following questions give you a chance to practice writing arithmetic express
 
 1.  How many seconds are there in 42 minutes 42 seconds?
 
-2.  How many miles are there in 10 kilometers? Hint: there are 1.61 kilometers in a mile.
+2.  How many miles are there in 10 km? Hint: there are 1.61 km in a mile.
 
-3.  If you run a 10 kilometer race in 42 minutes 42 seconds, what is your average pace in seconds per mile?
+3.  If you run a 10 km race in 42 minutes 42 seconds, what is your average pace in seconds per mile?
     
 4.  What is your average pace in minutes and seconds per mile?
 
