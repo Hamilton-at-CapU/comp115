@@ -3,24 +3,11 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
 
-# Lab: DNA Analysis
-
-
-*“The genetic code is the set of rules used by living cells to translate information encoded within genetic material (DNA sequences) into proteins.”*  Every DNA sequence is composed of **triplets of nucleotides**, called **'codons'**. Each codon determines (ie encodes) which amino acid comes next during protein synthesis. https://en.wikipedia.org/wiki/Codon
-
-In this lab we will analyze DNA sequences.  We will represent DNA sequences as Python strings, like : 'GCTATGGAGCTT'.  Each letter (G, C, A, and T) reprsents a nucleotide base.  Each group of 3 letters is called a codon.  The "ATG" codon is a special START marker, where a protein translation begins.  Therefore, the DNA sequence above would have 4 codons: GCT, ATG, GAG, and CTT and would signal 'start protein translation' on the second codon.  There are also special STOP markers, 'TAA', 'TGA',  or 'TAG', that signals where the protein translation ends.  Note that there are three STOP markers, but only one START marker.
-
-This Lab has two parts:
-  - Part 1 covers Stings & Lists
-  - Part 2 covers Files & Dictionaries
-
-You will be given the solutions to Part 1 before you are asked to complete Part 2 so if you do not complete Part 1, you can still complete Part 2.
-
-+++
-
-**Start here:** press the power button ⏻ at the top of the page. That starts Python in your browser and runs the setup cell below. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
+**Start here:** press **Start Python** (⏻). It starts Python in your browser and runs the setup code below. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
 
 ```{code-cell}
 :tags: [hide-input]
@@ -61,6 +48,21 @@ if sys.platform == 'emscripten':
     get_ipython().events.register('pre_run_cell', limit_output)
     print('Python is ready.')
 ```
+
+# Lab: DNA Analysis
+
+
+*“The genetic code is the set of rules used by living cells to translate information encoded within genetic material (DNA sequences) into proteins.”*  Every DNA sequence is composed of **triplets of nucleotides**, called **'codons'**. Each codon determines (ie encodes) which amino acid comes next during protein synthesis. https://en.wikipedia.org/wiki/Codon
+
+In this lab we will analyze DNA sequences.  We will represent DNA sequences as Python strings, like : 'GCTATGGAGCTT'.  Each letter (G, C, A, and T) reprsents a nucleotide base.  Each group of 3 letters is called a codon.  The "ATG" codon is a special START marker, where a protein translation begins.  Therefore, the DNA sequence above would have 4 codons: GCT, ATG, GAG, and CTT and would signal 'start protein translation' on the second codon.  There are also special STOP markers, 'TAA', 'TGA',  or 'TAG', that signals where the protein translation ends.  Note that there are three STOP markers, but only one START marker.
+
+This Lab has two parts:
+  - Part 1 covers Stings & Lists
+  - Part 2 covers Files & Dictionaries
+
+You will be given the solutions to Part 1 before you are asked to complete Part 2 so if you do not complete Part 1, you can still complete Part 2.
+
++++
 
 # Part 1
 

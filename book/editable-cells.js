@@ -13,6 +13,9 @@
  *
  * Pressing the power button also runs the page's hidden setup cell once Python
  * is ready, so students start a page with one click (see "One-step start").
+ * The "Start here" note and setup cell are shaded as one header block with a
+ * "Start Python" button that stands in for the theme's power button (see
+ * "Start banner").
  *
  * Students type their code: pasting and dropping text into a cell are blocked.
  * This is a speed bump, not real protection (the browser's developer tools get
@@ -398,6 +401,110 @@
     }, 300);
   }
 
+  // ---- Start banner ---------------------------------------------------------
+  // The "Start here" note and the setup cell under it are shaded as one block,
+  // like a header at the top of the page, with a "Start Python" button in it.
+  // That button presses the theme's own power button, which is then hidden
+  // from the toolbar so there is only one place to start Python.
+  var POWER_SELECTOR = 'button[aria-label="start compute environment"]';
+  var startButton = null;
+  var starting = false;
+
+  function reactReady(el) {
+    return Object.keys(el).some(function (k) { return k.indexOf('__reactFiber') === 0; });
+  }
+
+  // The note's block: the child of the setup block's parent (or of one of its
+  // ancestors) that holds the "Start here:" text.
+  function startParts() {
+    var pre = setupCell();
+    var cell = pre && pre.closest('.myst-jp-nb-block');
+    if (!cell) return null;
+    var strong = Array.prototype.find.call(document.querySelectorAll('strong'), function (el) {
+      return /^\s*Start here:?\s*$/.test(el.textContent);
+    });
+    var note = null;
+    if (strong) {
+      for (var box = cell; box && box.parentElement; box = box.parentElement) {
+        if (box.parentElement.contains(strong)) {
+          for (note = strong; note.parentElement !== box.parentElement; note = note.parentElement) {}
+          cell = box;
+          break;
+        }
+      }
+    }
+    return { cell: cell, note: note, text: strong && strong.closest('p') };
+  }
+
+  function decorateStart() {
+    if (startButton && document.contains(startButton)) return updateStart();
+    var parts = startParts();
+    if (!parts || !parts.note || !parts.text || !reactReady(parts.text)) return;
+    document.documentElement.classList.add('c115-has-start');
+    parts.note.classList.add('c115-start', 'c115-start-note');
+    parts.cell.classList.add('c115-start', 'c115-start-cell');
+    startButton = document.createElement('button');
+    startButton.type = 'button';
+    startButton.className = 'c115-power';
+    startButton.addEventListener('click', function () {
+      var power = document.querySelector(POWER_SELECTOR);
+      if (!power || power.disabled) return;
+      starting = true;
+      power.click();
+      updateStart();
+    });
+    parts.text.insertBefore(startButton, parts.text.firstChild);
+    updateStart();
+  }
+
+  function setStartLabel(text, state) {
+    if (startButton.dataset.state === state) return;
+    startButton.dataset.state = state;
+    startButton.textContent = text;
+    startButton.disabled = state !== 'off';
+  }
+
+  function updateStart() {
+    if (!startButton) return;
+    var power = document.querySelector(POWER_SELECTOR);
+    if (setupRunButton()) {
+      starting = false;
+      setStartLabel('✓ Python is running', 'on');
+    } else if (power && (starting || power.disabled)) {
+      setStartLabel('⏻ Starting Python…', 'starting');
+    } else if (power) {
+      setStartLabel('⏻ Start Python', 'off');
+    } else {
+      setStartLabel('⏻ Start Python', 'missing'); // the theme offers no Python here
+    }
+  }
+
+  function startBannerStyle() {
+    var css =
+      // the theme's own power button (and its spinner): the banner has one
+      'html.c115-has-start ' + POWER_SELECTOR + ',' +
+      'html.c115-has-start .myst-jp-nb-toolbar-spinner { display: none !important; }\n' +
+      '.c115-start { background: #eef4fb; border: 1px solid #c7d8ee; padding-left: 16px; padding-right: 16px;' +
+      ' margin-left: 0; margin-right: 0; }\n' +
+      '.c115-start-note { border-bottom: 0; border-radius: 12px 12px 0 0; padding-top: 14px; padding-bottom: 2px;' +
+      ' margin-bottom: 0 !important; }\n' +
+      '.c115-start-note p { margin: 0 0 8px; }\n' +
+      '.c115-start-cell { border-top: 0; border-radius: 0 0 12px 12px; padding-bottom: 12px;' +
+      ' margin-top: 0 !important; margin-bottom: 28px !important; }\n' +
+      'html.dark .c115-start { background: #1b2433; border-color: #33435c; }\n' +
+      '.c115-power { display: inline-flex; align-items: center; gap: 6px; margin: 0 10px 6px 0;' +
+      ' padding: 5px 14px; border: 0; border-radius: 999px; background: #2563eb; color: #fff;' +
+      ' font: 600 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; vertical-align: middle; }\n' +
+      '.c115-power:hover { background: #1d4ed8; }\n' +
+      '.c115-power[data-state="starting"] { background: #64748b; cursor: progress; }\n' +
+      '.c115-power[data-state="on"] { background: #15803d; cursor: default; }\n' +
+      '.c115-power[data-state="missing"] { display: none; }\n';
+    var style = document.createElement('style');
+    style.id = 'comp115-start-style';
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
   // Sync just before a cell's Run button acts.
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('button');
@@ -419,6 +526,8 @@
   }, true);
 
   setUpHighlighting();
+  startBannerStyle();
+  setInterval(decorateStart, 400); // also follows the start button's state
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', scan);
   scan();
