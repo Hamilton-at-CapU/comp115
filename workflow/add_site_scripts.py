@@ -8,7 +8,10 @@ book/keystroke-replay.html, which gets none of the scripts.
 
 Run after `jupyter-book build --html`, from the repository root:
 
-    BASE_URL=/comp115 python workflow/add_site_scripts.py
+    python workflow/add_site_scripts.py
+
+Set BASE_URL (e.g. BASE_URL=/comp115) only if the site is served from a
+subfolder rather than the root of its domain.
 
 The MyST book theme has no setting for extra JavaScript, so this copies the
 scripts into book/_build/html and adds <script> tags to each HTML file.

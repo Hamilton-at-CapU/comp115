@@ -55,9 +55,13 @@
     return ('0000000' + h.toString(16)).slice(-8);
   }
 
+  // A page's name in saved work and keystroke recordings, such as
+  // '/comp115/labs/Hello_World'. The '/comp115' is kept from when the site was
+  // at hamilton-at-capu.github.io/comp115/, so work saved there still matches
+  // now that the site is at the root of comp115.ca.
   function currentPage() {
     var p = location.pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '');
-    return p || '/';
+    return '/comp115' + p.replace(/^\/comp115(?=\/|$)/, '');
   }
 
   function codeElement(pre) { return pre.querySelector('code') || pre; }

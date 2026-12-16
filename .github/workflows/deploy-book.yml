@@ -1,6 +1,6 @@
 # Build the Markdown course website in book/ with Jupyter Book 2 and publish it
 # to GitHub Pages. Requires Settings > Pages > Build and deployment > Source:
-# "GitHub Actions".
+# "GitHub Actions", and Custom domain: comp115.ca.
 name: Deploy course website
 
 on:
@@ -34,14 +34,11 @@ jobs:
       - name: Install Jupyter Book
         run: pip install "jupyter-book>=2.2,<3"
       - name: Build the site
+        # The site is served from the root of its own domain, https://comp115.ca/
+        # (Settings > Pages > Custom domain), so it needs no BASE_URL.
         working-directory: book
-        env:
-          # the site is served from https://<owner>.github.io/<repo>/
-          BASE_URL: /${{ github.event.repository.name }}
         run: jupyter-book build --html
       - name: Add the site scripts (editable cells, student accounts) to every page
-        env:
-          BASE_URL: /${{ github.event.repository.name }}
         run: python workflow/add_site_scripts.py
       - uses: actions/upload-pages-artifact@v3
         with:
