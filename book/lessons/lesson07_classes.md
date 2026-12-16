@@ -3,22 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Classes 
-
-At this point you know how to use functions to organize code and how to use built-in types to organize data.
-The next step is **object-oriented programming**, which uses programmer-defined types to organize both code and data.
-
-Python is an **object-oriented language** -- that is, it provides features that support object-oriented programming, which has these defining characteristics:
-
--   Most of the computation is expressed in terms of operations on objects.
-
--   Objects often represent things in the real world, and **methods** often correspond to the ways things in the real world interact.
-
--   Programs include class and method definitions.
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -88,6 +75,21 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# Classes 
+
+At this point you know how to use functions to organize code and how to use built-in types to organize data.
+The next step is **object-oriented programming**, which uses programmer-defined types to organize both code and data.
+
+Python is an **object-oriented language** -- that is, it provides features that support object-oriented programming, which has these defining characteristics:
+
+-   Most of the computation is expressed in terms of operations on objects.
+
+-   Objects often represent things in the real world, and **methods** often correspond to the ways things in the real world interact.
+
+-   Programs include class and method definitions.
+
++++
 
 ## Programmer-defined types
 

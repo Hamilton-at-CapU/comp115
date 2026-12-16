@@ -3,13 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Course Review
-
-This lesson is a review of the entire course.  It will collect the core concepts of the course with summaries of the concepts with simple examples followed by more advanced excercises. 
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser.
 
@@ -52,6 +48,12 @@ if sys.platform == 'emscripten':
     get_ipython().events.register('pre_run_cell', limit_output)
     print('Python is ready.')
 ```
+
+# Course Review
+
+This lesson is a review of the entire course.  It will collect the core concepts of the course with summaries of the concepts with simple examples followed by more advanced excercises. 
+
++++
 
 ---
 

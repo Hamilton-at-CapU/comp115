@@ -16,7 +16,8 @@ Changes made on the way:
   * the `download()` helper is replaced with a version that also works in the browser
     (Pyodide cannot open network sockets, so urllib cannot download files there);
   * download URLs point at raw.githubusercontent.com, which allows browser downloads;
-  * a first "Start here" setup cell is added (shown folded, with a "Source" button);
+  * a "Start here" setup cell is added (shown folded, with a "Source" button): at the very
+    top of lessons, above the title, and just after the title in labs;
   * in lessons, the "Before you begin" download/import cell (and its heading and note)
     is moved into that setup cell, so students run a single cell before the lesson.
 """
@@ -180,14 +181,22 @@ def convert(src: Path, dst: Path, kind: str):
     nb.cells = [c for c in (convert_cell(c) for c in nb.cells) if c is not None]
     # lessons: fold the "Before you begin" cell into the setup cell
     preamble = take_preamble(nb) if kind == "lessons" else None
-    # put the setup cells right after the title cell
-    nb.cells[1:1] = setup_cells(nb, preamble)
     nb.metadata = {
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
-        "jupytext": {"notebook_metadata_filter": "kernelspec", "cell_metadata_filter": "tags"},
+        "jupytext": {"notebook_metadata_filter": "kernelspec,site", "cell_metadata_filter": "tags"},
     }
+    if kind == "lessons":
+        # setup cells first, above the lesson's title and introduction. The
+        # title then can't be the theme's title block (which would show it a
+        # second time, above everything), so that block is hidden; MyST still
+        # takes the page title for the menu and browser tab from the heading.
+        nb.cells[0:0] = setup_cells(nb, preamble)
+        nb.metadata["site"] = {"hide_title_block": True}
+    else:
+        # labs: setup cells right after the title cell
+        nb.cells[1:1] = setup_cells(nb, preamble)
     text = jupytext.writes(nb, fmt="md:myst")
-    # keep only the kernelspec in the front matter
+    # keep only the kernelspec (and site options) in the front matter
     text = re.sub(r"^jupytext:\n(?:  .*\n)+", "", text, count=1, flags=re.M)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(text)

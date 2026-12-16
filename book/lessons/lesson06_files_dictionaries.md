@@ -3,24 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Dictionaries, Sets, and Files
-
-A **collection** is an object that contains other objects.  You can think of it like the English word collection, a car collection is a bunch of cars, a toy collection is a bunch of toys.  We have seen several build-in collection types in Python, including lists, tuples, and strings.  These are all sequence type collections, whose elements have a specific order that are accessed by an integer value index.  This lesson introduces two **unordered** collection types, dictionaries and sets:
-
-*   **Dictionary**: Unordered and mutable collection whose elements are key-value pairs, where the keys are unique and hashable.  Dictionary syntax has comma-separated `key`:`value` pairs enclosed in curly brackets `{}`, like `{'a':1, 'b':2, 'c':3}` .
-
-*   **Set**: Unorderd and mutable collection of unique, hashable elements.  Set syntax has elements enclosed in curly brackets `{}`, like `{1, 2, 3}`.
-
-
-We have seen the meanings of ordered and mutable in the previous lesson, but hashable is a new concept in this lesson.  
-
-A **hashable** object has a permanent, unchanging 'fingerprint' (called a hash value).  For example, a person's name is not a hash value because you can change it.  A person's Social Insurance Number is more like a hash value because it does not change over you lifetime.  Tuples and strings are hashable objects because they are immutable, while a list is not a hashable object because it is mutable.  
-
-In addition to covering dictionaries and sets in detail, this lesson with cover input and output (I/O) files.  Files are not inherently related to dictionaries and sets, they are included in this lesson because they are not large enough a topic to warrant their own lesson.
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -90,6 +75,23 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# Dictionaries, Sets, and Files
+
+A **collection** is an object that contains other objects.  You can think of it like the English word collection, a car collection is a bunch of cars, a toy collection is a bunch of toys.  We have seen several build-in collection types in Python, including lists, tuples, and strings.  These are all sequence type collections, whose elements have a specific order that are accessed by an integer value index.  This lesson introduces two **unordered** collection types, dictionaries and sets:
+
+*   **Dictionary**: Unordered and mutable collection whose elements are key-value pairs, where the keys are unique and hashable.  Dictionary syntax has comma-separated `key`:`value` pairs enclosed in curly brackets `{}`, like `{'a':1, 'b':2, 'c':3}` .
+
+*   **Set**: Unorderd and mutable collection of unique, hashable elements.  Set syntax has elements enclosed in curly brackets `{}`, like `{1, 2, 3}`.
+
+
+We have seen the meanings of ordered and mutable in the previous lesson, but hashable is a new concept in this lesson.  
+
+A **hashable** object has a permanent, unchanging 'fingerprint' (called a hash value).  For example, a person's name is not a hash value because you can change it.  A person's Social Insurance Number is more like a hash value because it does not change over you lifetime.  Tuples and strings are hashable objects because they are immutable, while a list is not a hashable object because it is mutable.  
+
+In addition to covering dictionaries and sets in detail, this lesson with cover input and output (I/O) files.  Files are not inherently related to dictionaries and sets, they are included in this lesson because they are not large enough a topic to warrant their own lesson.
+
++++
 
 ## Dictionaries
 

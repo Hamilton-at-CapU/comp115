@@ -3,24 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Sequences
-
-A **sequence** is an object that contains other objects in a particular order.  Each item stored in the sequence is called an **element** and each element can be accessed using an integer index that represents the position of the element in the sequence.  There are several build-in sequence types in Python, including:
-
-*   **Lists**: Mutable sequences whose elements can be any type.  List syntax has comma-separated elements enclosed in square brackets `[]`, like `[1, 2, 3]` or `['a', 'b', 'c']`.
-
-*   **Tuples**: Immutable sequences whose elements can be any type.  Tuple syntax has comma-separated elements enclosed in round brackets `()`, like `(1, 2, 3)` or `('a', 'b', 'c')`.
-
-*   **Strings**: Immutable sequences whose elements must be characters.  Strings are created by enclosing characters in quotes, like `'spam'` or `"hamster"`.
-
-Notice that lists are mutable, while tuples and strings are immutable.  **Mutable** means that elements can be changed (or 'mutated') after they have been created.  **Immutable** means can elements not be changed after they have been created.  The important difference between mutable and immutable will become clearer when we learn more about **aliasing** in this lesson.
-
-
-This lesson will cover each of these sequence types in detail. 
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -90,6 +75,23 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# Sequences
+
+A **sequence** is an object that contains other objects in a particular order.  Each item stored in the sequence is called an **element** and each element can be accessed using an integer index that represents the position of the element in the sequence.  There are several build-in sequence types in Python, including:
+
+*   **Lists**: Mutable sequences whose elements can be any type.  List syntax has comma-separated elements enclosed in square brackets `[]`, like `[1, 2, 3]` or `['a', 'b', 'c']`.
+
+*   **Tuples**: Immutable sequences whose elements can be any type.  Tuple syntax has comma-separated elements enclosed in round brackets `()`, like `(1, 2, 3)` or `('a', 'b', 'c')`.
+
+*   **Strings**: Immutable sequences whose elements must be characters.  Strings are created by enclosing characters in quotes, like `'spam'` or `"hamster"`.
+
+Notice that lists are mutable, while tuples and strings are immutable.  **Mutable** means that elements can be changed (or 'mutated') after they have been created.  **Immutable** means can elements not be changed after they have been created.  The important difference between mutable and immutable will become clearer when we learn more about **aliasing** in this lesson.
+
+
+This lesson will cover each of these sequence types in detail. 
+
++++
 
 ## Quick Intro to Methods
 

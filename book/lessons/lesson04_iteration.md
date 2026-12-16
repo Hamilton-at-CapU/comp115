@@ -3,11 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Iteration
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -77,6 +75,10 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# Iteration
+
++++
 
 Iteration is the ability to run a block of statements repeatedly. We've already seen a kind of iteration using a `for` loop.  In this lesson we will develop a deeper understanding of the `for` loop and be introduced to another type of loop, called a `while` loop.  But first, we need to understand a little more about sequences and updating variables because they are commonly used in loops.
 

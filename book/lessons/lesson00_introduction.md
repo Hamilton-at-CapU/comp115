@@ -3,11 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Welcome to COMP 115
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser.
 
@@ -50,6 +48,10 @@ if sys.platform == 'emscripten':
     get_ipython().events.register('pre_run_cell', limit_output)
     print('Python is ready.')
 ```
+
+# Welcome to COMP 115
+
++++
 
 ## A Very Important Acknowledgement
 
