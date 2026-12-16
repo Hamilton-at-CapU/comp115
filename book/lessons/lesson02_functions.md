@@ -15,12 +15,12 @@ These silly examples demonstrate an important feature -- the ability to write yo
 
 +++
 
-**Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser.
+**Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
 ```{code-cell}
 :tags: [hide-input]
 
-# Sets up Python to run in your browser. It does nothing in Colab or Jupyter.
+# Sets up Python to run in your browser. In Colab or Jupyter it only loads the lesson's code.
 import sys
 if sys.platform == 'emscripten':
     %pip install -q matplotlib
@@ -55,16 +55,8 @@ if sys.platform == 'emscripten':
                 stream = stream.stream
             setattr(sys, name, LimitedOutput(stream))
     get_ipython().events.register('pre_run_cell', limit_output)
-    print('Python is ready.')
-```
 
-### Before you begin...
-
-+++
-
-Once again, before working through the lesson, run the following code.
-
-```{code-cell}
+# Downloads and imports the code this lesson uses.
 from os.path import basename, exists
 
 def download(url):
@@ -89,6 +81,8 @@ download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/module
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/jupyturtle.py')
 
 import thinkpython
+
+print('Python is ready.')
 ```
 
 ## Defining new functions
