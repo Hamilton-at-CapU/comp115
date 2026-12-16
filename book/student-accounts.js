@@ -55,13 +55,10 @@
     return ('0000000' + h.toString(16)).slice(-8);
   }
 
-  // A page's name in saved work and keystroke recordings, such as
-  // '/comp115/labs/Hello_World'. The '/comp115' is kept from when the site was
-  // at hamilton-at-capu.github.io/comp115/, so work saved there still matches
-  // now that the site is at the root of comp115.ca.
+  // A page's name in saved work and keystroke recordings: its address, such as
+  // '/hello-world', or '/' for the home page.
   function currentPage() {
-    var p = location.pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '');
-    return '/comp115' + p.replace(/^\/comp115(?=\/|$)/, '');
+    return location.pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   }
 
   function codeElement(pre) { return pre.querySelector('code') || pre; }
@@ -114,26 +111,7 @@
       var orig = original.get(pre);
       if (code !== orig) list.push({ i: i, h: hash(orig), code: code });
     });
-    return { v: 2, saved: Date.now(), cells: list };
-  }
-
-  // Version 2 (December 2026): on lessons 1 to 7 the "Before you begin" cell
-  // (the page's second code cell, just after the setup cell) was folded into
-  // the setup cell. Work saved before then counts that cell, so every later
-  // cell is one place further on than it is now. Move it back, or edits to
-  // the blank exercise cells that come in a row would land one cell too late.
-  var FOLDED_PAGES = /^lesson0[1-7]-/;
-
-  function migrate(page, data) {
-    if (!data || !data.cells || (data.v || 1) >= 2) return data;
-    var name = page.replace(/\/+$/, '').split('/').pop().toLowerCase();
-    if (!FOLDED_PAGES.test(name)) return data;
-    var cells = [];
-    data.cells.forEach(function (c) {
-      if (c.i === 1) return; // the folded cell itself: nothing to put it in
-      cells.push(c.i > 1 ? { i: c.i - 1, h: c.h, code: c.code } : c);
-    });
-    return { v: 2, saved: data.saved, cells: cells };
+    return { v: 1, saved: Date.now(), cells: list };
   }
 
   // Put saved code back into the cells it came from. A cell is matched by its
@@ -242,7 +220,6 @@
         if (e && e.code !== 404) console.warn('COMP 115: could not load your saved work', e);
       }
     }
-    best = migrate(page, best);
     if (page === pageKey && best) {
       // Only put back what is newer than anything typed since the page opened.
       saved[page] = newer(saved[page], best);
@@ -547,14 +524,16 @@
   setInterval(tick, 500);
   tick();
 
-  // For keystroke-recorder.js, which records typing on lab pages.
+  // For keystroke-recorder.js, which records typing on lab pages, and
+  // editable-cells.js, which saves before it restarts Python.
   window.COMP115Accounts = {
     config: CONFIG,
     user: function () { return user; },
     cloud: function () { return cloud; },
     page: function () { return pageKey || currentPage(); },
     cells: cells,
-    codeText: codeText
+    codeText: codeText,
+    save: saveNow
   };
 
   if (CONFIG.project) {
