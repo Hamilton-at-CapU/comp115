@@ -1,0 +1,18 @@
+{
+  "name": "COMP 115",
+  "image": "mcr.microsoft.com/devcontainers/universal:6",
+  "postCreateCommand": "pip install 'jupyter-book>=2.2,<3'",
+  "forwardPorts": [3000, 3100],
+  "portsAttributes": {
+    "3000": { "label": "Live preview" },
+    "3100": { "label": "Preview content server", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "executablebookproject.myst-highlight"
+      ]
+    }
+  }
+}
