@@ -185,7 +185,7 @@
     var labs = {};
     meta.forEach(function (r) { labs[r.page] = true; });
     fill($('lab'), Object.keys(labs).sort().map(function (p) {
-      return { value: p, text: p.replace(/^.*\/labs\//, '') };
+      return { value: p, text: p.replace(/^\/comp115\//, '').replace(/^.*\/labs\//, '') };
     }), 'Choose a lab');
     fillStudents();
   }
