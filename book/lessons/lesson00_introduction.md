@@ -7,7 +7,7 @@ site:
   hide_title_block: true
 ---
 
-**Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser.
+**Start here:** press the power button ⏻ at the top of the page. That starts Python in your browser and runs the setup cell below. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
 
 ```{code-cell}
 :tags: [hide-input]

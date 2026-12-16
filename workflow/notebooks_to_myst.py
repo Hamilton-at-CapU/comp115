@@ -148,6 +148,18 @@ def take_preamble(nb):
     return code
 
 
+def start_note(loads_code):
+    """The "Start here" note. editable-cells.js runs the setup cell by itself
+    once the power button has started Python."""
+    what = "runs the setup cell below"
+    if loads_code:
+        what += ", which loads the code this lesson uses"
+    return ("**Start here:** press the power button ⏻ at the top of the page. "
+            f"That starts Python in your browser and {what}. "
+            "Wait until it says *Python is ready.* "
+            "(If nothing happens, run the cell below with ▶.)")
+
+
 def setup_cells(nb, preamble=None):
     """A note and a first cell that prepare Python in the browser.
 
@@ -157,13 +169,7 @@ def setup_cells(nb, preamble=None):
     code += "\n" + (preamble or "")
     needs_matplotlib = "diagram" in code or "matplotlib" in code
     install = "    %pip install -q matplotlib\n" if needs_matplotlib else ""
-    what = "to set up Python in your browser"
-    if preamble:
-        what += " and load the code this lesson uses"
-    note = nbformat.v4.new_markdown_cell(
-        "**Start here:** press the power button ⏻ at the top of the page, "
-        f"then run the cell below (▶) {what}."
-    )
+    note = nbformat.v4.new_markdown_cell(start_note(bool(preamble)))
     if preamble:
         colab = "In Colab or Jupyter it only loads the lesson's code."
         ending = f"\n# Downloads and imports the code this lesson uses.\n{preamble}\n\n{READY}"

@@ -39,6 +39,7 @@ python -m http.server -d book/_build/html 8000
 - Python runs in the browser via JupyterLite/Pyodide (`jupyter: lite: true` in `myst.yml`). No server.
 - A runnable cell is a ```` ```{code-cell} ```` block. `editable-cells.js` makes cells editable (the theme shows them read-only).
 - Syntax highlighting is done in `editable-cells.js` with the CSS Custom Highlight API (`CSS.highlights`): it colours text ranges without changing the cell's DOM, so saved work, paste blocking and recording are unaffected. It re-colours a cell whenever its text changes. The theme's own hljs colours are turned off in editable cells; browsers without the API keep them.
+- **One-step start:** pressing the theme's power button (`aria-label="start compute environment"`) makes `editable-cells.js` run the page's setup cell (found by its first line, `# Sets up Python to run in your browser`) as soon as its Run button is enabled. "Reset notebook and restart kernel" does the same. Keep that first line if you change the setup code.
 - **Paste and drag-and-drop are blocked in every code cell** (`BLOCK_PASTE = true` in `editable-cells.js`). Keep it that way unless asked.
 
 ## Student accounts and saved work (Appwrite)

@@ -11,6 +11,9 @@
  * Code cells get Python syntax highlighting that stays up to date as students
  * type (see the "Syntax highlighting" section below).
  *
+ * Pressing the power button also runs the page's hidden setup cell once Python
+ * is ready, so students start a page with one click (see "One-step start").
+ *
  * Students type their code: pasting and dropping text into a cell are blocked.
  * This is a speed bump, not real protection (the browser's developer tools get
  * around it). Set BLOCK_PASTE to false to allow pasting again.
@@ -352,12 +355,61 @@
     }
   }
 
+  // ---- One-step start ------------------------------------------------------
+  // Pressing the power button starts Python. The page's hidden "Start here"
+  // setup cell is then run by itself as soon as Python is ready, so starting
+  // a page is one click. The same happens after "Reset notebook and restart
+  // kernel", which forgets everything the setup cell did.
+  var SETUP_MARK = '# Sets up Python to run in your browser';
+  var SETUP_WAIT = 5 * 60 * 1000; // give up if Python isn't ready by then
+  var setupWanted = 0;            // when the power or restart button was pressed
+  var setupDelay = 0;             // ms to wait before looking for the Run button
+  var setupTimer = null;
+
+  function setupCell() {
+    var pres = document.querySelectorAll('.myst-jp-nb-block .myst-code pre');
+    for (var i = 0; i < pres.length; i++) {
+      // textContent, as innerText is empty while the cell's code is folded away
+      var text = (pres[i].querySelector('code') || pres[i]).textContent;
+      if (text.indexOf(SETUP_MARK) === 0) return pres[i];
+    }
+    return null;
+  }
+
+  function setupRunButton() {
+    var pre = setupCell();
+    return pre && runButtonFor(pre);
+  }
+
+  function runSetupWhenReady(delay) {
+    if (!setupCell()) return; // a page without a setup cell
+    setupWanted = Date.now();
+    setupDelay = delay;
+    if (setupTimer) return;
+    setupTimer = setInterval(function () {
+      var waited = Date.now() - setupWanted;
+      if (waited > SETUP_WAIT) { clearInterval(setupTimer); setupTimer = null; return; }
+      if (waited < setupDelay) return;
+      var button = setupRunButton();
+      if (!button || button.disabled) return; // Python not ready yet, or busy
+      clearInterval(setupTimer);
+      setupTimer = null;
+      button.click();
+    }, 300);
+  }
+
   // Sync just before a cell's Run button acts.
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('button');
     if (!button) return;
     var label = button.getAttribute('aria-label') || button.title || '';
-    if (/^run all/i.test(label)) {
+    if (/^start compute/i.test(label)) {
+      runSetupWhenReady(0);
+    } else if (/restart/i.test(label)) {
+      // the Run buttons stay on screen while the kernel restarts: wait a moment
+      // so the setup cell runs in the new kernel, not the old one
+      runSetupWhenReady(1500);
+    } else if (/^run all/i.test(label)) {
       event.preventDefault();
       event.stopPropagation();
       runAll();
