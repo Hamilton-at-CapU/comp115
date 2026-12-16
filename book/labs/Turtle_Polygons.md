@@ -3,13 +3,11 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
 
-# Lab: Turtle Polygons
-
-+++
-
-**Start here:** press the power button ⏻ at the top of the page. That starts Python in your browser and runs the setup cell below. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
+**Start here:** press **Start Python** (⏻). It starts Python in your browser and runs the setup code below. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
 
 ```{code-cell}
 :tags: [hide-input]
@@ -50,6 +48,10 @@ if sys.platform == 'emscripten':
     get_ipython().events.register('pre_run_cell', limit_output)
     print('Python is ready.')
 ```
+
+# Lab: Turtle Polygons
+
++++
 
 List all the authors of your lab (your group members) and your sources of assistance (for example, Runestone, ChatGPT, etc.)
 

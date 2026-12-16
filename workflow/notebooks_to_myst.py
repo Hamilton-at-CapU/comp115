@@ -16,8 +16,8 @@ Changes made on the way:
   * the `download()` helper is replaced with a version that also works in the browser
     (Pyodide cannot open network sockets, so urllib cannot download files there);
   * download URLs point at raw.githubusercontent.com, which allows browser downloads;
-  * a "Start here" setup cell is added (shown folded, with a "Source" button): at the very
-    top of lessons, above the title, and just after the title in labs;
+  * a "Start here" note and setup cell are added at the very top, above the title (the
+    cell is shown folded, with a "Source" button);
   * in lessons, the "Before you begin" download/import cell (and its heading and note)
     is moved into that setup cell, so students run a single cell before the lesson.
 """
@@ -149,13 +149,14 @@ def take_preamble(nb):
 
 
 def start_note(loads_code):
-    """The "Start here" note. editable-cells.js runs the setup cell by itself
-    once the power button has started Python."""
-    what = "runs the setup cell below"
+    """The "Start here" note. On the site, editable-cells.js puts a "Start Python"
+    button in front of it, shades it and the setup cell as one block, and runs
+    the setup cell by itself once Python has started."""
+    what = "runs the setup code below"
     if loads_code:
         what += ", which loads the code this lesson uses"
-    return ("**Start here:** press the power button ⏻ at the top of the page. "
-            f"That starts Python in your browser and {what}. "
+    return ("**Start here:** press **Start Python** (⏻). "
+            f"It starts Python in your browser and {what}. "
             "Wait until it says *Python is ready.* "
             "(If nothing happens, run the cell below with ▶.)")
 
@@ -191,16 +192,12 @@ def convert(src: Path, dst: Path, kind: str):
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
         "jupytext": {"notebook_metadata_filter": "kernelspec,site", "cell_metadata_filter": "tags"},
     }
-    if kind == "lessons":
-        # setup cells first, above the lesson's title and introduction. The
-        # title then can't be the theme's title block (which would show it a
-        # second time, above everything), so that block is hidden; MyST still
-        # takes the page title for the menu and browser tab from the heading.
-        nb.cells[0:0] = setup_cells(nb, preamble)
-        nb.metadata["site"] = {"hide_title_block": True}
-    else:
-        # labs: setup cells right after the title cell
-        nb.cells[1:1] = setup_cells(nb, preamble)
+    # setup cells first, above the page's title and introduction, as a header.
+    # The title then can't be the theme's title block (which would show it a
+    # second time, above everything), so that block is hidden; MyST still
+    # takes the page title for the menu and browser tab from the heading.
+    nb.cells[0:0] = setup_cells(nb, preamble)
+    nb.metadata["site"] = {"hide_title_block": True}
     text = jupytext.writes(nb, fmt="md:myst")
     # keep only the kernelspec (and site options) in the front matter
     text = re.sub(r"^jupytext:\n(?:  .*\n)+", "", text, count=1, flags=re.M)

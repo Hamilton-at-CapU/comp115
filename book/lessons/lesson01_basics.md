@@ -7,7 +7,7 @@ site:
   hide_title_block: true
 ---
 
-**Start here:** press the power button ⏻ at the top of the page. That starts Python in your browser and runs the setup cell below, which loads the code this lesson uses. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
+**Start here:** press **Start Python** (⏻). It starts Python in your browser and runs the setup code below, which loads the code this lesson uses. Wait until it says *Python is ready.* (If nothing happens, run the cell below with ▶.)
 
 ```{code-cell}
 :tags: [hide-input]
