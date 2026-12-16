@@ -3,16 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Conditionals
-
-The main topic of this chapter is the `if` statement, which executes different code depending on the state (or 'condition') of the program.
-And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion**.
-
-But we'll start with a couple new features: boolean expressions, and logical operators.
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -83,6 +76,15 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# Conditionals
+
+The main topic of this chapter is the `if` statement, which executes different code depending on the state (or 'condition') of the program.
+And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion**.
+
+But we'll start with a couple new features: boolean expressions, and logical operators.
+
++++
 
 ## Boolean Expressions
 

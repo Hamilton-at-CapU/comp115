@@ -3,16 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# The Basics
-
-We will start with the most basic elements of programming and work our way up.  In this lesson, we'll see how Python represents numbers, letters, and words, and how to perform arithmetic operations and simple repetitions.
-
-You will also start to learn the vocabulary of programming, including terms like **operator**, **expression**, **value**, and **type**.
-This vocabulary is important -- you will need it to understand the rest of the lessons, to communicate with other programmers, and to use and understand virtual assistants.
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -80,6 +73,15 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# The Basics
+
+We will start with the most basic elements of programming and work our way up.  In this lesson, we'll see how Python represents numbers, letters, and words, and how to perform arithmetic operations and simple repetitions.
+
+You will also start to learn the vocabulary of programming, including terms like **operator**, **expression**, **value**, and **type**.
+This vocabulary is important -- you will need it to understand the rest of the lessons, to communicate with other programmers, and to use and understand virtual assistants.
+
++++
 
 ## Formal and natural languages
 

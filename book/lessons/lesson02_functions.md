@@ -3,17 +3,9 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
+site:
+  hide_title_block: true
 ---
-
-# Functions
-
-In the previous chapter we used several functions provided by Python, like `int` and `float`, and a few provided by the `math` module, like `sqrt` and `pow`.
-In this chapter, you will learn how to create your own functions and run them.
-And we'll see how one function can call another.
-As examples, we'll display lyrics from Monty Python songs.
-These silly examples demonstrate an important feature -- the ability to write your own functions is the foundation of programming.
-
-+++
 
 **Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
@@ -84,6 +76,16 @@ import thinkpython
 
 print('Python is ready.')
 ```
+
+# Functions
+
+In the previous chapter we used several functions provided by Python, like `int` and `float`, and a few provided by the `math` module, like `sqrt` and `pow`.
+In this chapter, you will learn how to create your own functions and run them.
+And we'll see how one function can call another.
+As examples, we'll display lyrics from Monty Python songs.
+These silly examples demonstrate an important feature -- the ability to write your own functions is the foundation of programming.
+
++++
 
 ## Defining new functions
 
