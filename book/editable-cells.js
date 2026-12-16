@@ -8,6 +8,9 @@
  * It is added to every page by the build (see .github/workflows/deploy-book.yml).
  * Shift+Enter in a cell runs it.
  *
+ * Code cells get Python syntax highlighting that stays up to date as students
+ * type (see the "Syntax highlighting" section below).
+ *
  * Students type their code: pasting and dropping text into a cell are blocked.
  * This is a speed bump, not real protection (the browser's developer tools get
  * around it). Set BLOCK_PASTE to false to allow pasting again.
@@ -89,6 +92,7 @@
     pre.title = 'You can edit this code. Shift+Enter runs it.';
     target.addEventListener('input', function () { pre.dataset.edited = '1'; });
     if (BLOCK_PASTE) blockPaste(target);
+    watchHighlight(target);
     target.addEventListener('keydown', function (event) {
       if (event.key === 'Tab') {
         event.preventDefault();
@@ -141,6 +145,179 @@
     noticeTimer = setTimeout(function () { note.style.display = 'none'; }, 2500);
   }
 
+  // ---- Syntax highlighting -------------------------------------------------
+  //
+  // The theme colours a cell's starter code once, but anything typed (and any
+  // saved code put back by student-accounts.js) is plain text. So the cells
+  // are coloured with the browser's CSS Custom Highlight API instead: it
+  // paints colours over ranges of text without changing the page's elements,
+  // so the text students edit, save and get recorded stays exactly as it was.
+  // Browsers without the API (pre-2023 Safari, pre-2025 Firefox) keep the
+  // theme's colouring.
+
+  var HL = window.CSS && CSS.highlights && typeof Highlight === 'function';
+  var HL_TYPES = ['keyword', 'constant', 'builtin', 'string', 'comment', 'number',
+                  'defname', 'decorator'];
+  var highlights = {};
+  var cellRanges = new WeakMap(); // code element -> ranges it has in `highlights`
+  var pending = new Set();
+  var frame = 0;
+
+  var KEYWORDS = toSet('and as assert async await break class continue def del elif else ' +
+    'except finally for from global if import in is lambda nonlocal not or pass raise ' +
+    'return try while with yield');
+  var CONSTANTS = toSet('True False None');
+  var BUILTINS = toSet('abs all any ascii bin bool breakpoint bytearray bytes callable chr ' +
+    'classmethod complex delattr dict dir divmod enumerate eval exec filter float format ' +
+    'frozenset getattr globals hasattr hash help hex id input int isinstance issubclass ' +
+    'iter len list locals map max memoryview min next object oct open ord pow print ' +
+    'property range repr reversed round set setattr slice sorted staticmethod str sum ' +
+    'super tuple type vars zip self Exception ValueError TypeError KeyError IndexError ' +
+    'NameError ZeroDivisionError AttributeError RuntimeError StopIteration');
+
+  function toSet(words) {
+    var set = Object.create(null);
+    words.split(' ').forEach(function (w) { set[w] = true; });
+    return set;
+  }
+
+  // Split Python source into coloured tokens: [{type, start, end}, ...].
+  var TOKEN = new RegExp([
+    '(#[^\\n]*)',                                                      // 1 comment
+    '((?:[rRbBuUfF]{1,2})?(?:\'\'\'[\\s\\S]*?(?:\'\'\'|$)|"""[\\s\\S]*?(?:"""|$)' +
+      '|\'(?:\\\\.|[^\'\\\\\\n])*\'?|"(?:\\\\.|[^"\\\\\\n])*"?))',  // 2 string
+    '(@[A-Za-z_][\\w.]*)',                                            // 3 decorator
+    '((?:0[xXoObB][\\da-fA-F_]+|(?:\\d[\\d_]*\\.?[\\d_]*|\\.\\d[\\d_]*)(?:[eE][+-]?\\d+)?)[jJ]?)', // 4 number
+    '([A-Za-z_\\u00C0-\\uFFFF][\\w\\u00C0-\\uFFFF]*)'                 // 5 name
+  ].join('|'), 'g');
+
+  function tokenize(text) {
+    var tokens = [];
+    var afterDef = false;
+    var m;
+    TOKEN.lastIndex = 0;
+    while ((m = TOKEN.exec(text))) {
+      var type = null;
+      if (m[1]) type = 'comment';
+      else if (m[2]) type = 'string';
+      else if (m[3]) type = 'decorator';
+      else if (m[4]) type = 'number';
+      else if (m[5]) {
+        var word = m[5];
+        if (afterDef) type = 'defname';
+        else if (KEYWORDS[word]) type = 'keyword';
+        else if (CONSTANTS[word]) type = 'constant';
+        else if (BUILTINS[word] && text.charAt(m.index - 1) !== '.') type = 'builtin';
+        afterDef = word === 'def' || word === 'class';
+        if (type) tokens.push({ type: type, start: m.index, end: m.index + word.length });
+        continue;
+      }
+      afterDef = false;
+      tokens.push({ type: type, start: m.index, end: m.index + m[0].length });
+    }
+    return tokens;
+  }
+
+  // The text of a cell, with a map from text offsets back to the DOM. Some
+  // browsers put <br> elements in edited text; they count as newlines.
+  function textMap(el) {
+    var parts = [];
+    var text = '';
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.nodeType === 3) {
+        parts.push({ node: node, start: text.length });
+        text += node.data;
+      } else if (node.nodeName === 'BR') {
+        parts.push({ node: node, start: text.length, br: true });
+        text += '\n';
+      }
+    }
+    return { text: text, parts: parts };
+  }
+
+  function setBoundary(range, map, offset, isEnd) {
+    var parts = map.parts;
+    var lo = 0, hi = parts.length - 1;
+    while (lo < hi) { // last part that starts at or before offset (before, for an end)
+      var mid = (lo + hi + 1) >> 1;
+      if (parts[mid].start < offset || (!isEnd && parts[mid].start === offset)) lo = mid; else hi = mid - 1;
+    }
+    var part = parts[lo];
+    if (part.br) {
+      if (isEnd) range.setEndAfter(part.node); else range.setStartBefore(part.node);
+    } else {
+      var at = Math.min(offset - part.start, part.node.data.length);
+      if (isEnd) range.setEnd(part.node, at); else range.setStart(part.node, at);
+    }
+  }
+
+  function highlightCell(el) {
+    var old = cellRanges.get(el) || [];
+    old.forEach(function (item) { highlights[item.type].delete(item.range); });
+    var ranges = [];
+    if (el.isConnected) {
+      var map = textMap(el);
+      if (map.parts.length) {
+        tokenize(map.text).forEach(function (token) {
+          try {
+            var range = document.createRange();
+            setBoundary(range, map, token.start, false);
+            setBoundary(range, map, token.end, true);
+            highlights[token.type].add(range);
+            ranges.push({ type: token.type, range: range });
+          } catch (e) { /* skip a token we can't place */ }
+        });
+      }
+    }
+    cellRanges.set(el, ranges);
+  }
+
+  function scheduleHighlight(el) {
+    pending.add(el);
+    if (frame) return;
+    frame = requestAnimationFrame(function () {
+      frame = 0;
+      var cells = Array.from(pending);
+      pending.clear();
+      cells.forEach(highlightCell);
+    });
+  }
+
+  // Colour a cell now and again whenever its text changes: typing, saved
+  // code being put back, Reset, or the theme re-rendering it.
+  function watchHighlight(el) {
+    if (!HL) return;
+    new MutationObserver(function () { scheduleHighlight(el); })
+      .observe(el, { childList: true, characterData: true, subtree: true });
+    scheduleHighlight(el);
+  }
+
+  function setUpHighlighting() {
+    if (!HL) return;
+    HL_TYPES.forEach(function (type) {
+      highlights[type] = new Highlight();
+      CSS.highlights.set('comp115-' + type, highlights[type]);
+    });
+    // Colours follow the PyCharm light and dark themes. The theme's own
+    // colours are turned off in editable cells so typed and starter code match.
+    var light = { keyword: '#0033b3', constant: '#0033b3', builtin: '#871094', string: '#067d17',
+                  comment: '#6e6e6e', number: '#1750eb', defname: '#00627a', decorator: '#8a7700' };
+    var dark = { keyword: '#cf8e6d', constant: '#cf8e6d', builtin: '#c77dbb', string: '#6aab73',
+                 comment: '#8c9096', number: '#2aacb8', defname: '#56a8f5', decorator: '#b3ae60' };
+    var css = '.myst-jp-nb-block .myst-code pre[data-editable] code,' +
+              '.myst-jp-nb-block .myst-code pre[data-editable] code * {' +
+              'color: inherit !important; font-style: normal !important; font-weight: inherit !important; }\n';
+    HL_TYPES.forEach(function (type) {
+      css += '::highlight(comp115-' + type + ') { color: ' + light[type] + '; }\n';
+      css += 'html.dark ::highlight(comp115-' + type + ') { color: ' + dark[type] + '; }\n';
+    });
+    var style = document.createElement('style');
+    style.id = 'comp115-highlight-style';
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
   function runButtonFor(pre) {
     var buttons = document.querySelectorAll(RUN_SELECTOR);
     for (var i = 0; i < buttons.length; i++) {
@@ -189,6 +366,7 @@
     }
   }, true);
 
+  setUpHighlighting();
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', scan);
   scan();

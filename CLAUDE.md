@@ -38,6 +38,7 @@ python -m http.server -d book/_build/html 8000
 
 - Python runs in the browser via JupyterLite/Pyodide (`jupyter: lite: true` in `myst.yml`). No server.
 - A runnable cell is a ```` ```{code-cell} ```` block. `editable-cells.js` makes cells editable (the theme shows them read-only).
+- Syntax highlighting is done in `editable-cells.js` with the CSS Custom Highlight API (`CSS.highlights`): it colours text ranges without changing the cell's DOM, so saved work, paste blocking and recording are unaffected. It re-colours a cell whenever its text changes. The theme's own hljs colours are turned off in editable cells; browsers without the API keep them.
 - **Paste and drag-and-drop are blocked in every code cell** (`BLOCK_PASTE = true` in `editable-cells.js`). Keep it that way unless asked.
 
 ## Student accounts and saved work (Appwrite)
