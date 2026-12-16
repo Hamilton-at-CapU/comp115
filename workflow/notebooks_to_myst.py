@@ -15,7 +15,10 @@ Changes made on the way:
   * Colab/Jupyter cell metadata is dropped, except tags;
   * the `download()` helper is replaced with a version that also works in the browser
     (Pyodide cannot open network sockets, so urllib cannot download files there);
-  * download URLs point at raw.githubusercontent.com, which allows browser downloads.
+  * download URLs point at raw.githubusercontent.com, which allows browser downloads;
+  * a first "Start here" setup cell is added (shown folded, with a "Source" button);
+  * in lessons, the "Before you begin" download/import cell (and its heading and note)
+    is moved into that setup cell, so students run a single cell before the lesson.
 """
 
 import re
@@ -77,7 +80,7 @@ def convert_cell(cell):
 
 
 SETUP_CODE = """\
-# Sets up Python to run in your browser. It does nothing in Colab or Jupyter.
+# Sets up Python to run in your browser. {colab}
 import sys
 if sys.platform == 'emscripten':
 {install}    import builtins
@@ -111,29 +114,74 @@ if sys.platform == 'emscripten':
                 stream = stream.stream
             setattr(sys, name, LimitedOutput(stream))
     get_ipython().events.register('pre_run_cell', limit_output)
-    print('Python is ready.')
+{ending}
 """
 
+READY = "print('Python is ready.')"
 
-def setup_cells(nb):
-    """A note and a first cell that prepare Python in the browser."""
+# Markdown cells that introduce the "Before you begin" cell, removed along with it
+PREAMBLE_NOTE = re.compile(
+    r"before (you begin|we start)|run the following code|following cell downloads", re.I
+)
+
+
+def take_preamble(nb):
+    """Remove a lesson's "Before you begin" cell and its notes; return its code.
+
+    That cell is the lesson's first code cell, and defines download().
+    Returns None (and changes nothing) if there is no such cell.
+    """
+    first = next((i for i, c in enumerate(nb.cells) if c.cell_type == "code"), None)
+    if first is None or "def download(" not in nb.cells[first].source:
+        return None
+    code = nb.cells[first].source.strip("\n")
+    start, end = first, first + 1
+    while start > 1 and nb.cells[start - 1].cell_type == "markdown" \
+            and PREAMBLE_NOTE.search(nb.cells[start - 1].source):
+        start -= 1
+    # a lone separator line that followed the cell
+    if end < len(nb.cells) and nb.cells[end].cell_type == "markdown" \
+            and nb.cells[end].source.strip() in ("---", "***"):
+        end += 1
+    del nb.cells[start:end]
+    return code
+
+
+def setup_cells(nb, preamble=None):
+    """A note and a first cell that prepare Python in the browser.
+
+    preamble: the lesson's own download/import code, run at the end of the cell.
+    """
     code = "\n".join(c.source for c in nb.cells if c.cell_type == "code")
+    code += "\n" + (preamble or "")
     needs_matplotlib = "diagram" in code or "matplotlib" in code
     install = "    %pip install -q matplotlib\n" if needs_matplotlib else ""
+    what = "to set up Python in your browser"
+    if preamble:
+        what += " and load the code this lesson uses"
     note = nbformat.v4.new_markdown_cell(
         "**Start here:** press the power button ⏻ at the top of the page, "
-        "then run the cell below (▶) to set up Python in your browser."
+        f"then run the cell below (▶) {what}."
     )
-    cell = nbformat.v4.new_code_cell(SETUP_CODE.format(install=install).rstrip("\n"))
+    if preamble:
+        colab = "In Colab or Jupyter it only loads the lesson's code."
+        ending = f"\n# Downloads and imports the code this lesson uses.\n{preamble}\n\n{READY}"
+    else:
+        colab = "It does nothing in Colab or Jupyter."
+        ending = "    " + READY
+    source = SETUP_CODE.format(install=install, colab=colab, ending=ending)
+    cell = nbformat.v4.new_code_cell(source.rstrip("\n"))
     cell.metadata = {"tags": ["hide-input"]}
     return [note, cell]
 
 
-def convert(src: Path, dst: Path):
+def convert(src: Path, dst: Path, kind: str):
     nb = nbformat.read(src, as_version=4)
     nb.cells = [c for c in (convert_cell(c) for c in nb.cells) if c is not None]
+    # lessons: fold the "Before you begin" cell into the setup cell
+    preamble = take_preamble(nb) if kind == "lessons" else None
     # put the setup cells right after the title cell
-    nb.cells[1:1] = setup_cells(nb)
+    nb.cells[1:1] = setup_cells(nb, preamble)
     nb.metadata = {
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
         "jupytext": {"notebook_metadata_filter": "kernelspec", "cell_metadata_filter": "tags"},
@@ -149,7 +197,7 @@ def convert(src: Path, dst: Path):
 def main():
     for kind in ["lessons", "labs"]:
         for src in sorted((ROOT / "workbooks" / kind).glob("*.ipynb")):
-            convert(src, ROOT / "book" / kind / (src.stem + ".md"))
+            convert(src, ROOT / "book" / kind / (src.stem + ".md"), kind)
 
 
 if __name__ == "__main__":

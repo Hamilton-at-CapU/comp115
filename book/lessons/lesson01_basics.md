@@ -14,12 +14,12 @@ This vocabulary is important -- you will need it to understand the rest of the l
 
 +++
 
-**Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser.
+**Start here:** press the power button ⏻ at the top of the page, then run the cell below (▶) to set up Python in your browser and load the code this lesson uses.
 
 ```{code-cell}
 :tags: [hide-input]
 
-# Sets up Python to run in your browser. It does nothing in Colab or Jupyter.
+# Sets up Python to run in your browser. In Colab or Jupyter it only loads the lesson's code.
 import sys
 if sys.platform == 'emscripten':
     import builtins
@@ -53,16 +53,8 @@ if sys.platform == 'emscripten':
                 stream = stream.stream
             setattr(sys, name, LimitedOutput(stream))
     get_ipython().events.register('pre_run_cell', limit_output)
-    print('Python is ready.')
-```
 
-### Before we start...
-
-+++
-
-The following cell downloads a file and runs some code that is used specifically for this lesson. You don't have to understand this code yet, but you should run it before you do anything else in this notebook. Remember that you can run the code by selecting the cell and pressing the play button (a triangle in a circle) or hold down `Shift` and press `Enter`.
-
-```{code-cell}
+# Downloads and imports the code this lesson uses.
 from os.path import basename, exists
 
 def download(url):
@@ -85,11 +77,9 @@ def download(url):
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/thinkpython.py')
 
 import thinkpython
+
+print('Python is ready.')
 ```
-
----
-
-+++
 
 ## Formal and natural languages
 

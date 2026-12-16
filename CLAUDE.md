@@ -7,7 +7,7 @@ COMP 115 (intro Python, Capilano University) course website. Content comes from 
 - `book/` is the site (MyST Markdown, Jupyter Book 2). `book/myst.yml` holds the title and table of contents; `book/lessons/*.md` and `book/labs/*.md` are the pages.
 - `book/editable-cells.js`, `book/student-accounts.js`, `book/keystroke-recorder.js` are our own scripts. `book/keystroke-replay.html` is the instructor's replay page. `book/vendor/appwrite.js` is the vendored Appwrite SDK.
 - `workflow/add_site_scripts.py` runs after the build and injects the scripts into every HTML page (the MyST theme has no setting for extra JS).
-- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). `solutions/` are the answer notebooks; never publish them.
+- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). It adds a hidden "Start here" setup cell to every page (it shows a "Source" button) and, on lessons, folds the "Before you begin" download/import cell into it. `solutions/` are the answer notebooks; never publish them.
 - `workflow/appwrite_setup.mjs` sets up the Appwrite backend (see below).
 - `README.md`, `STUDENT_ACCOUNTS.md` and `docs/keystroke-recording.md` are the human docs. Keep them in step when behaviour changes.
 
@@ -60,6 +60,7 @@ So, unless the user accepts students losing saved work:
 - don't change `currentPage()` or the prefix;
 - don't rename lesson/lab files or change their slugs (the URL comes from the file name);
 - be aware that reordering cells or editing a cell's starter code stops that cell's saved edits from being restored (they stay in Appwrite, just aren't shown).
+- removing or inserting a code cell shifts the position of every later cell. Saved work stores `v`; bump it and add a step to `migrate()` in `student-accounts.js` (as was done for v2, when the lessons' "Before you begin" cell was folded into the setup cell), or runs of blank exercise cells get each other's answers.
 
 ## Keystroke recording
 
