@@ -7,6 +7,9 @@ Run from the repository root:
 Reads   workbooks/lessons/*.ipynb and workbooks/labs/*.ipynb (solutions already removed)
 Writes  book/lessons/*.md and book/labs/*.md
 
+lesson00_introduction.ipynb is skipped: it became the home page, book/index.md,
+which is edited by hand.
+
 The pages are MyST Markdown notebooks: prose is plain Markdown and each code cell is a
 ```{code-cell} python3``` block that students can run in the browser.
 
@@ -204,9 +207,14 @@ def convert(src: Path, dst: Path, kind: str):
     print(f"{src.relative_to(ROOT)} -> {dst.relative_to(ROOT)}")
 
 
+SKIP = {"lesson00_introduction"}  # now book/index.md, edited by hand
+
+
 def main():
     for kind in ["lessons", "labs"]:
         for src in sorted((ROOT / "workbooks" / kind).glob("*.ipynb")):
+            if src.stem in SKIP:
+                continue
             convert(src, ROOT / "book" / kind / (src.stem + ".md"), kind)
 
 

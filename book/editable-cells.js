@@ -17,6 +17,9 @@
  * "Start Python" button that stands in for the theme's power button (see
  * "Start banner").
  *
+ * "Reset notebook and restart kernel" reloads the page and starts Python again
+ * (see "Restart"), because the theme's own restart leaves the cells dead.
+ *
  * Students type their code: pasting and dropping text into a cell are blocked.
  * This is a speed bump, not real protection (the browser's developer tools get
  * around it). Set BLOCK_PASTE to false to allow pasting again.
@@ -361,12 +364,10 @@
   // ---- One-step start ------------------------------------------------------
   // Pressing the power button starts Python. The page's hidden
   // setup cell is then run by itself as soon as Python is ready, so starting
-  // a page is one click. The same happens after "Reset notebook and restart
-  // kernel", which forgets everything the setup cell did.
+  // a page is one click.
   var SETUP_MARK = '# Sets up Python to run in your browser';
   var SETUP_WAIT = 5 * 60 * 1000; // give up if Python isn't ready by then
-  var setupWanted = 0;            // when the power or restart button was pressed
-  var setupDelay = 0;             // ms to wait before looking for the Run button
+  var setupWanted = 0;            // when the power button was pressed
   var setupTimer = null;
 
   function setupCell() {
@@ -384,21 +385,53 @@
     return pre && runButtonFor(pre);
   }
 
-  function runSetupWhenReady(delay) {
+  function runSetupWhenReady() {
     if (!setupCell()) return; // a page without a setup cell
     setupWanted = Date.now();
-    setupDelay = delay;
     if (setupTimer) return;
     setupTimer = setInterval(function () {
       var waited = Date.now() - setupWanted;
       if (waited > SETUP_WAIT) { clearInterval(setupTimer); setupTimer = null; return; }
-      if (waited < setupDelay) return;
       var button = setupRunButton();
       if (!button || button.disabled) return; // Python not ready yet, or busy
       clearInterval(setupTimer);
       setupTimer = null;
       button.click();
     }, 300);
+  }
+
+  // ---- Restart --------------------------------------------------------------
+  // The theme's "Reset notebook and restart kernel" restarts Python but leaves
+  // the cells attached to the old kernel, so nothing runs until the page is
+  // reloaded. So that button reloads the page instead, and a note left in
+  // sessionStorage makes the reloaded page start Python by itself. Edited code
+  // is already saved in the browser and is put back by student-accounts.js.
+  var RESTART_KEY = 'comp115:restart';
+  var SAVE_WAIT = 3000; // ms to let online saves finish before reloading
+  var restarting = false;
+
+  function restart() {
+    if (restarting) return;
+    restarting = true;
+    try { sessionStorage.setItem(RESTART_KEY, location.pathname); } catch (e) { /* just reload */ }
+    var saves = [];
+    if (window.COMP115Accounts) saves.push(window.COMP115Accounts.save());
+    if (window.COMP115Recorder) saves.push(window.COMP115Recorder.flush());
+    Promise.race([
+      Promise.allSettled(saves),
+      new Promise(function (resolve) { setTimeout(resolve, SAVE_WAIT); })
+    ]).then(function () { location.reload(); });
+  }
+
+  // After a restart's reload: start Python again.
+  function startAfterRestart() {
+    var page = null;
+    try {
+      page = sessionStorage.getItem(RESTART_KEY);
+      sessionStorage.removeItem(RESTART_KEY);
+    } catch (e) { /* storage blocked */ }
+    if (page !== location.pathname) return;
+    startPython();
   }
 
   // ---- Start banner ---------------------------------------------------------
@@ -412,6 +445,47 @@
 
   function reactReady(el) {
     return Object.keys(el).some(function (k) { return k.indexOf('__reactFiber') === 0; });
+  }
+
+  // The theme's power button can be pressed before the theme has loaded what it
+  // needs to start Python; it then hangs, disabled, until the page is reloaded.
+  // It is ready once the theme's React context for Python holds a server.
+  function powerReady(power) {
+    var key = Object.keys(power).find(function (k) { return k.indexOf('__reactFiber') === 0; });
+    if (!key) return false;
+    var found = false;
+    for (var fiber = power[key]; fiber; fiber = fiber.return) {
+      var versions = [fiber, fiber.alternate]; // React keeps two; either may be current
+      for (var i = 0; i < 2; i++) {
+        var value = versions[i] && versions[i].memoizedProps && versions[i].memoizedProps.value;
+        if (!value || typeof value.connect !== 'function' || !('server' in value)) continue;
+        if (value.server) return true;
+        found = true;
+      }
+    }
+    // if a new theme version hides the context, settle for its scripts being loaded
+    return !found && !!(window.thebeCore && window.thebeLite);
+  }
+
+  // Press the theme's power button as soon as it is ready.
+  var START_WAIT = 60 * 1000; // give up if the theme isn't ready by then
+  function startPython() {
+    if (starting) return;
+    starting = true;
+    var page = location.pathname;
+    var began = Date.now();
+    var timer = setInterval(press, 200);
+    press();
+    function press() {
+      var power = document.querySelector(POWER_SELECTOR);
+      var giveUp = location.pathname !== page || Date.now() - began > START_WAIT;
+      if (giveUp) starting = false;
+      else if (!power || power.disabled || !powerReady(power)) return;
+      clearInterval(timer);
+      if (!giveUp) power.click();
+      updateStart();
+    }
+    updateStart();
   }
 
   // The note's block: the child of the setup block's parent (or of one of its
@@ -449,13 +523,7 @@
     startButton = document.createElement('button');
     startButton.type = 'button';
     startButton.className = 'c115-power';
-    startButton.addEventListener('click', function () {
-      var power = document.querySelector(POWER_SELECTOR);
-      if (!power || power.disabled) return;
-      starting = true;
-      power.click();
-      updateStart();
-    });
+    startButton.addEventListener('click', startPython);
     parts.text.insertBefore(startButton, parts.text.firstChild);
     updateStart();
   }
@@ -514,11 +582,11 @@
     if (!button) return;
     var label = button.getAttribute('aria-label') || button.title || '';
     if (/^start compute/i.test(label)) {
-      runSetupWhenReady(0);
+      runSetupWhenReady();
     } else if (/restart/i.test(label)) {
-      // the Run buttons stay on screen while the kernel restarts: wait a moment
-      // so the setup cell runs in the new kernel, not the old one
-      runSetupWhenReady(1500);
+      event.preventDefault();
+      event.stopPropagation();
+      restart();
     } else if (/^run all/i.test(label)) {
       event.preventDefault();
       event.stopPropagation();
@@ -530,6 +598,7 @@
 
   setUpHighlighting();
   startBannerStyle();
+  startAfterRestart();
   setInterval(decorateStart, 400); // also follows the start button's state
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', scan);

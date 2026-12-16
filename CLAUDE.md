@@ -4,11 +4,12 @@ COMP 115 (intro Python, Capilano University) course website. Content comes from 
 
 ## Layout
 
-- `book/` is the site (MyST Markdown, Jupyter Book 2). `book/myst.yml` holds the title and table of contents; `book/lessons/*.md` and `book/labs/*.md` are the pages.
+- `book/` is the site (MyST Markdown, Jupyter Book 2). `book/myst.yml` holds the title and table of contents; `book/lessons/*.md` and `book/labs/*.md` are the pages. The home page (`/`, "Welcome to COMP 115") is `book/index.md`.
 - `book/editable-cells.js`, `book/student-accounts.js`, `book/keystroke-recorder.js` are our own scripts. `book/keystroke-replay.html` is the instructor's replay page. `book/vendor/appwrite.js` is the vendored Appwrite SDK.
 - `workflow/add_site_scripts.py` runs after the build and injects the scripts into every HTML page (the MyST theme has no setting for extra JS).
-- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). It adds a "Start Python" note and a hidden setup cell to every page (it shows a "Source" button) and, on lessons, folds the "Before you begin" download/import cell into it. The note and setup cell go at the very top of every page, above the title (so the theme's title block is hidden with `site: hide_title_block: true`). Some lesson pages have been edited directly in `book/` (e.g. `lesson01_basics.md`), so re-running the converter would undo those edits: diff before committing. `solutions/` are the answer notebooks; never publish them.
+- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). It adds a "Start Python" note and a hidden setup cell to every page (it shows a "Source" button) and, on lessons, folds the "Before you begin" download/import cell into it. The note and setup cell go at the very top of every page, above the title (so the theme's title block is hidden with `site: hide_title_block: true`). Some lesson pages have been edited directly in `book/` (e.g. `lesson01_basics.md`), so re-running the converter would undo those edits: diff before committing. It skips `lesson00_introduction.ipynb`, whose page is now `book/index.md`, edited by hand. `solutions/` are the answer notebooks; never publish them.
 - `workflow/appwrite_setup.mjs` sets up the Appwrite backend (see below).
+- `workflow/appwrite_clear_work.mjs` deletes all saved work and recordings from Appwrite (counts only, unless run with `--yes`).
 - `README.md`, `STUDENT_ACCOUNTS.md` and `docs/keystroke-recording.md` are the human docs. Keep them in step when behaviour changes.
 
 ## Build and preview
@@ -39,7 +40,8 @@ python -m http.server -d book/_build/html 8000
 - Python runs in the browser via JupyterLite/Pyodide (`jupyter: lite: true` in `myst.yml`). No server.
 - A runnable cell is a ```` ```{code-cell} ```` block. `editable-cells.js` makes cells editable (the theme shows them read-only).
 - Syntax highlighting is done in `editable-cells.js` with the CSS Custom Highlight API (`CSS.highlights`): it colours text ranges without changing the cell's DOM, so saved work, paste blocking and recording are unaffected. It re-colours a cell whenever its text changes. The theme's own hljs colours are turned off in editable cells; browsers without the API keep them.
-- **One-step start:** pressing the theme's power button (`aria-label="start compute environment"`) makes `editable-cells.js` run the page's setup cell (found by its first line, `# Sets up Python to run in your browser`) as soon as its Run button is enabled. "Reset notebook and restart kernel" does the same. Keep that first line if you change the setup code.
+- **One-step start:** pressing the theme's power button (`aria-label="start compute environment"`) makes `editable-cells.js` run the page's setup cell (found by its first line, `# Sets up Python to run in your browser`) as soon as its Run button is enabled. Keep that first line if you change the setup code.
+- **Restart:** the theme's "Reset notebook and restart kernel" button leaves every cell dead until the page is reloaded (a theme bug). `editable-cells.js` intercepts it: it saves, reloads the page and presses the power button again (a `comp115:restart` note in `sessionStorage` carries this across the reload).
 - **Start banner:** `editable-cells.js` also shades the "Start Python" note (found by its bold `Start Python` above the setup cell) and the setup cell as one header block, puts a "Start Python" button in its upper right that presses the theme's power button, and hides the theme's own power button with CSS.
 - **Paste and drag-and-drop are blocked in every code cell** (`BLOCK_PASTE = true` in `editable-cells.js`). Keep it that way unless asked.
 
@@ -56,13 +58,13 @@ python -m http.server -d book/_build/html 8000
 
 ### Keep saved-work IDs stable
 
-Saved work and recordings are keyed by **page ID** = `'/comp115' + location.pathname` (normalised in `currentPage()` in `student-accounts.js`). The `/comp115` prefix is deliberate: it keeps work saved on the old github.io URL matching. Within a page, saved code is matched to a cell by position and a hash of its original code.
+Saved work and recordings are keyed by **page ID** = `location.pathname` (e.g. `/hello-world`, or `/` for the home page; normalised in `currentPage()` in `student-accounts.js`). Within a page, saved code is matched to a cell by position and a hash of its original code.
 
 So, unless the user accepts students losing saved work:
-- don't change `currentPage()` or the prefix;
+- don't change `currentPage()`;
 - don't rename lesson/lab files or change their slugs (the URL comes from the file name);
 - be aware that reordering cells or editing a cell's starter code stops that cell's saved edits from being restored (they stay in Appwrite, just aren't shown).
-- removing or inserting a code cell shifts the position of every later cell. Saved work stores `v`; bump it and add a step to `migrate()` in `student-accounts.js` (as was done for v2, when the lessons' "Before you begin" cell was folded into the setup cell), or runs of blank exercise cells get each other's answers.
+- removing or inserting a code cell shifts the position of every later cell, so runs of blank exercise cells can get each other's answers. Saved work stores a format version `v` (now 1): bump it and convert older work when it is loaded (in `loadPage()` in `student-accounts.js`).
 
 ## Keystroke recording
 
@@ -72,6 +74,6 @@ So, unless the user accepts students losing saved work:
 
 ## Testing
 
-- Test against the **real URL shapes** the deployed site produces (`/hello-world`, `/hello-world.html`, trailing slashes, the old `/comp115/...` prefix), not paths you assume from the folder layout. Build with `add_site_scripts.py` and look at the actual output, or check the live site.
+- Test against the **real URL shapes** the deployed site produces (`/hello-world`, `/hello-world.html`, trailing slashes), not paths you assume from the folder layout. Build with `add_site_scripts.py` and look at the actual output, or check the live site.
 - There is no test suite. For script changes, a Playwright run against the locally served build is the best check (Chromium is usually available).
 - Appwrite calls only work from a registered hostname, so sign-in and saving can't be fully tested from an arbitrary local port.
