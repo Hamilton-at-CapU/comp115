@@ -851,13 +851,3 @@ STOP_WORDS = {
 ```{code-cell}
 
 ```
-
----
-
-+++
-
-Created by Andrew Hamilton (2026) with assistance from Claude Haiku 4.5
-
-Code license: [MIT License](https://mit-license.org/)
-
-Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)

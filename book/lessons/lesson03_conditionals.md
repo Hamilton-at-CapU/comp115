@@ -1501,13 +1501,3 @@ def is_divisible(x, y):
 Ask a virtual assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
 
 Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this chapter.
-
-+++
-
-[Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
-
-Copyright 2024 [Allen B. Downey](https://allendowney.com), with modifications by Andrew Hamilton (2026)
-
-Code license: [MIT License](https://mit-license.org/)
-
-Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)

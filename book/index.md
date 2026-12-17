@@ -129,16 +129,4 @@ abs 42
 
 ## And Finally, A Very Important Acknowledgement
 
-The course content is based on [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html), by [Allen B. Downey](https://allendowney.com).  Allen Downey has generously provided the content under the [MIT License](https://mit-license.org/) and the text under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).  This generosity allows educators to customize high quality learning material for a specific course and allows students to learn with reduced financial burden.  Please consider supporting Allen directly by [buying Allen a coffee](buymeacoffee.com/allendowney).  This helps keep great learning material affordable for students like you.
-
-+++
-
-### Credits
-
-[Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
-
-Copyright 2024 [Allen B. Downey](https://allendowney.com) with modifications by Andrew Hamilton (2026), released under the same licences.
-
-Code license: [MIT License](https://mit-license.org/)
-
-Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+The course content is based on [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html), by [Allen B. Downey](https://allendowney.com).  Allen Downey has generously provided the content under the [MIT License](https://mit-license.org/) and the text under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).  This generosity allows educators to customize high quality learning material for a specific course and allows students to learn with reduced financial burden.  Please consider supporting Allen directly by [buying Allen a coffee](https://www.buymeacoffee.com/allendowney).  This helps keep great learning material affordable for students like you.

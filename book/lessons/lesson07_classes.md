@@ -1387,11 +1387,3 @@ birthday1.is_after(birthday2)  # should be False
 ```{code-cell}
 birthday2.is_after(birthday1)  # should be True
 ```
-
-[Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
-
-Copyright 2024 [Allen B. Downey](https://allendowney.com).  Modified by Andrew Hamilton (2026)
-
-Code license: [MIT License](https://mit-license.org/)
-
-Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
