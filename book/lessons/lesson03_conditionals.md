@@ -1166,15 +1166,15 @@ A language, or subset of a language, is Turing complete if it can perform any co
 %xmode Verbose
 ```
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
-* Ask a virtual assistant, "What are some uses of the modulus operator?"
+* Ask an AI assistant, "What are some uses of the modulus operator?"
 
 * Python provides operators to compute the logical operations `and`, `or`, and `not`, but it doesn't have an operator that computes the exclusive `or` operation, usually written `xor`. Ask an assistant "What is the logical xor operation and how do I compute it in Python?"
 
 In this chapter, we saw two ways to write an `if` statement with three branches, using a chained conditional or a nested conditional.
-You can use a virtual assistant to convert from one to the other.
-For example, ask a VA, "Convert this statement to a chained conditional."
+You can use an AI assistant to convert from one to the other.
+For example, ask an AI assistant, "Convert this statement to a chained conditional."
 
 ```{code-cell}
 x = 5
@@ -1191,7 +1191,7 @@ else:
         print('x is greater than y')
 ```
 
-Ask a VA, "Rewrite this statement with a single conditional."
+Ask an AI assistant, "Rewrite this statement with a single conditional."
 
 ```{code-cell}
 if 0 < x:
@@ -1199,7 +1199,7 @@ if 0 < x:
         print('x is a positive single-digit number.')
 ```
 
-See if a VA can simplify this unnecessary complexity.
+See if an AI assistant can simplify this unnecessary complexity.
 
 ```{code-cell}
 if not x <= 0 and not x >= 10:
@@ -1223,12 +1223,12 @@ It seems to work.
 countdown_by_two(6)
 ```
 
-But it has an error. Ask a virtual assistant what's wrong and how to fix it.
+But it has an error. Ask an AI assistant what's wrong and how to fix it.
 Paste the solution it provides back here and test it.
 
 +++
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
 In this chapter, we saw an incorrect function that can end without returning a value.
 
@@ -1262,7 +1262,7 @@ def is_divisible(x, y):
         return False
 ```
 
-Ask a virtual assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
+Ask an AI assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
 
 Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this chapter.
 
@@ -1372,7 +1372,7 @@ The following exercises use the `jupyturtle` module, described in Lesson 2.
 Read the following function and see if you can figure out what it does.
 Then run it and see if you got it right.
 Adjust the values of `length`, `angle` and `factor` and see what effect they have on the result.
-If you are not sure you understand how it works, try asking a virtual assistant.
+If you are not sure you understand how it works, try asking an AI assistant.
 
 ```{code-cell}
 from jupyturtle import forward, left, right, back
@@ -1397,7 +1397,7 @@ def draw(length):
 
 ### Exercise
 
-Ask a virtual assistant "What is the Koch curve?"
+Ask an AI assistant "What is the Koch curve?"
 
 To draw a Koch curve with length `x`, all you
 have to do is
@@ -1442,15 +1442,15 @@ for i in range(3):
 
 ### Exercise
 
-Virtual assistants know about the functions in the `jupyturtle` module, but there are many versions of these functions, with different names, so a VA might not know which one you are talking about.
+AI assistants know about the functions in the `jupyturtle` module, but there are many versions of these functions, with different names, so an AI assistant might not know which one you are talking about.
 
 To solve this problem, you can provide additional information before you ask a question.
 For example, you could start a prompt with "Here's a program that uses the `jupyturtle` module," and then paste in one of the examples from this chapter.
-After that, the VA should be able to generate code that uses this module.
+After that, the AI assistant should be able to generate code that uses this module.
 
-As an example, ask a VA for a program that draws a Sierpiński triangle.
+As an example, ask an AI assistant for a program that draws a Sierpiński triangle.
 The code you get should be a good starting place, but you might have to do some debugging.
-If the first attempt doesn't work, you can tell the VA what happened and ask for help -- or you can debug it yourself.
+If the first attempt doesn't work, you can tell the AI assistant what happened and ask for help -- or you can debug it yourself.
 
 ```{code-cell}
 
@@ -1464,7 +1464,7 @@ make_turtle(delay=0, height=200)
 draw_sierpinski(100, 3)
 ```
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
 In this chapter, we saw an incorrect function that can end without returning a value.
 
@@ -1498,6 +1498,6 @@ def is_divisible(x, y):
         return False
 ```
 
-Ask a virtual assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
+Ask an AI assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
 
 Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this chapter.

@@ -365,7 +365,7 @@ which, and so on. Reading from the bottom, `print` was called by `print_twice`, 
 When you create a variable outside of any function, it belongs to `__main__`.
 
 In the frame for `print`, the question mark indicates that we don't know the name of the parameter.
-If you are curious, ask a virtual assistant, "What are the parameters of the Python print function?"
+If you are curious, ask an AI assistant, "What are the parameters of the Python print function?"
 
 +++
 
@@ -1055,23 +1055,23 @@ A graphical representation of a stack of functions, their variables, and the val
 
 +++
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
 The statements in a function or a `for` loop are indented by four spaces, by convention.
 But not everyone agrees with that convention.
-If you are curious about the history of this great debate, ask a virtual assistant to "tell me about spaces and tabs in Python".
+If you are curious about the history of this great debate, ask an AI assistant to "tell me about spaces and tabs in Python".
 
-Virtual assistant are pretty good at writing small functions.
+AI assistants are pretty good at writing small functions.
 
-1. Ask your favorite VA to "Write a function called repeat that takes a string and an integer and prints the string the given number of times."
+1. Ask your favorite AI assistant to "Write a function called repeat that takes a string and an integer and prints the string the given number of times."
 
 2. If the result uses a `for` loop, you could ask, "Can you do it without a for loop?"
 
-3. Pick any other function in this chapter and ask a VA to write it. The challenge is to describe the function precisely enough to get what you want. Use the vocabulary you have learned so far in this book.
+3. Pick any other function in this chapter and ask an AI assistant to write it. The challenge is to describe the function precisely enough to get what you want. Use the vocabulary you have learned so far in this book.
 
-Virtual assistants are also pretty good at debugging functions.
+AI assistants are also pretty good at debugging functions.
 
-1. Ask a VA what's wrong with this version of `print_twice`.
+1. Ask an AI assistant what's wrong with this version of `print_twice`.
 
     ```
     def print_twice(string):
@@ -1079,7 +1079,7 @@ Virtual assistants are also pretty good at debugging functions.
         print(cat)
     ```
     
-And if you get stuck on any of the exercises below, consider asking a VA for help.
+And if you get stuck on any of the exercises below, consider asking an AI assistant for help.
 
 +++
 
