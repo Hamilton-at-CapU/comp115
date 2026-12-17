@@ -79,7 +79,7 @@ print('Lesson is ready.')
 We will start with the most basic elements of programming and work our way up.  In this lesson, we'll see how Python represents numbers, letters, and words, and how to perform arithmetic operations and simple repetitions.
 
 You will also start to learn the vocabulary of programming, including terms like **operator**, **expression**, **value**, and **type**.
-This vocabulary is important -- you will need it to understand the rest of the lessons, to communicate with other programmers, and to use and understand virtual assistants.
+This vocabulary is important -- you will need it to understand the rest of the lessons, to communicate with other programmers, and to use and understand AI assistants.
 
 +++
 
@@ -648,9 +648,9 @@ An integer, floating-point number, or string -- or one of other kinds of values 
 
 +++
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
-As you work through this book, you can use a virtual assistant or chatbot (ChatGPT or Google Gemini) in several ways to help you learn.
+As you work through this book, you can use an AI assistant or chatbot (ChatGPT or Google Gemini) in several ways to help you learn.
 
 * If you want to learn more about a topic in the chapter, or anything is unclear, you can ask for an explanation.
 
@@ -658,11 +658,11 @@ As you work through this book, you can use a virtual assistant or chatbot (ChatG
 
 * If your code produces an Error, you can click the "Explain Error" button for Gemini to explain that specific error.
 
-In each chapter, I'll suggest exercises you can do with a virtual assistant, but I encourage you to try things on your own and see what works for you.
+In each chapter, I'll suggest exercises you can do with an AI assistant, but I encourage you to try things on your own and see what works for you.
 
 +++
 
-Here are some topics you could ask a virtual assistant about:
+Here are some topics you could ask an AI assistant about:
 
 * Earlier I mentioned bitwise operators, but I didn't explain why the value of `7 ^ 2` is 5. Try asking "What are the bitwise operators in Python?" or "What is the value of `7 XOR 2`?"
 
@@ -674,7 +674,7 @@ Here are some topics you could ask a virtual assistant about:
 
 +++
 
-Most virtual assistants know about Python, so they answer questions like this pretty reliably.
+Most AI assistants know about Python, so they answer questions like this pretty reliably.
 But remember that these tools make mistakes.
 If you get code from a chatbot, test it!
 
@@ -682,7 +682,7 @@ If you get code from a chatbot, test it!
 
 ### Code Generation
 
-In addition to asking a virtual assistant for help, most IDEs now come with built-in AI code completion.  These can be very useful for writing code quickly, but they (generally) make it harder to learn to code because they remove the step that uses your brain.  Using your brain is a necessary part of learning.  In Colab, you can turn the AI generation on by going to `Settings` ➡ `AI Assistance` and selecting `Show AI-powered inline completions`.  Turn it on and try it in the code blocks below.  When you start typing some code, `for` in the first example and `def` in the second example, the assistant will complete the code for you.  
+In addition to asking an AI assistant for help, most IDEs now come with built-in AI code completion.  These can be very useful for writing code quickly, but they (generally) make it harder to learn to code because they remove the step that uses your brain.  Using your brain is a necessary part of learning.  In Colab, you can turn the AI generation on by going to `Settings` ➡ `AI Assistance` and selecting `Show AI-powered inline completions`.  Turn it on and try it in the code blocks below.  When you start typing some code, `for` in the first example and `def` in the second example, the assistant will complete the code for you.  
 
 ```{code-cell}
 # use AI Assistance to write a program that prints every even number between 0 and 50 (start by typing for)
@@ -725,7 +725,7 @@ round(42.5)
 round(43.5)
 ```
 
-If you are curious, ask a virtual assistant, "If a number ends in 0.5, does Python round up or down?"
+If you are curious, ask an AI assistant, "If a number ends in 0.5, does Python round up or down?"
 
 +++
 

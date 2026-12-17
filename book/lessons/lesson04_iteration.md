@@ -590,7 +590,7 @@ def incorrect_contains(word, character):
       return False
 ```
 
-Can you see what is wrong with the above algorithm?  If you can't see what is wrong, try asking an virtual assistant.
+Can you see what is wrong with the above algorithm?  If you can't see what is wrong, try asking an AI assistant.
 
 +++
 
@@ -778,7 +778,7 @@ If a test runs and the result is not as expected, the test fails.
 %xmode Verbose
 ```
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
 In `uses_any`, you might have noticed that the first `return` statement is inside the loop and the second is outside.
 
@@ -801,7 +801,7 @@ def uses_any_incorrect(word, letters):
             return False     # INCORRECT!
 ```
 
-Ask a virtual assistant what's wrong with this version.
+Ask an AI assistant what's wrong with this version.
 
 +++
 
@@ -992,7 +992,7 @@ If you have a working version of `uses_only`, see if you can write a version of 
 
 ### Exercise
 
-If you got stuck on the previous question, try asking a virtual assistant, "Given a function, `uses_only`, which takes two strings and checks that the first uses only the letters in the second, use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
+If you got stuck on the previous question, try asking an AI assistant, "Given a function, `uses_only`, which takes two strings and checks that the first uses only the letters in the second, use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
 
 Use `assert` statements to check the answer.
 
@@ -1004,7 +1004,7 @@ Use `assert` statements to check the answer.
 
 Now let's see if we can write `uses_all` based on `uses_any`.
 
-Ask a virtual assistant, "Given a function, `uses_any`, which takes two strings and checks whether the first uses any of the letters in the second, can you use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
+Ask an AI assistant, "Given a function, `uses_any`, which takes two strings and checks whether the first uses any of the letters in the second, can you use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
 
 If it says it can, be sure to test the result!
 

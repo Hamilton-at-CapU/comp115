@@ -977,13 +977,13 @@ Looping through a sequence and selecting or omitting elements.
 %xmode Verbose
 ```
 
-### Ask a virtual assistant
+### Ask an AI assistant
 
-In this chapter, I said the keys in a dictionary have to be hashable and I gave a short explanation. If you would like more details, ask a virtual assistant, "Why do keys in Python dictionaries have to be hashable?"
+In this chapter, I said the keys in a dictionary have to be hashable and I gave a short explanation. If you would like more details, ask an AI assistant, "Why do keys in Python dictionaries have to be hashable?"
 
 In [a previous section](section_dictionary_in_operator), we stored a list of words as keys in a dictionary so that we could use an efficient version of the `in` operator.
 We could have done the same thing using a `set`, which is another built-in data type.
-Ask a virtual assistant, "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
+Ask an AI assistant, "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
 
 +++
 
@@ -1102,7 +1102,7 @@ Each dictionary maps from a set of letters to the number of times they appear.
 Write a function called `add_counters` that takes two dictionaries like this and returns a new dictionary that contains all of the letters and the total number of times they appear in either word.
 
 There are many ways to solve this problem.
-Once you have a working solution, consider asking a virtual assistant for different solutions.
+Once you have a working solution, consider asking an AI assistant for different solutions.
 
 ```{code-cell}
 

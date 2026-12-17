@@ -1295,10 +1295,10 @@ The process of using dunder methods to change the way operators with with user-d
 
 +++
 
-## Ask a virtual assistant
+## Ask an AI assistant
 
 There is a lot of new vocabulary in this chapter.
-A conversation with a virtual assistant can help solidify your understanding.
+A conversation with an AI assistant can help solidify your understanding.
 Consider asking:
 
 * "What is the difference between a class and a type?"
@@ -1315,7 +1315,7 @@ Consider asking:
 
 * "Why are static methods called static?"
 
-Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic -- it is not the kind of code experienced programmers write.  Responses from a virtual assistant might use syntax that we have not covered yet.  If so, either ask it to explain the syntax so that you understand it, or ask it for version that exclude the syntax that you don't understand.  
+Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic -- it is not the kind of code experienced programmers write.  Responses from an AI assistant might use syntax that we have not covered yet.  If so, either ask it to explain the syntax so that you understand it, or ask it for version that exclude the syntax that you don't understand.  
 
 +++
 
