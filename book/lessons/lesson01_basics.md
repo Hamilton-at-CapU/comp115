@@ -521,6 +521,70 @@ You can use underscores to make large numbers easier to read.
 1_000_000
 ```
 
+## Lists
+
++++
+
+So far, each value we've used has been a single number or a single string.
+A **list** is a value that holds a sequence of other values, called its **elements**.
+To make a list, put the elements in square brackets, separated by commas.
+Here is a list of three integers.
+
+```{code-cell}
+[10, 20, 30]
+```
+
+The elements of a list can be any type, and they don't have to be the same type.
+This list contains a string, a floating-point number, and an integer.
+
+```{code-cell}
+['spam', 2.5, 42]
+```
+
+A list is a new type of value, and its type is `list`.
+
+```{code-cell}
+type([10, 20, 30])
+```
+
+Like any other value, a list can be given a name.
+The `len` function tells you how many elements a list has.
+
+```{code-cell}
+cheeses = ['Cheddar', 'Edam', 'Gouda']
+len(cheeses)
+```
+
+To get one element out of a list, put its position in square brackets after the list.
+The position is called an **index**, and, in Python, counting starts at `0`.
+So the first element has index `0` and the second has index `1`.
+
+```{code-cell}
+cheeses[0]
+```
+
+```{code-cell}
+cheeses[1]
+```
+
+Since counting starts at `0`, the last element of a list with three elements has index `2`.
+If you ask for an index that doesn't exist, you get an `IndexError`.
+
+```{code-cell}
+%%expect IndexError
+
+cheeses[3]
+```
+
+You can also change an element by assigning a new value to it.
+
+```{code-cell}
+cheeses[0] = 'Brie'
+cheeses
+```
+
+We'll learn much more about lists in later lessons.
+
 ## Repetition
 
 +++
@@ -544,6 +608,14 @@ When this `for` statement runs, it assigns the first value from `range` to `i` a
 When it reaches the end of the body, it loops back to the header, which is why this statement is called a **loop**.
 The second time through the loop, it assigns the next value from `range` to `i`, and displays it.
 Then, because that's the last value from `range`, the loop ends.
+
+A `for` loop can also go through the elements of a list.
+Each time through the loop, `cheese` refers to the next element.
+
+```{code-cell}
+for cheese in ['Cheddar', 'Edam', 'Gouda']:
+  print(cheese)
+```
 
 +++
 
@@ -591,6 +663,9 @@ Joining two strings end-to-end.
 **debugging:**
 The process of finding and correcting errors.
 
+**element:**
+One of the values in a list.
+
 **expression:**
 A combination of variables, values, and operators.
 
@@ -611,11 +686,17 @@ It consists of the function name followed by an argument list in parentheses.
 **header:**
 The first line of a code block.  Header lines end with a colon.
 
+**index:**
+An integer that gives the position of an element in a list. The first element has index `0`.
+
 **integer division:**
 An operator, `//`, that divides two numbers and rounds down to an integer.
 
 **integer:**
 A type that represents numbers with no fractional or decimal part.
+
+**list:**
+A value that holds a sequence of other values, written in square brackets.
 
 **logic error:**
 An error in a program that makes it produce incorrect output.
@@ -637,7 +718,7 @@ An error in a program that prevents it from running.
 
 **type:**
 A category of values.
-The types we have seen so far are integers (type `int`), floating-point numbers (type ` float`), and strings (type `str`).
+The types we have seen so far are integers (type `int`), floating-point numbers (type `float`), strings (type `str`), and lists (type `list`).
 
 **value:**
 An integer, floating-point number, or string -- or one of other kinds of values we will see later.
@@ -803,4 +884,20 @@ The modulo operator `%` can be very useful for periodic structures, like clocks,
 
 ```{code-cell}
 
+```
+
+### Exercise: lists
+
++++
+
+1.  Make a list of the days of the week, as strings, and give it the name `days`.
+
+2.  Use `len` to check that your list has seven elements.
+
+3.  Use an index to display the first day of the week, and another to display the last day. What index does the last day have, and why?
+
+4.  Use a `for` loop to print each day on its own line.
+
+```{code-cell}
+# make a list called days, then use it to answer the questions above
 ```
