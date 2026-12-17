@@ -93,7 +93,7 @@ Python is an **object-oriented language** -- that is, it provides features that 
 
 ## Programmer-defined types
 
-We have used many of Python's built-in types, like `int`, `float`, `string`, `dictionary` -- now we will define a new type.
+We have used many of Python's built-in types, like `int`, `float`, `str`, `list` and `dict` -- now we will define a new type.
 As a first example, we'll create a type called `Time` that represents a time of day.
 A programmer-defined type is called a **class**.
 A class definition looks like this:
@@ -179,7 +179,7 @@ total_minutes = lunch.hour * 60 + lunch.minute
 total_minutes
 ```
 
-And you can use the dot operator in an expression in an f-string.
+And, like any other expression, you can put an attribute in an f-string.
 
 ```{code-cell}
 f'{lunch.hour}:{lunch.minute}:{lunch.second}'
@@ -357,6 +357,8 @@ But for programmer-defined classes, the default behavior of the `==` operator is
 
 ## Pure functions
 
+In Lesson 2 we called a function **pure** if it doesn't display anything or have any other effect besides returning a value.
+Modifying an argument, as `increment_time` does, is another kind of side effect, so `increment_time` is not pure.
 We can use `copy` to write pure functions that don't modify their parameters.
 For example, here's a function that takes a `Time` object and a duration in hours, minutes and seconds.
 It makes a copy of the original object, uses `increment_time` to modify the copy, and returns it.
@@ -621,7 +623,7 @@ def print_time(time):
 
 In the definition above, there is no explicit connection between the definition of the `Time` class and the `print_time` function.  It is true that the `print_time` function assumes that `time` parameter is an object that has `hour`, `minute`, and `second` attributes, but the `print_time` function is not part of the `Time` class.
 
-We can make the connection explicit by rewriting a function as a **method**, which is defined inside a class definition.  
+We can make the connection explicit by rewriting a function as a **method**, which is defined inside a class definition.  In Lesson 5 we *used* methods that belong to strings and lists, like `upper` and `append`; now we will write our own.  
 
 +++
 
@@ -707,7 +709,7 @@ And here's a version rewritten as a method.
 The first line uses the special command `add_method_to`, which adds a method to a previously-defined class.
 This command works in a Jupyter notebook, but it is not part of Python, so it won't work in other environments.
 Normally, all methods of a class are inside the class definition, so they get defined at the same time as the class.
-But for this book, it is helpful to define one method at a time.
+But for this lesson, it is helpful to define one method at a time.
 
 As in the previous example, the method definition is indented and the name of the parameter is `self`.
 Other than that, the method is identical to the function.
@@ -762,8 +764,8 @@ The result is a new object that represents 9:40.
 start.print_time()
 ```
 
-Now that we have `Time.from_seconds`, we can use it to write `add_time` as a method.
-Here's the function from the previous chapter.
+Now that we have `Time.int_to_time`, we can use it to write `add_time` as a method.
+Here's the `add_time` function from earlier in this lesson.
 
 ```{code-cell}
 def add_time(time, hours, minutes, seconds):
@@ -838,7 +840,7 @@ For example, we wrote a method called `add_time` which adds two times together. 
 
 +++
 
-Remeber what happened when we used the built-in `print` method on a `Time` object?  It printed that the object is a `Time` object at some memory location.  
+Remember what happened when we used the built-in `print` function on a `Time` object?  It printed that the object is a `Time` object at some memory location.  
 
 ```{code-cell}
 print(end)
@@ -856,7 +858,7 @@ For example, here is a `__str__` method for a time object.
         return s
 ```
 
-This method is similar to `print_time`, from the previous chapter, except that it returns the string rather than printing it.
+This method is similar to `print_time`, from earlier in this lesson, except that it returns the string rather than printing it.
 
 You can invoke this method in the usual way.
 
@@ -1013,13 +1015,13 @@ Here is a list of some common operators that can be overloaded and their dunder 
 | // | `__floordiv__` | 
 | % | `__mod__` | 
 | == | `__eq__` | 
-| != | `__nq__` | 
+| != | `__ne__` | 
 | < | `__lt__` | 
 | > | `__gt__` | 
 
 +++
 
-For example, we can define a `__gt__` method to use `<` instread of our `is_after` method.
+For example, we can define a `__gt__` method to use `>` instead of our `is_after` method.
 
 ```{code-cell}
 %%add_method_to Time
@@ -1028,7 +1030,7 @@ For example, we can define a `__gt__` method to use `<` instread of our `is_afte
         return self.time_to_int() > other.time_to_int()
 ```
 
-Now we can use the `<` operator with `Time` objects
+Now we can use the `>` operator with `Time` objects
 
 ```{code-cell}
 t1 = Time(11, 12)
@@ -1160,7 +1162,7 @@ For example, if you are not sure what type an object is, you can ask.
 type(start)
 ```
 
-You can also use `isinstance` to check whether an object is an instance of a particular class.
+You can also use `isinstance`, which we used in Lesson 3 to check for integers, to check whether an object is an instance of a class you defined.
 
 ```{code-cell}
 isinstance(end, Time)
@@ -1213,7 +1215,7 @@ Then, at the beginning of each method you can check the arguments to make sure t
         return self.time_to_int() > other.time_to_int()
 ```
 
-The `assert` statement evaluates the expression that follows. If the result is `True`, it does nothing; if the result is `False`, it causes an `AssertionError`.
+Recall from Lesson 4 that an `assert` statement does nothing if its condition is `True` and causes an `AssertionError` if it is `False`.
 Here's an example.
 
 ```{code-cell}
@@ -1297,7 +1299,7 @@ The process of using dunder methods to change the way operators with with user-d
 
 ## Ask an AI assistant
 
-There is a lot of new vocabulary in this chapter.
+There is a lot of new vocabulary in this lesson.
 A conversation with an AI assistant can help solidify your understanding.
 Consider asking:
 
@@ -1315,7 +1317,7 @@ Consider asking:
 
 * "Why are static methods called static?"
 
-Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic -- it is not the kind of code experienced programmers write.  Responses from an AI assistant might use syntax that we have not covered yet.  If so, either ask it to explain the syntax so that you understand it, or ask it for version that exclude the syntax that you don't understand.  
+Because we are just getting started with object oriented programming, the code in this lesson is not idiomatic -- it is not the kind of code experienced programmers write.  Responses from an AI assistant might use syntax that we have not covered yet.  If so, either ask it to explain the syntax so that you understand it, or ask it for version that exclude the syntax that you don't understand.  
 
 +++
 
@@ -1356,13 +1358,13 @@ Throughout this lesson, we have written a `Time` class.  Practice writing classe
 
 1. Write a definition for a `Date` class that represents a date -- that is, a year, month, and day of the month.  Remember that attributes should be defined in the `__init__` method that takes `year`, `month`, and `day` as parameters and assigns those parameters to attributes. Create an object that represents June 22, 1933.
 
-3. Write an `__str__` method that uses an f-string to format the attributes and returns the result. If you test it with the `Date` you created, the result should be `1933-06-22`.
+2. Write an `__str__` method that uses an f-string to format the attributes and returns the result. If you test it with the `Date` you created, the result should be `1933-06-22`.
 
-4. Write an `__eq__` method that checks if `Date` objects are equal.  Hint: You might find it useful write a method called `to_tuple` that returns a tuple that contains the attributes of a `Date` object in year-month-day order.
+3. Write an `__eq__` method that checks if `Date` objects are equal.  Hint: You might find it useful to write a method called `to_tuple` that returns a tuple that contains the attributes of a `Date` object in year-month-day order; remember from Lesson 5 that tuples can be compared with `==` and `>`.
 
-5. Write a method called `is_after` that takes two `Date` objects and returns `True` if the first comes after the second. Create a second object that represents September 17, 1933, and check whether it comes after the first object.
+4. Write a method called `is_after` that takes two `Date` objects and returns `True` if the first comes after the second. Create a second object that represents September 17, 1933, and check whether it comes after the first object.
 
-6. Write a `__gt__` method that compares `Date` objects, where 'greater than' means 'later than' (or after).
+5. Write a `__gt__` method that compares `Date` objects, where 'greater than' means 'later than' (or after).
 
 ```{code-cell}
 

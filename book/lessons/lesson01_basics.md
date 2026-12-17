@@ -172,7 +172,10 @@ Integer division is also called "floor division" because it always rounds down (
 85 // 2
 ```
 
-Here is an example of how it can be useful in time calculations.  Don't normally write hours with decimal points, so we often want the number of hours in some number of minutes - without the remainder.
+Here is an example of how it can be useful in time calculations.  We don't normally write hours with decimal points, so we often want the number of hours in some number of minutes - without the remainder.
+
+The first line below, `minutes = 205`, gives the value `205` the name `minutes` so we can use it again in later lines.
+A name like this is called a **variable**; we will look at variables properly later in this lesson.
 
 ```{code-cell}
 minutes = 205
@@ -251,7 +254,7 @@ If you are not familiar with bitwise operators, the result might be unexpected:
 7 ^ 2
 ```
 
-I won't cover bitwise operators in this book, but you can read about
+I won't cover bitwise operators in this course, but you can read about
 them at <http://wiki.python.org/moin/BitwiseOperators>.
 
 +++
@@ -303,7 +306,7 @@ round(42.4)
 round(42.6)
 ```
 
-When you hover your cursor over a function, Colab shows a pop-up window with information about the function.  This is called a `docstring`, we will learn more about those later, but for now, remember that you can learn what a function does simply by hovering your cursor over it.
+In Colab and Jupyter, when you hover your cursor over a function, a pop-up window shows information about the function.  This is called a `docstring`; we will learn more about those in Lesson 2.  (On the course website there is no pop-up, but you can ask an AI assistant or look the function up in the [Python documentation](https://docs.python.org/3/library/functions.html).)
 
 +++
 
@@ -521,6 +524,285 @@ You can use underscores to make large numbers easier to read.
 1_000_000
 ```
 
+## Variables and statements
+
++++
+
+### Variables
+
+A **variable** is a name that refers to a value.
+To create a variable, we write an **assignment statement** like this.
+
+```{code-cell}
+n = 17
+```
+
+An assignment statement has three parts: the name of the variable on the left, the equals operator, `=`, and an expression on the right.
+In this example, the expression is an integer.
+In the following example, the expression is a floating-point number.
+
+```{code-cell}
+pi = 3.141592653589793
+```
+
+And in the following example, the expression is a string.
+
+```{code-cell}
+message = 'And now for something completely different'
+```
+
+When you run an assignment statement, there is no output.
+Python creates the variable and gives it a value, but the assignment statement has no visible effect.
+However, after creating a variable, you can use it as an expression.
+So we can display the value of `message` like this:
+
+```{code-cell}
+message
+```
+
+You can also use a variable as part of an expression with arithmetic operators.
+
+```{code-cell}
+n + 25
+```
+
+```{code-cell}
+2 * pi
+```
+
+And you can use a variable when you call a function.
+
+```{code-cell}
+round(pi)
+```
+
+```{code-cell}
+len(message)
+```
+
+We already used variables in this lesson: in `minutes = 205` and `remainder = minutes % 60`, `minutes` and `remainder` are variables.
+
++++
+
+### State diagrams
+
+A common way to represent variables on paper is to write the name with an arrow pointing to its value.
+This kind of figure is called a **state diagram** because it shows what state each of the variables is in (think of it as the variable's state of mind).
+Here is a state diagram for the three variables we just created.
+
+```
+n       ──>  17
+pi      ──>  3.141592653589793
+message ──>  'And now for something completely different'
+```
+
+We will use state diagrams throughout the course to show what variables refer to.
+
++++
+
+### Variable names
+
+Variable names can be as long as you like.
+They can contain both letters and numbers, but they can't begin with a number.
+It is legal to use uppercase letters, but it is conventional to use only lower case for variable names.
+
+The only punctuation that can appear in a variable name is the underscore character, `_`.
+It is often used in names with multiple words, such as `your_name` or `airspeed_of_unladen_swallow`.
+
+If you give a variable an illegal name, you get a syntax error.
+The name `million!` is illegal because it contains punctuation.
+
+```{code-cell}
+%%expect SyntaxError
+
+million! = 1000000
+```
+
+`76trombones` is illegal because it starts with a number.
+
+```{code-cell}
+%%expect SyntaxError
+
+76trombones = 'big parade'
+```
+
+`class` is also illegal, but it might not be obvious why.
+
+```{code-cell}
+%%expect SyntaxError
+
+class = 'Self-Defence Against Fresh Fruit'
+```
+
+It turns out that `class` is a **keyword**, which is a special word used to specify the structure of a program.
+Keywords can't be used as variable names.
+Here are a few of Python's keywords; you will meet most of them in this course.
+
+```
+and    def    elif   else   False  for    if     import
+in     is     None   not    or     pass   return True   while
+```
+
+You don't have to memorize this list. In most editors, keywords are shown in a different colour; if you try to use one as a variable name, you'll know.
+
++++
+
+### Expressions and statements
+
+So far we have seen two kinds of code:
+
+* An **expression**, like `n + 25`, is a combination of values, variables, operators and function calls. It has a value.
+
+* A **statement**, like `n = 17`, is a unit of code that does something but doesn't have a value. An assignment statement creates a variable and gives it a value.
+
+Running a statement is called **executing** it. When Python executes a statement, it does whatever the statement says. In general, statements don't have values.
+
++++
+
+### The import statement
+
+In order to use some Python features, you have to **import** them.
+For example, the following statement imports the `math` module.
+
+```{code-cell}
+import math
+```
+
+A **module** is a collection of variables and functions.
+The math module provides a variable called `pi` that contains the value of the mathematical constant $\pi$.
+We can display its value like this.
+
+```{code-cell}
+math.pi
+```
+
+To use a variable in a module, you have to use the **dot operator** (`.`) between the name of the module and the name of the variable.
+
+The math module also contains functions.
+For example, `sqrt` computes square roots.
+
+```{code-cell}
+math.sqrt(25)
+```
+
+And `pow` raises one number to the power of a second number.
+
+```{code-cell}
+math.pow(5, 2)
+```
+
+At this point we've seen two ways to raise a number to a power: we can use the `math.pow` function or the exponentiation operator, `**`.
+Either one is fine, but the operator is used more often than the function.
+
++++
+
+### The print function
+
+When you run code in a cell, Python shows the value of the *last* expression in the cell.
+
+```{code-cell}
+n + 1
+n + 2
+```
+
+To display more than one value, you can use the `print` function.
+
+```{code-cell}
+print(n + 1)
+print(n + 2)
+```
+
+`print` also works with strings, and it leaves out the quotation marks.
+
+```{code-cell}
+print('The value of pi is approximately')
+print(pi)
+```
+
+You can also give `print` several values, separated by commas, and it puts a space between them.
+
+```{code-cell}
+print('The value of pi is approximately', pi)
+```
+
++++
+
+### Arguments
+
+When you call a function, the expression in parentheses is called an **argument**.
+Normally we would say that a function "takes" an argument.
+For example, `abs` takes one argument, the number we want the absolute value of.
+
+Some functions take more than one argument.
+For example, `math.pow` takes two: the base and the exponent.
+And some functions can take a variable number of arguments.
+For example, `print` can take any number of arguments.
+
+```{code-cell}
+print('Any', 'number', 'of', 'arguments')
+```
+
+Some arguments are optional.
+For example, `round` can take a second argument, which is the number of decimal places to round off to.
+
+```{code-cell}
+round(math.pi, 3)
+```
+
+If you call a function and provide too many arguments, that's a `TypeError`.
+
+```{code-cell}
+%%expect TypeError
+
+float('123.0', 2)
+```
+
++++
+
+### f-strings
+
+We often want to build a string that contains the values of some variables.
+The easiest way is an **f-string** (short for "formatted string"): put the letter `f` in front of the opening quotation mark, then write expressions inside curly braces, `{}`.
+Python replaces each expression in braces with its value.
+
+```{code-cell}
+f'The value of n is {n}'
+```
+
+The expression in braces can be any expression, not just a variable.
+
+```{code-cell}
+f'Twice pi is {2 * pi} and the message has {len(message)} characters.'
+```
+
+f-strings are very handy with `print`, and you will see them in almost every lesson from now on.
+
+```{code-cell}
+minutes = 205
+print(f'{minutes} minutes is {minutes // 60} hours and {minutes % 60} minutes.')
+```
+
++++
+
+### Comments
+
+As programs get bigger, it is a good idea to add notes that explain in plain language what the program is doing.
+These notes are called **comments**, and they start with the `#` symbol.
+Everything from the `#` to the end of the line is ignored by Python.
+
+```{code-cell}
+# number of seconds in 42:42
+seconds = 42 * 60 + 42
+```
+
+A comment can also go at the end of a line.
+
+```{code-cell}
+miles = 10 / 1.61     # 10 kilometers in miles
+```
+
+Good comments explain *why* the code does something, or what a variable means; the code itself already says *what* it does.
+
 ## Lists
 
 +++
@@ -601,7 +883,7 @@ The second line is the **body**, which has to be indented.
 
 The header starts with the keyword `for`, a new variable named `i`, and another keyword, `in`.
 It uses the `range` function to create a sequence of two values: `0` and `1`.  
-In Python, we usually start counting from `0`.  Remember, you can hover your cursor over the function name to see information about it; try it with the `range` function above.
+In Python, we usually start counting from `0`.
 
 When this `for` statement runs, it assigns the first value from `range` to `i` and then runs the `print` function in the body, which displays `0`.
 
@@ -625,19 +907,19 @@ for cheese in ['Cheddar', 'Edam', 'Gouda']:
 
 Programmers make mistakes. For whimsical reasons, programming errors are called **bugs** and the process of tracking them down is called **debugging**. Programming, and especially debugging, sometimes brings out strong emotions. If you are struggling with a difficult bug, you might feel angry, sad, or embarrassed.  Preparing for these reactions might help you deal with them. Or maybe purchase an extra laptop for when your frustrations get the better of you and you decide to toss your laptop out the window.  
 
-Learning to debug can be frustrating, but it is a valuable skill that is useful for many activities beyond programming. At the end of each chapter, there is a section like this one with debugging suggestions. Hopefully they help!
+Learning to debug can be frustrating, but it is a valuable skill that is useful for many activities beyond programming. At the end of each lesson, there is a section like this one with debugging suggestions. Hopefully they help!
 
 +++
 
 ### Kinds of Errors
 
-We have seen one error message in this workbook: the `TypeError` we got when we tried to divide a string by an integer.  Broadly speaking, there are two different kinds of errors:
+We have seen several error messages in this lesson: a `SyntaxError` when we left the parentheses off `abs 42`, a `TypeError` when we tried to divide a string by an integer, and an `IndexError` when we asked for an element that isn't in a list.  Broadly speaking, there are three different kinds of errors:
 
 1. **Syntax Errors**
-Syntax errors happen when your code violates Python's grammatical rules. The program will not run until you fix them.  These errors produce Python error messages, like the `TypeError` we encountered earlier.  
+Syntax errors happen when your code violates Python's grammatical rules. The program will not run until you fix them.  These errors produce Python error messages, like the `SyntaxError` we got from `abs 42` or from an illegal variable name like `76trombones`.
 
 2. **Runtime Errors**
-Runtime errors occur while a program is running because the requested operation (perhaps division by zero) is invalid or cannot be executed with the values present during that run. The program typically terminates or throws an exception when this happens.
+Runtime errors occur while a program is running because the requested operation (perhaps division by zero) is invalid or cannot be executed with the values present during that run. The program stops and Python displays an error message, like the `TypeError` from `'126' / 3` or the `IndexError` from `cheeses[3]`.
 
 3. **Logic Errors**
 Logic errors are more subtle, as the code runs without stopping but produces an incorrect result because the program's logic is flawed.  Logic errors are also called **semantic errors**, because they are a mistake in the semantics (or meaning) of the code. These errors don't generate Python error messages and must be found through careful testing and debugging of the code's output.
@@ -648,8 +930,14 @@ Logic errors are more subtle, as the code runs without stopping but produces an 
 
 +++
 
+**argument:**
+A value provided to a function when the function is called.
+
 **arithmetic operator:**
 A symbol, like `+` and `*`, that denotes an arithmetic operation like addition or multiplication.
+
+**assignment statement:**
+A statement that gives a variable a value, like `n = 17`.
 
 **body:**
 The part of a loop that gets repeated.
@@ -657,17 +945,29 @@ The part of a loop that gets repeated.
 **bug:**
 An error in a program.
 
+**comment:**
+Text in a program, starting with `#`, that is there for people to read and is ignored by Python.
+
 **concatenation:**
 Joining two strings end-to-end.
 
 **debugging:**
 The process of finding and correcting errors.
 
+**dot operator:**
+The operator, `.`, used to get a function or variable from a module, like `math.sqrt`.
+
 **element:**
 One of the values in a list.
 
+**execute:**
+To run a statement and do what it says.
+
 **expression:**
 A combination of variables, values, and operators.
+
+**f-string:**
+A string with the letter `f` before the opening quote, in which expressions in curly braces are replaced by their values.
 
 **floating-point:**
 A type that represents integers and numbers with decimal parts.
@@ -686,6 +986,9 @@ It consists of the function name followed by an argument list in parentheses.
 **header:**
 The first line of a code block.  Header lines end with a colon.
 
+**import statement:**
+A statement that reads a module so that we can use the variables and functions it contains.
+
 **index:**
 An integer that gives the position of an element in a list. The first element has index `0`.
 
@@ -694,6 +997,9 @@ An operator, `//`, that divides two numbers and rounds down to an integer.
 
 **integer:**
 A type that represents numbers with no fractional or decimal part.
+
+**keyword:**
+A special word, like `for`, `def` or `class`, used to specify the structure of a program. Keywords can't be used as variable names.
 
 **list:**
 A value that holds a sequence of other values, written in square brackets.
@@ -704,11 +1010,23 @@ An error in a program that makes it produce incorrect output.
 **loop:**
 A piece of code that repeats itself.
 
+**module:**
+A collection of variables and functions, like the `math` module.
+
 **natural language:**
 Any language that people speak and that evolved naturally.
 
 **operand:**
 One of the values an operator operates on.
+
+**runtime error:**
+An error that happens while a program is running and makes it stop with an error message.
+
+**state diagram:**
+A picture of a set of variables and the values they refer to.
+
+**statement:**
+One or more lines of code that represent a command or action, like an assignment or a `for` loop.
 
 **string:**
  A type that represents sequences of characters.
@@ -723,6 +1041,9 @@ The types we have seen so far are integers (type `int`), floating-point numbers 
 **value:**
 An integer, floating-point number, or string -- or one of other kinds of values we will see later.
 
+**variable:**
+A name that refers to a value.
+
 +++
 
 ## Artificial Intelligence Assistance
@@ -731,15 +1052,15 @@ An integer, floating-point number, or string -- or one of other kinds of values 
 
 ### Ask an AI assistant
 
-As you work through this book, you can use an AI assistant or chatbot (ChatGPT or Google Gemini) in several ways to help you learn.
+As you work through these lessons, you can use an AI assistant or chatbot (ChatGPT or Google Gemini) in several ways to help you learn.
 
-* If you want to learn more about a topic in the chapter, or anything is unclear, you can ask for an explanation.
+* If you want to learn more about a topic in the lesson, or anything is unclear, you can ask for an explanation.
 
 * If you are having a hard time with any of the exercises, you can ask for help.
 
-* If your code produces an Error, you can click the "Explain Error" button for Gemini to explain that specific error.
+* If your code produces an error, you can paste the error message into an AI assistant and ask it to explain the error. (In Colab, the "Explain Error" button does this for you.)
 
-In each chapter, I'll suggest exercises you can do with an AI assistant, but I encourage you to try things on your own and see what works for you.
+In each lesson, I'll suggest exercises you can do with an AI assistant, but I encourage you to try things on your own and see what works for you.
 
 +++
 
@@ -751,7 +1072,7 @@ Here are some topics you could ask an AI assistant about:
 
 * The `round` function, which we used to round a floating-point number to the nearest integer, can take a second argument. Try asking "What are the arguments of the round function?" or "How do I round pi off to three decimal places?"
 
-* There's one more arithmetic operator I didn't mention; try asking "What is the modulus operator in Python?"
+* The modulus operator, `%`, behaves in a surprising way with negative numbers. Try asking "What is `-7 % 3` in Python, and why?"
 
 +++
 
@@ -763,7 +1084,7 @@ If you get code from a chatbot, test it!
 
 ### Code Generation
 
-In addition to asking an AI assistant for help, most IDEs now come with built-in AI code completion.  These can be very useful for writing code quickly, but they (generally) make it harder to learn to code because they remove the step that uses your brain.  Using your brain is a necessary part of learning.  In Colab, you can turn the AI generation on by going to `Settings` ➡ `AI Assistance` and selecting `Show AI-powered inline completions`.  Turn it on and try it in the code blocks below.  When you start typing some code, `for` in the first example and `def` in the second example, the assistant will complete the code for you.  
+In addition to asking an AI assistant for help, most IDEs now come with built-in AI code completion.  These can be very useful for writing code quickly, but they (generally) make it harder to learn to code because they remove the step that uses your brain.  Using your brain is a necessary part of learning.  The course website has no AI completion, but if you open this lesson in Colab you can turn it on by going to `Settings` ➡ `AI Assistance` and selecting `Show AI-powered inline completions`.  Turn it on and try it in the code blocks below.  When you start typing some code, `for` in the first example and `def` in the second example, the assistant will complete the code for you.  
 
 ```{code-cell}
 # use AI Assistance to write a program that prints every even number between 0 and 50 (start by typing for)
@@ -871,8 +1192,7 @@ The following questions give you a chance to practice writing arithmetic express
 
 5.  What is your average speed in miles per hour?
 
-If you already know about variables, you can use them for this exercise.
-If you don't, you can do the exercise without them -- and then we'll see them in the next chapter.
+Use variables to hold intermediate values, like the number of seconds or the number of miles, so you can use them in the later questions.
 
 ```{code-cell}
 

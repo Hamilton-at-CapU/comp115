@@ -100,8 +100,8 @@ fruit = 'banana'
 ```
 
 ### Lists
-Like a string, a **list** is a sequence of values. In a string, the
-values are characters; in a list, they can be any type.  There are several ways to create a new list; the simplest is to enclose the elements in square brackets (`[` and `]`).  Here is an example of a list of integers.
+We met lists in Lesson 1.  Like a string, a **list** is a sequence of values. In a string, the
+values are characters; in a list, they can be any type.  Here are a few lists we will use in this lesson, starting with a list of integers.
 
 ```{code-cell}
 numbers = [42, 123]
@@ -126,7 +126,7 @@ Lists can also have no elements, here is an example of an empty list.
 empty = []
 ```
 
-You can print the content of a list using the `print` function or (in Colab) simply by having the list the last statement in the cell.
+You can print the content of a list using the `print` function or simply by making the list the last expression in the cell.
 
 ```{code-cell}
 print(cheeses)
@@ -137,7 +137,7 @@ cheeses
 ```
 
 ### Elements are labeled by index
-Each element in sequence is labeled with an **index**, starting from 0.   The following figure shows the state diagram for `cheeses`, `numbers` and `empty`.  It also shows the state diagram for the string 'bananas'.  Notice that the indexing convention for strings is the same as for lists because both strings and lists sequences.
+As you saw with lists in Lesson 1, each element in a sequence is labeled with an **index**, starting from 0.   The following figure shows the state diagram for `cheeses`, `numbers` and `empty`.  It also shows the state diagram for the string 'bananas'.  Notice that the indexing convention for strings is the same as for lists because both strings and lists sequences.
 
 ```{code-cell}
 from diagram import make_list, Binding, Value
@@ -243,17 +243,30 @@ fruit[n-1]
 
 +++
 
-As we have seen earlier; if we want to execute some code a definite number of times, we can use a `for` statement.  Here's a simple example.
+We have been using `for` loops since Lesson 1 to execute some code a definite number of times.  As a reminder, here is a loop that runs six times.
 
 ```{code-cell}
 for i in range(6):
   print(i)
 ```
 
-The first line is a **header** that starts with the `for` statement, followed by the **loop variable** name, then the `in` keyword and a sequence of some kind, finally ending with a colon.  The second line is the **body**, which has to be indented.
+The header is the keyword `for`, the **loop variable** (here `i`), the keyword `in`, a sequence of some kind, and a colon.  The indented body runs once for each value in the sequence.
 
-The header starts with the keyword `for`, a new variable named `i`, and the keyword, `in`.
-It uses the `range` function to create a sequence of six integers, from `0` to `5`.  When it gets to the end of the body, it loops back around to the header. The second time through the loop, it assigns the next value from `range` to `i`, and displays it. This continues until `i` is assigned that last value from `range`, `5`, and the loop ends.
+So far we have only called `range` with one argument, which counts from `0` up to (but not including) that number.  `range` can also take two arguments, a start and a stop:
+
+```{code-cell}
+for i in range(2, 6):
+  print(i)
+```
+
+And a third argument, the **step**, which is how much to count by each time.  A negative step counts down.
+
+```{code-cell}
+for i in range(10, 0, -3):
+  print(i)
+```
+
+Like `range(6)`, `range(2, 6)` and `range(10, 0, -3)` include the start but stop *before* the stop value.
 
 +++
 
@@ -286,7 +299,7 @@ Looping by item is typically simpler and less prone to bugs.  However, when you 
 
 +++
 
-As you may have discovered, it is legal to make more than one assignment to the same variable.
+You may have noticed in Lesson 1 that we assigned a value to `minutes` more than once: it is legal to make more than one assignment to the same variable.
 A new assignment makes an existing variable refer to a new value (and therefore stop referring to the old value).
 
 For example, here is an initial assignment that creates a variable.
@@ -526,11 +539,13 @@ character = 'c'
 print(f"There are {letter_count(word, character)} {character}'s in {word}")
 ```
 
-There are, of course, 2 c's in 'Circus', but because the equality operator `==` is case sensitive, so it only evaluates to `True` for the lower case 'c'.  We can fix this using the `lower` feature of strings which converts a string into all lower case letters.
+There are, of course, 2 c's in 'Circus', but because the equality operator `==` is case sensitive, so it only evaluates to `True` for the lower case 'c'.  We can fix this using `lower`, which converts a string into all lower case letters.
 
 ```{code-cell}
 'Flying Circus'.lower()
 ```
+
+`lower` is a **method**: a function that belongs to a value and is called by putting a dot and the method's name after the value, like `word.lower()`.  We will learn more about methods in Lesson 5.
 
 Therefore, our `letter_count` function can now be written more generally to be case insensitive
 
@@ -737,12 +752,6 @@ We can see that the `'banana'` assertion fails, so there must be something wrong
 **loop variable:**
 A variable defined in the header of a `for` loop.
 
-**file object:**
-An object that represents an open file and keeps track of which parts of the file have been read or written.
-
-**method:**
- A function that is associated with an object and called using the dot operator.
-
 **update:**
 An assignment statement that give a new value to a variable that already exists, rather than creating a new variables.
 
@@ -755,8 +764,29 @@ Increase the value of a variable.
 **decrement:**
 Decrease the value of a variable.
 
+**augmented assignment:**
+An operator, like `+=`, that updates a variable in place, so `z += 2` means `z = z + 2`.
+
 **counter:**
  A variable used to count something, usually initialized to zero and then incremented.
+
+**while loop:**
+A loop that repeats its body as long as a condition is true.
+
+**infinite loop:**
+A loop whose condition never becomes false, so it never ends.
+
+**break:**
+A statement that ends a loop immediately.
+
+**continue:**
+A statement that skips the rest of the current time through a loop and goes on to the next.
+
+**nested loop:**
+A loop inside the body of another loop.
+
+**assert statement:**
+A statement that checks that a condition is true and causes an `AssertionError` if it is not.
 
 **linear search:**
 A computational pattern that searches through a sequence of elements and stops when it finds what it is looking for.
@@ -780,7 +810,7 @@ If a test runs and the result is not as expected, the test fails.
 
 ### Ask an AI assistant
 
-In `uses_any`, you might have noticed that the first `return` statement is inside the loop and the second is outside.
+Here is a function called `uses_any` that checks whether a word uses any of the letters in a string. It works like `contains`, from the Linear Search section. Notice that the first `return` statement is inside the loop and the second is outside. (Run this cell: some of the exercises below use `uses_any`.)
 
 ```{code-cell}
 def uses_any(word, letters):
@@ -810,7 +840,7 @@ Ask an AI assistant what's wrong with this version.
 Write a function named `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the forbidden letters.
 
 Here's an outline of the function that includes two assert statements.
-Fill in the function so it passes these tests, and add at least one more doctest.
+Fill in the function so it passes these tests, and add at least one more assert statement.
 
 ```{code-cell}
 def uses_none(word, forbidden):
@@ -921,10 +951,10 @@ According to the "Spelling Bee" rules,
 
 * Each puzzle includes at least one "pangram" which uses every letter. These are worth 7 extra points!
 
-Write a function called `score_word` that takes a word and a string of available letters and returns its score.
+Write a function called `word_score` that takes a word and a string of available letters and returns its score.
 You can assume that the word is acceptable.
 
-Again, here's an outline of the function with doctests.
+Again, here's an outline of the function with assert statements.
 
 ```{code-cell}
 def word_score(word, available):
@@ -944,6 +974,7 @@ assert word_score('cartload', 'ACDLORT') == 15, "score for 'cartload' is 15"
 ```
 
 When all of your functions pass their tests, use the following loop to search the word list for acceptable words and add up their scores.
+It reads the words from the file `words.txt` (downloaded earlier in this lesson); you don't need to understand the file code yet, we will cover files in Lesson 6.
 
 ```{code-cell}
 available = 'ACDLORT'

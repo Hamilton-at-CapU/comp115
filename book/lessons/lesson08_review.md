@@ -81,7 +81,7 @@ A function is a block of organized, reusable code that performs a specific task.
 
 * **Calling a Function**: To execute the code inside a function, you 'call' the function often passing in actual values (arguments) for its parameters.
 
-* **Scope**: This refers to the region of the program where a variable is accessible. Variables defined inside a function are typically local to that function and cannot be accessed from outside.
+* **Local variables**: Variables and parameters defined inside a function are local to that function and cannot be accessed from outside (Lesson 2).
 
 * **Unit Tests** Code used to validate the function operates correctly, simple unit tests use 'assert' statements.
 
@@ -341,9 +341,9 @@ Dictionaries are unordered collections of key:value pairs in Python, enclosed in
 In essence, dictionaries are powerful data structures for mapping meaningful labels to values, enabling you to write more expressive and maintainable code when working with structured data where named access is more important than positional access.
 
 ```{code-cell}
-country_capitals = dict(Canada="Ottawa", England="London", Germany="Berlin")
+country_capitals = {"Canada": "Ottawa", "England": "London", "Germany": "Berlin"}
 country_capitals["India"] = "New Delhi"
-country_capitals.update({"Japan": "Tokyo", "Australia": "Canberra"})
+country_capitals["Japan"] = "Tokyo"
 
 # Loop over the dictionary
 for key, value in country_capitals.items():
@@ -372,7 +372,7 @@ Sets are unordered collections of unique items in Python, enclosed in curly brac
 
 * **Adding Elements**: Use `.add(item)` to add a single item or `.update(iterable)` to add multiple items from a list, tuple, or another set.
 
-* **Removing Elements**: Use `.remove(item)` to remove an item (raises an error if not found) or `.discard(item)` (does nothing if not found). 
+* **Removing Elements**: Use `.remove(item)` to remove an item (raises an error if not found).
 
 * **Set Operations**:
     - **Union**: `set1 | set2` or `set1.union(set2)` – combines all unique elements from both sets.
@@ -439,7 +439,6 @@ File Input/Output (I/O) is how programs read data from and write data to files. 
 * **Reading**: Common methods include:
   * `f.read()` — read the entire file as a string
   * `f.readline()` — read the next line
-  * `f.readlines()` — read all lines into a list
 
 * **Writing**: Use `f.write(text)` to write strings to a file. Remember that writing does not automatically add newlines.
 
@@ -490,6 +489,8 @@ Classes let you define new types that bundle together data (attributes) and beha
 * **Dunder methods**: Special methods to define how objects behave with Python's built-in functions and operators.
 
 In essence, classes are the foundation of object-oriented programming in Python, helping you build structured, maintainable code for complex programs.
+
+The example below uses one module we haven't used before: `random`.  `random.shuffle(a_list)` puts the elements of a list in a random order, and `random.randint(a, b)` returns a random integer from `a` to `b`.  Notice also that a `Deck` object holds a list of `Card` objects: objects can contain other objects.
 
 ```{code-cell}
 import random
@@ -649,8 +650,8 @@ def factorial(n):
 ```
 
  - **Search Algorithm Efficiency**: This is not really an algorithm, but a reminder that our choice of algorithm and tool (list, dictionary, set) can impact how long it takes for the algorithm to run.  Example from the reversible words search:
-  - *Slow Algorithm*: For each word in the list, use a nested loop to check if its reverse is also in the list. O(n²) time complexity.
-  - *Fast Algorithm*: For each word in the list, use a dictionary to search for the reversed word.  O(n) time complexity due to dictionaries being hash tables.
+  - *Slow Algorithm*: For each word in the list, use the `in` operator on the list to check if its reverse is also in the list.  Each `in` checks the words one at a time, so the total time grows with the *square* of the number of words.
+  - *Fast Algorithm*: For each word in the list, use the `in` operator on a dictionary to check for the reversed word.  Each `in` takes about the same time however big the dictionary is (because dictionaries are hash tables), so the total time grows in proportion to the number of words.
 
 ```{code-cell}
 def search_sum_slow(input_list, target):
@@ -705,15 +706,15 @@ def search_sum_fast(input_list, target):
 
 # make a big random list of integers for testing
 big_random_list = []
-for _ in range(1000):
+for i in range(1000):
     big_random_list.append(random.randint(1, 1000))
 
 # test the search_sum_slow and search_sum_fast functions and time them
 print("Testing search_sum_slow...")
-%timeit search_sum_slow(big_random_list, 8362)
+%time search_sum_slow(big_random_list, 8362)
 
 print("Testing search_sum_fast...")
-%timeit search_sum_fast(big_random_list, 8362)
+%time search_sum_fast(big_random_list, 8362)
 
 ```
 

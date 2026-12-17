@@ -79,8 +79,8 @@ print('Lesson is ready.')
 
 # Functions
 
-In the previous chapter we used several functions provided by Python, like `int` and `float`, and a few provided by the `math` module, like `sqrt` and `pow`.
-In this chapter, you will learn how to create your own functions and run them.
+In the previous lesson we used several functions provided by Python, like `int` and `float`, and a few provided by the `math` module, like `sqrt` and `pow`.
+In this lesson, you will learn how to create your own functions and run them.
 And we'll see how one function can call another.
 As examples, we'll display lyrics from Monty Python songs.
 These silly examples demonstrate an important feature -- the ability to write your own functions is the foundation of programming.
@@ -236,26 +236,8 @@ Of course, we could have done the same thing with fewer functions, but the point
 
 ## Repetition
 
-If we want to display more than one verse, we can use a `for` statement.
-Here's a simple example.
-
-```{code-cell}
-for i in range(2):
-    print(i)
-```
-
-The first line is a header that ends with a colon.
-The second line is the body, which has to be indented.
-
-The header starts with the keyword `for`, a new variable named `i`, and another keyword, `in`.
-It uses the `range` function to create a sequence of two values, which are `0` and `1`.
-In Python, when we start counting, we usually start from `0`.
-
-When the `for` statement runs, it assigns the first value from `range` to `i` and then runs the `print` function in the body, which displays `0`.
-
-When it gets to the end of the body, it loops back around to the header, which is why this statement is called a **loop**.
-The second time through the loop, it assigns the next value from `range` to `i`, and displays it.
-Then, because that's the last value from `range`, the loop ends.
+If we want to display more than one verse, we can use the `for` loop from Lesson 1.
+Recall that `for i in range(2):` runs the indented body twice, first with `i` set to `0` and then with `i` set to `1`.
 
 Here's how we can use a `for` loop to print two verses of the song.
 
@@ -574,7 +556,7 @@ There are several reasons:
 
 # Functions and Interfaces
 
-This chapter introduces a module called `jupyturtle`, which allows you to create simple drawings by giving instructions to an imaginary turtle.
+This part of the lesson introduces a module called `jupyturtle`, which allows you to create simple drawings by giving instructions to an imaginary turtle.
 We will use this module to write functions that draw squares, polygons, and circles -- and to demonstrate **interface design**, which is a way of designing functions that work together.
 
 +++
@@ -879,7 +861,7 @@ Parameters are local, which means you can use the same parameter name in differe
 ## A development plan
 
 A **development plan** is a process for writing programs.
-The process we used in this chapter is "encapsulation and generalization".
+The process we used in this lesson is "encapsulation and generalization".
 The steps of this process are:
 
 1.  Start by writing a small program with no function definitions.
@@ -958,7 +940,8 @@ A docstring should:
 Writing this kind of documentation is an important part of interface design.
 A well-designed interface should be simple to explain; if you have a hard time explaining one of your functions, maybe the interface could be improved.
 
-In Colab (and many other IDE's), hovering the cursor over a function call will create a pop-up window that shows you the function's docstring.
+In Colab (and many other IDEs), hovering the cursor over a function call will create a pop-up window that shows you the function's docstring.
+You can also display a function's docstring anywhere, including on the course website, with the built-in `help` function, for example `help(polyline)`.
 
 +++
 
@@ -967,6 +950,8 @@ In Colab (and many other IDE's), hovering the cursor over a function call will c
 Here are some tools you can use to help you debug functions:
 *   Start with a working function and make small modifications, debugging it as you go.  A working function can be a small as just a function definition and a return statement.
 *   Check that your functions are doing what you expect by running them with a variety of arguments.  This is called **unit testing**, you are testing each 'unit' (ie. part) of your code as you write it.  Do not use a function in a larger piece of code until you have unit tested it.
+
+*   Be clear about what a function needs and what it promises. A **precondition** is a requirement that should be true when the function is called, like "`n` must be a positive integer"; it is the caller's job to make sure it holds. A **postcondition** is a requirement that should be true when the function ends, like "leaves the pen down"; it is the function's job to make sure it holds. Writing them in the docstring (as in `jump`, below) makes it easier to tell whether a bug is in the caller or in the function.
 
 If you find yourself spending a lot of time debugging, that is often a sign that you are writing too much code before you start tests.
 If you take smaller steps, you might find that you can move faster.
@@ -1067,7 +1052,7 @@ AI assistants are pretty good at writing small functions.
 
 2. If the result uses a `for` loop, you could ask, "Can you do it without a for loop?"
 
-3. Pick any other function in this chapter and ask an AI assistant to write it. The challenge is to describe the function precisely enough to get what you want. Use the vocabulary you have learned so far in this book.
+3. Pick any other function in this lesson and ask an AI assistant to write it. The challenge is to describe the function precisely enough to get what you want. Use the vocabulary you have learned so far in this book.
 
 AI assistants are also pretty good at debugging functions.
 
@@ -1112,22 +1097,26 @@ print_right("Flying Circus")
 
 ### Exercise
 
-Write a function called `triangle` that takes a string and an integer and draws a pyramid with the given height, made up using copies of the string. Here's an example of a pyramid with `5` levels, using the string `'L'`.
+Write a function called `pyramid` that takes a string and an integer and draws a pyramid with the given height, made up using copies of the string. Here's an example of a pyramid with `5` levels, using the string `'L'`.
 
 ```{code-cell}
 
+```
+
+```{code-cell}
+pyramid('L', 5)
 ```
 
 ### Exercise
 
-Write a function called `rectangle` that takes a string and two integers and draws a rectangle with the given width and height, made up using copies of the string. Here's an example of a rectangle with width `5` and height `4`, made up of the string `'H'`.
+Write a function called `text_rectangle` that takes a string and two integers and draws a rectangle with the given width and height, made up using copies of the string. Here's an example of a rectangle with width `5` and height `4`, made up of the string `'H'`.
 
 ```{code-cell}
 
 ```
 
 ```{code-cell}
-rectangle('H', 5, 4)
+text_rectangle('H', 5, 4)
 ```
 
 ### Exercise

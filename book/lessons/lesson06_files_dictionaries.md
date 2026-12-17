@@ -78,11 +78,11 @@ print('Lesson is ready.')
 
 # Dictionaries, Sets, and Files
 
-A **collection** is an object that contains other objects.  You can think of it like the English word collection, a car collection is a bunch of cars, a toy collection is a bunch of toys.  We have seen several build-in collection types in Python, including lists, tuples, and strings.  These are all sequence type collections, whose elements have a specific order that are accessed by an integer value index.  This lesson introduces two **unordered** collection types, dictionaries and sets:
+Recall from Lesson 4 that a **collection** is an object that contains other objects.  We have seen several built-in collection types in Python, including lists, tuples, and strings.  These are all sequence type collections, whose elements have a specific order that are accessed by an integer value index.  This lesson introduces two **unordered** collection types, dictionaries and sets:
 
 *   **Dictionary**: Unordered and mutable collection whose elements are key-value pairs, where the keys are unique and hashable.  Dictionary syntax has comma-separated `key`:`value` pairs enclosed in curly brackets `{}`, like `{'a':1, 'b':2, 'c':3}` .
 
-*   **Set**: Unorderd and mutable collection of unique, hashable elements.  Set syntax has elements enclosed in curly brackets `{}`, like `{1, 2, 3}`.
+*   **Set**: Unordered and mutable collection of unique, hashable elements.  Set syntax has elements enclosed in curly brackets `{}`, like `{1, 2, 3}`.
 
 
 We have seen the meanings of ordered and mutable in the previous lesson, but hashable is a new concept in this lesson.  
@@ -328,6 +328,8 @@ def value_counts(astring):
     return counter
 ```
 
+The `not in` operator is the opposite of `in`: `letter not in counter` is `True` when `letter` is *not* a key in `counter`.
+
 Each time through the loop, if `letter` is not in the dictionary, we create a new item with key `letter` and value `1`.
 If `letter` is already in the dictionary we increment the value associated with `letter`.
 
@@ -408,7 +410,8 @@ letters = list('abcd')
 a_dict[letters] = 4
 ```
 
-I mentioned earlier that dictionaries use hash tables, and that means that the keys have to be **hashable**.
+At the start of this lesson we saw that dictionary keys have to be **hashable**. Here is a little more about why.
+Dictionaries store their items in a **hash table** (we will see why that makes them fast later in this lesson).
 
 A **hash** is a function that takes a value (of any kind) and returns an integer.
 Dictionaries use these integers, called hash values, to store and look up keys.
@@ -626,9 +629,9 @@ For most computing tasks, we are going to want to provide the program with some 
 
 ### locating a file
 
-The first step in reading a file is finding it.  Since these lessons are in Colab, we will focus on file locations in Colab.  The default location for Colab to look for a file is in the 'Files' tab, which you can open using the file folder icon on the left side of your Colab window ![Screenshot 2024-10-30 at 10.25.06 AM.png](data:image/png;base64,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). You can drag and drop files into this window to access them in your program.
+The first step in reading a file is finding it.  When you give `open` a plain file name like `'words.txt'`, Python looks for the file in the **current folder** -- the folder your program is running in. On the course website, that folder lives inside your browser's Python session: the `download` function used in these lessons saves files there, and files your program writes go there too. They disappear when you reload the page. In Colab, the current folder is shown in the 'Files' tab (the folder icon on the left side of the Colab window), and you can drag and drop files into it.
 
-You can also read files directly from your Google Drive in Colab by "**mounting**" your Google Drive.  If you want to got this route, ask Gemini to help you.  While you are welcome to use this method for your worksheets, please do not submit notebooks that require access to your Google Drive to run because I will not be able to run it unless I have access to your Google Drive - and I don't want access to your Google Drive.
+In Colab you can also read files directly from your Google Drive by "**mounting**" your Google Drive; ask an AI assistant if you want to go this route.  Please do not submit notebooks that require access to your Google Drive to run, because I will not be able to run them unless I have access to your Google Drive - and I don't want access to your Google Drive.
 
 +++
 
@@ -649,8 +652,7 @@ outfile.write('What is the airspeed velocity of an unladen swallow?\n')
 outfile.close()
 ```
 
-You should now be able to see the file 'silly_questions.txt' in the file tab on the left side of you Colab window.  Open it and add the following line, 
-'What is the capital of Assyria?' (or whatever other question you would like to add)
+The file `silly_questions.txt` now exists in the current folder (in Colab you can see it in the Files tab).  Try adding one more `outfile.write(...)` line to the code above, with the question 'What is the capital of Assyria?' (or whatever other question you would like to add), and run it again.
 
 Next we will read the file.
 
@@ -710,7 +712,7 @@ Find all the pairs of words in the English language where one is the reverse of 
 
 +++
 
-Start by downloading the `words.txt` file.  Note that the `download()` function will add the `words.txt` file to your Colab session, equivalent to dragging and dropping the file into the Files tab in Colab.
+Start by downloading the `words.txt` file.  The `download()` function saves `words.txt` in the current folder, so `open('words.txt')` can find it.
 
 ```{code-cell}
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/datafiles/words.txt')
@@ -732,7 +734,7 @@ word_list = open('words.txt').read().split()
 len(word_list)
 ```
 
-Now that we have the word list read from the `words.txt` file, let's search for palindromes using three different algorithms.
+Now that we have the word list read from the `words.txt` file, let's search for reversible words using two different algorithms.
 
 +++
 
@@ -979,17 +981,17 @@ Looping through a sequence and selecting or omitting elements.
 
 ### Ask an AI assistant
 
-In this chapter, I said the keys in a dictionary have to be hashable and I gave a short explanation. If you would like more details, ask an AI assistant, "Why do keys in Python dictionaries have to be hashable?"
+In this lesson, I said the keys in a dictionary have to be hashable and I gave a short explanation. If you would like more details, ask an AI assistant, "Why do keys in Python dictionaries have to be hashable?"
 
-In [a previous section](section_dictionary_in_operator), we stored a list of words as keys in a dictionary so that we could use an efficient version of the `in` operator.
-We could have done the same thing using a `set`, which is another built-in data type.
-Ask an AI assistant, "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
+In the reversible words example, we stored a list of words as keys in a dictionary so that we could use an efficient version of the `in` operator.
+We could have done the same thing using a `set`, because sets are also stored in a hash table.
+Ask an AI assistant, "Is checking whether a string is in a Python set as fast as checking whether it is a key in a dictionary? Why?"
 
 +++
 
 ### Exercise
 
-Dictionaries have a method called `get` that takes a key and a default value. 
+Recall the dictionary method `get`, which takes a key and a default value.
 If the key appears in the dictionary, `get` returns the corresponding value; otherwise it returns the default value.
 For example, here's a dictionary that maps from the letters in a string to the number of times they appear.
 

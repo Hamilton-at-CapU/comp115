@@ -78,7 +78,7 @@ print('Lesson is ready.')
 
 # Sequences
 
-A **sequence** is an object that contains other objects in a particular order.  Each item stored in the sequence is called an **element** and each element can be accessed using an integer index that represents the position of the element in the sequence.  There are several build-in sequence types in Python, including:
+In Lesson 4 we saw that a **sequence** is a collection whose elements are in a particular order and can be accessed by an integer index.  There are several built-in sequence types in Python, including:
 
 *   **Lists**: Mutable sequences whose elements can be any type.  List syntax has comma-separated elements enclosed in square brackets `[]`, like `[1, 2, 3]` or `['a', 'b', 'c']`.
 
@@ -99,7 +99,7 @@ This lesson will cover each of these sequence types in detail.
 
 We have seen operators, like `+`, `*`, and `==`, as well as functions, like `print()`, `len()`, and `abs()`.  You can find a full list of built-in functions in the Python Docs [Built-in Functions](https://docs.python.org/3/library/functions.html).
 
-We have not yet used methods.  A **method** is similar to a function -- it takes arguments and returns a value -- but the syntax is different.  For example, the method `upper` takes a string and returns a new string with all uppercase letters.
+We have used one method so far, `lower`, in Lesson 4.  A **method** is similar to a function -- it takes arguments and returns a value -- but the syntax is different.  For example, the method `upper` takes a string and returns a new string with all uppercase letters.
 
 Instead of the function syntax `upper(word)`, it uses the method syntax `word.upper()`.  
 
@@ -124,7 +124,7 @@ Note that the method syntax is not specific to sequences, I am introducing it he
 
 +++
 
-As you already know, a string is a sequence of characters. A character can be a letter (in almost any alphabet), a digit, a punctuation mark, or white space.
+As you already know from Lesson 4, a string is a sequence of characters.
 
 Strings are created by enclosing characters in double `"` or single `'` quotes.
 
@@ -190,22 +190,7 @@ Keep that in mind if you have to defend yourself against a man armed with a Pine
 
 ### String methods
 
-Strings provide methods that perform a variety of useful operations. 
-A method is similar to a function -- it takes arguments and returns a value -- but the syntax is different.
-For example, the method `upper` takes a string and returns a new string with all uppercase letters.
-
-Instead of the function syntax `upper(word)`, it uses the method syntax `word.upper()`.
-
-```{code-cell}
-word = 'banana'
-new_word = word.upper()
-new_word
-```
-
-This use of the dot operator specifies the name of the method, `upper`, and the name of the string to apply the method to, `word`.
-The empty parentheses indicate that this method takes no arguments.
-
-+++
+Strings provide many methods that perform useful operations; we have already seen `upper` and `lower`.
 
 The `split` method parses (ie splits) a string on a specified delimiter (ie character)
 
@@ -224,7 +209,7 @@ data.split(', ')
 
 +++
 
-Lists are one of Python's most useful built-in types.  List can be created using comma-separated elements enclosed in square brackets `[]`
+Lists are one of Python's most useful built-in types.  As we saw in Lessons 1 and 4, a list is created using comma-separated elements enclosed in square brackets `[]`.  Here are the lists from Lesson 4 again.
 
 ```{code-cell}
 numbers = [42, 123]
@@ -357,6 +342,9 @@ Note that the result is a list, not a string.
 +++
 
 ## Tuples
+
+A **tuple** is a sequence of values, much like a list, except that it is immutable.
+A tuple is written as values separated by commas, usually inside parentheses.
 
 ```{code-cell}
 animals = 'cat', 'lizard', 'duck'
@@ -507,6 +495,21 @@ low, high = min_max([2, 4, 1, 3])
 low, high
 ```
 
+### Comparing tuples
+
+The relational operators work with tuples (and lists).
+Python compares the first elements; if they are equal, it compares the second elements, and so on, until it finds elements that differ.
+
+```{code-cell}
+(0, 1, 2) < (0, 3, 4)
+```
+
+```{code-cell}
+(2023, 9, 17) > (2023, 6, 22)
+```
+
+This makes tuples a handy way to compare things that have several parts, like dates in year-month-day order.
+
 ## Sequence Indexing
 
 +++
@@ -623,7 +626,7 @@ print(nested[3][0])
 print(nested[3][1])
 ```
 
-This works because `mixed[3]` is really just the list `[10, 20]`, so `mixed[3][0]` is the `[0]` element of `[10, 20]`.
+This works because `nested[3]` is really just the list `[10, 20]`, so `nested[3][0]` is the `[0]` element of `[10, 20]`.
 
 +++
 
@@ -764,7 +767,7 @@ To join strings without spaces, you can use the empty string, `''`, as a delimit
 
 +++
 
-Lists are mutable, strings and tuples are immutable. This means that elements of a list can be re-assigned "in place".  When the bracket operator appears on the left side of an assignment, it identifies the element of the list
+Lists are mutable, strings and tuples are immutable. This means that elements of a list can be re-assigned "in place", as we did with `cheeses[0] = 'Brie'` in Lesson 1.  When the bracket operator appears on the left side of an assignment, it identifies the element of the list
 that will be assigned.
 
 ```{code-cell}
@@ -1094,7 +1097,7 @@ This kind of "trimmed" mean is used in some sports with subjective judging -- li
 
 In this example, we will read the screen play of the 1974 film "Monty Python and the Holy Grail" and extract all the lines spoken by a specific character that contain a particular word.
 
-First, download the script and make it into a list of lines.  This is the same thing we did with the `words.txt` file from last lesson.
+First, download the script and make it into a list of lines.  This is the same thing we did with the `words.txt` file last lesson; again, you don't need to understand the file code yet, we will cover files in Lesson 6.
 
 ```{code-cell}
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/datafiles/holygrail.txt')
@@ -1280,7 +1283,7 @@ The following exercises uses the word list that we used last lesson.  Here is th
 ```{code-cell}
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/datafiles/words.txt')
 with open('words.txt', 'r') as f:
-    words = [line for line in f]
+    words = [line.strip() for line in f]
 ```
 
 ### Exercise: Anagrams
@@ -1373,7 +1376,7 @@ Hint: You can use the `capitalize` methods to capitalize the first word and conv
 
 +++
 
-To get you started, here's an outline of the function with doctests.
+To get you started, here's an outline of the function.
 
 ```{code-cell}
 def reverse_sentence(input_string):
@@ -1398,7 +1401,7 @@ assert reverse_sentence('One for all and all for one') == 'One for all and all f
 ### Exercise: Length of a list of strings
 
 Write a function called `total_length` that takes a list of strings and returns the total length of the strings.
-The total length of the words in `word_list` should be around a million.
+The total length of the words in `words` should be around a million.
 
 ```{code-cell}
 

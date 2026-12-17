@@ -79,7 +79,7 @@ print('Lesson is ready.')
 
 # Conditionals
 
-The main topic of this chapter is the `if` statement, which executes different code depending on the state (or 'condition') of the program.
+The main topic of this lesson is the `if` statement, which executes different code depending on the state (or 'condition') of the program.
 And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion**.
 
 But we'll start with a couple new features: boolean expressions, and logical operators.
@@ -789,7 +789,7 @@ def factorial(n):
         return n * recurse
 ```
 
-The flow of execution for this program is similar to the flow of `countdown` in Chapter 5.
+The flow of execution for this program is similar to the flow of `countdown` earlier in this lesson.
 If we call `factorial` with the value `3`:
 
 Since `3` is not `0`, we take the second branch and calculate the factorial
@@ -908,7 +908,7 @@ There are ways to improve it that we may discuss in later lessons.
 ## Keyboard input
 
 
-As we have seen briefly before, Python provides a built-in function called `input` that stops the program and waits for the user to type something. When the user presses *Return* or *Enter*, the program resumes and `input` returns what the user typed as a string.
+Python provides a built-in function called `input` that stops the program and waits for the user to type something. When the user presses *Return* or *Enter*, the program resumes and `input` returns what the user typed as a string.
 
 ```{code-cell}
 text = input()
@@ -934,7 +934,7 @@ speed = int(input(prompt))
 speed
 ```
 
-But if they type something that's not an integer, you'll get a runtime error - specifically a `ValueError`.  Try the above code block with an integer input, then again with a non-integer input.  We will see how to handle this kind of error next.
+But if they type something that's not an integer, you'll get a runtime error - specifically a `ValueError`.  Try the above code block with an integer input, then again with a non-integer input.  We will see one way to avoid this kind of error -- checking the type of a value before using it -- in the next section.
 
 +++
 
@@ -948,7 +948,7 @@ What happens if we call `factorial` and give it `1.5` as an argument?
 factorial(1.5)
 ```
 
-It looks like an infinite recursion. How can that be? The function has base cases when `n == 1` or `n == 0`.
+It looks like an infinite recursion. How can that be? The function has a base case when `n == 0`.
 But if `n` is not an integer, we can *miss* the base case and recurse forever.
 
 In this example, the initial value of `n` is `1.5`.
@@ -1002,7 +1002,7 @@ Checking the parameters of a function to make sure they have the correct types a
 
 +++
 
-## Debugging
+## Debugging error messages
 
 When a syntax or runtime error occurs, the error message contains a lot
 of information, but it can be overwhelming. The most useful parts are
@@ -1050,7 +1050,7 @@ In general, you should take the time to read error messages carefully, but don't
 
 +++
 
-## Debugging
+## Debugging functions
 
 Breaking a large program into smaller functions creates natural checkpoints for debugging.
 If a function is not working, there are three possibilities to consider:
@@ -1172,7 +1172,7 @@ A language, or subset of a language, is Turing complete if it can perform any co
 
 * Python provides operators to compute the logical operations `and`, `or`, and `not`, but it doesn't have an operator that computes the exclusive `or` operation, usually written `xor`. Ask an assistant "What is the logical xor operation and how do I compute it in Python?"
 
-In this chapter, we saw two ways to write an `if` statement with three branches, using a chained conditional or a nested conditional.
+In this lesson, we saw two ways to write an `if` statement with three branches, using a chained conditional or a nested conditional.
 You can use an AI assistant to convert from one to the other.
 For example, ask an AI assistant, "Convert this statement to a chained conditional."
 
@@ -1230,7 +1230,7 @@ Paste the solution it provides back here and test it.
 
 ### Ask an AI assistant
 
-In this chapter, we saw an incorrect function that can end without returning a value.
+In this lesson, we saw an incorrect function that can end without returning a value.
 
 ```{code-cell}
 def absolute_value_wrong(x):
@@ -1264,7 +1264,7 @@ def is_divisible(x, y):
 
 Ask an AI assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
 
-Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this chapter.
+Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this lesson.
 
 +++
 
@@ -1375,7 +1375,7 @@ Adjust the values of `length`, `angle` and `factor` and see what effect they hav
 If you are not sure you understand how it works, try asking an AI assistant.
 
 ```{code-cell}
-from jupyturtle import forward, left, right, back
+from jupyturtle import make_turtle, forward, left, right, back
 
 def draw(length):
     angle = 50
@@ -1445,7 +1445,7 @@ for i in range(3):
 AI assistants know about the functions in the `jupyturtle` module, but there are many versions of these functions, with different names, so an AI assistant might not know which one you are talking about.
 
 To solve this problem, you can provide additional information before you ask a question.
-For example, you could start a prompt with "Here's a program that uses the `jupyturtle` module," and then paste in one of the examples from this chapter.
+For example, you could start a prompt with "Here's a program that uses the `jupyturtle` module," and then paste in one of the examples from this lesson.
 After that, the AI assistant should be able to generate code that uses this module.
 
 As an example, ask an AI assistant for a program that draws a Sierpiński triangle.
@@ -1463,41 +1463,3 @@ make_turtle(delay=0, height=200)
 
 draw_sierpinski(100, 3)
 ```
-
-### Ask an AI assistant
-
-In this chapter, we saw an incorrect function that can end without returning a value.
-
-```{code-cell}
-def absolute_value_wrong(x):
-    if x < 0:
-        return -x
-    if x > 0:
-        return x
-```
-
-And a version of the same function that has dead code at the end.
-
-```{code-cell}
-def absolute_value_extra_return(x):
-    if x < 0:
-        return -x
-    else:
-        return x
-
-    return 'This is dead code.'
-```
-
-And we saw the following example, which is correct but not idiomatic.
-
-```{code-cell}
-def is_divisible(x, y):
-    if x % y == 0:
-        return True
-    else:
-        return False
-```
-
-Ask an AI assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
-
-Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this chapter.
