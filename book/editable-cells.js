@@ -555,6 +555,10 @@
       // the theme's own power button (and its spinner): the banner has one
       'html.c115-has-start ' + POWER_SELECTOR + ',' +
       'html.c115-has-start .myst-jp-nb-toolbar-spinner { display: none !important; }\n' +
+      // the title block's "Launch in external computing interface" (Binder etc.) and
+      // "Edit This Page" buttons: not for students (edit_url: null in myst.yml also drops the edit link)
+      'button[aria-label="Launch in external computing interface"], .myst-fm-launch-button,' +
+      ' a[title="Edit This Page"], .myst-fm-edit-link { display: none !important; }\n' +
       '.c115-start { background: #eef4fb; border: 1px solid #c7d8ee; padding-left: 16px; padding-right: 16px;' +
       ' margin-left: 0; margin-right: 0; }\n' +
       '.c115-start-note { border-bottom: 0; border-radius: 12px 12px 0 0; padding-top: 14px; padding-bottom: 2px;' +

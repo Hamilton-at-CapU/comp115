@@ -5,6 +5,8 @@ project:
   title: Welcome to COMP 115
   description: Introduction to programming in Python, Capilano University.
   github: https://github.com/Hamilton-at-CapU/comp115
+  # No "Edit This Page" pencil in the title block.
+  edit_url: null
   license:
     content: CC-BY-NC-SA-4.0
     code: MIT
