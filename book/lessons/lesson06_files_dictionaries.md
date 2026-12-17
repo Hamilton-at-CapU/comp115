@@ -1152,13 +1152,3 @@ for word in word_list:
         second = word[1::2]
         print(word, first, second)
 ```
-
-[Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
-
-Copyright 2024 [Allen B. Downey](https://allendowney.com), modified by Andrew Hamilton (2026)
-
-Code license: [MIT License](https://mit-license.org/)
-
-Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
-+++
