@@ -3,8 +3,6 @@ kernelspec:
   name: python3
   display_name: Python 3
   language: python
-site:
-  hide_title_block: true
 ---
 
 +++
