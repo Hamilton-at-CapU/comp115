@@ -3,7 +3,7 @@
 The scripts are book/editable-cells.js (editable code cells),
 book/student-accounts.js (sign-in and saved work, which loads the Appwrite
 SDK from book/vendor/ when it needs it), book/keystroke-recorder.js
-(records typing on the lab pages) and book/lab-submit.js (the "Submit lab"
+(records typing on the lab pages) and book/lab-submit.js (the "Create submission link"
 button). It also copies book/keystroke-replay.html (the instructor's page) and
 book/submission.html (shows one submitted lab), which get none of the scripts.
 

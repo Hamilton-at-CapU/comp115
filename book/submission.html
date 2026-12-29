@@ -98,7 +98,7 @@
 
   var id = new URLSearchParams(location.search).get('id') || '';
   if (!/^[A-Za-z0-9_.-]{1,36}$/.test(id)) {
-    problem('This link is incomplete. Copy the whole link from the lab page (Submit lab lists your earlier submissions).');
+    problem('This link is incomplete. Copy the whole link from the lab page (Create submission link lists your earlier submissions).');
     return;
   }
 
@@ -153,7 +153,7 @@
       add(warnings, 'p', '⚠ This submission was changed after it was submitted, on ' + new Date(row.$updatedAt).toLocaleString() + '.', 'warn');
     }
     if (perms.length !== 1 || perms[0] !== 'read("user:' + row.student + '")') {
-      add(warnings, 'p', '⚠ This submission was not made with the site’s Submit button, so its name and contents may not be what they seem.', 'warn');
+      add(warnings, 'p', '⚠ This submission was not made with the site’s Create submission link button, so its name and contents may not be what they seem.', 'warn');
     }
 
     var box = $('cells');

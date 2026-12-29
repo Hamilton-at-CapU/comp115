@@ -2,7 +2,7 @@
  * Submit a lab from the COMP 115 site.
  *
  * Lab pages end with a box that looks like the "Start Python" one (it uses the
- * styles of the start banner in editable-cells.js). Its "Submit lab" button
+ * styles of the start banner in editable-cells.js). Its "Create submission link" button
  * saves a copy of the page's code cells, and the output showing under
  * them, to the Appwrite table "submissions". The student gets a link to that
  * copy (submission.html?id=...) to paste into the Moodle assignment.
@@ -179,13 +179,13 @@
   function build() {
     document.head.appendChild(el('style', { text: CSS }));
     box = el('div', { 'class': 'c115-start c115-submit-box', role: 'region', 'aria-label': 'Submit your lab' }, [el('p', {}, [
-      el('button', { 'class': 'c115-power c115-submit', type: 'button', text: 'Submit lab', onclick: open }),
+      el('button', { 'class': 'c115-power c115-submit', type: 'button', text: 'Create submission link', onclick: open }),
       el('strong', { text: 'Submit your lab: ' }),
       document.createTextNode('sign in, run your code one last time, then press '),
-      el('strong', { text: 'Submit lab' }),
-      document.createTextNode('. Paste the link you get into the assignment on Moodle. If you change your code later, submit again and paste the new link.')
+      el('strong', { text: 'Create submission link' }),
+      document.createTextNode('. Paste the link you get into the assignment on Moodle. If you change your code later, create a new link and paste that one.')
     ])]);
-    dialog = el('dialog', { 'class': 'c115-dlg', 'aria-label': 'Submit lab' });
+    dialog = el('dialog', { 'class': 'c115-dlg', 'aria-label': 'Create submission link' });
     document.body.appendChild(dialog);
   }
 
@@ -207,13 +207,13 @@
     var a = accounts();
     shownFor = who();
     if (!a.cloud()) {
-      show([el('h3', { text: 'Submit lab' }),
+      show([el('h3', { text: 'Create submission link' }),
         el('p', { text: 'The site can’t reach the account service right now. Check your internet connection, reload the page and try again.' }),
         el('div', { 'class': 'c115-row' }, [closeButton('Close')])]);
       return;
     }
     if (!a.user()) {
-      show([el('h3', { text: 'Sign in to submit' }),
+      show([el('h3', { text: 'Sign in first' }),
         el('p', { text: 'Your lab is submitted under your account on this site. The code you have typed on this page is kept when you sign in.' }),
         el('div', { 'class': 'c115-row' }, [closeButton('Cancel'),
           el('button', { 'class': 'go', type: 'button', text: 'Sign in', onclick: function () { dialog.close(); a.openPanel(); } })])]);
@@ -229,7 +229,7 @@
     var sources = el('textarea', { rows: '3', required: 'required', maxlength: '5000',
       placeholder: 'People, websites, books or AI tools that helped, and how. Write “none” if there were none.' });
     var msg = el('p', { 'class': 'c115-bad', role: 'alert' });
-    var go = el('button', { 'class': 'go', type: 'submit', text: 'Submit' });
+    var go = el('button', { 'class': 'go', type: 'submit', text: 'Create link' });
     var note = el('p', {});
     var old = el('div', {});
 
@@ -241,7 +241,7 @@
         note.textContent = 'You haven’t changed any code on this page yet.';
       } else if (!cells.some(function (c) { return c.changed && (c.output || c.images.length); })) {
         note.className = 'c115-warn';
-        note.textContent = 'Your code has no output showing. To include its output, cancel, run your code, then submit.';
+        note.textContent = 'Your code has no output showing. To include its output, cancel, run your code, then create the link.';
       }
     }
 
@@ -254,17 +254,17 @@
         return;
       }
       go.disabled = true;
-      go.textContent = 'Submitting…';
+      go.textContent = 'Creating link…';
       try {
         var row = await submit(authors.value.trim(), sources.value.trim(), readCells());
         a.save();
         if (who() === shownFor) showDone(row);
       } catch (err) {
         console.warn('COMP 115: could not submit the lab', err);
-        msg.textContent = 'Your lab was not submitted. ' + ((err && err.message) || 'Please try again.');
+        msg.textContent = 'Your link was not created. ' + ((err && err.message) || 'Please try again.');
       }
       go.disabled = false;
-      go.textContent = 'Submit';
+      go.textContent = 'Create link';
     } }, [
       el('label', { text: 'Author(s) ' }, [el('span', { text: 'everyone in your group' }), authors]),
       el('label', { text: 'Sources of assistance' }, [sources]),
@@ -272,14 +272,14 @@
       el('div', { 'class': 'c115-row' }, [closeButton('Cancel'), go])
     ]);
 
-    show([el('h3', { text: 'Submit ' + pageTitle() }),
-      el('p', { text: 'This saves a copy of your code and its output as they are now, and gives you a link to paste into Moodle.' }),
+    show([el('h3', { text: 'Create submission link' }),
+      el('p', { text: pageTitle() + '. This saves a copy of your code and its output as they are now, and gives you a link to paste into Moodle.' }),
       note, form, old]);
 
     earlier().then(function (rows) {
       if (!rows.length) return;
       old.className = 'c115-old';
-      old.appendChild(el('div', { text: 'You have already submitted this lab. Submitting again makes a new link; the earlier ones keep working.' }));
+      old.appendChild(el('div', { text: 'You have already made a link for this lab. This makes a new one; the earlier ones keep working.' }));
       old.appendChild(el('ul', {}, rows.map(function (r) {
         return el('li', {}, [el('a', { href: linkTo(r.$id), target: '_blank', rel: 'noopener', text: when(r) })]);
       })));
@@ -303,7 +303,7 @@
     show([el('h3', { text: 'Saved. One more step' }),
       el('p', { text: 'Paste this link into the assignment on Moodle. Your lab is not handed in until you do.' }),
       box, copy,
-      el('p', { 'class': 'c115-old', text: 'Submitted ' + when(row) + '. Only you and your instructor can open the link. If you change your code, submit again and use the new link.' }),
+      el('p', { 'class': 'c115-old', text: 'Submitted ' + when(row) + '. Only you and your instructor can open the link. If you change your code, create a new link and use that one.' }),
       el('div', { 'class': 'c115-row' }, [
         el('a', { href: url, target: '_blank', rel: 'noopener', text: 'See what was submitted', style: 'margin:auto auto auto 0' }),
         closeButton('Done')])]);

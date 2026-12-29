@@ -74,7 +74,7 @@ So, unless the user accepts students losing saved work:
 
 ## Lab submission
 
-- `lab-submit.js` puts a "Submit lab" box at the end of lab pages, above the previous/next links, with the start banner's classes (`c115-start`, `c115-power`) from `editable-cells.js` (same page test as the recorder: `COMP115Recorder.recordsThisPage()`). It saves the code cells and their output as a **new row** in `submissions` and gives the student a `submission.html?id=<row ID>` link for Moodle. Links already handed in must keep working: don't rename `submission.html`, change its `id` parameter, or break reading `v: 1` data.
+- `lab-submit.js` puts a "Create submission link" box at the end of lab pages, above the previous/next links, with the start banner's classes (`c115-start`, `c115-power`) from `editable-cells.js` (same page test as the recorder: `COMP115Recorder.recordsThisPage()`). It saves the code cells and their output as a **new row** in `submissions` and gives the student a `submission.html?id=<row ID>` link for Moodle. Links already handed in must keep working: don't rename `submission.html`, change its `id` parameter, or break reading `v: 1` data.
 - Rows are readable by the student and the `instructors` team, and the site gives nobody update or delete permission. `submission.html` warns if a row was changed later or has other permissions.
 - It waits for `COMP115Accounts.ready()` so it never submits starter code before saved work has been put back.
 - Submissions hold student-supplied text and pictures: show them only with `textContent` or `<img>`, never as HTML.
