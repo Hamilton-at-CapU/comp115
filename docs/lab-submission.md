@@ -2,14 +2,14 @@
 
 Students do a lab on the course website, click **Submit lab**, and get a link to paste into the Moodle assignment. The link opens a copy of their lab as it was when they submitted it.
 
-* `book/lab-submit.js` adds the button to the lab pages (the files in `book/labs/`; a new lab gets it with no other change).
+* `book/lab-submit.js` adds a box with the button and short instructions to the bottom of the lab pages (the files in `book/labs/`; a new lab gets it with no other change).
 * `book/submission.html` is the page the link opens.
 * Submissions are stored in Appwrite, in the table `submissions` of the `comp115` database.
 
 ## What students do
 
 1. Sign in on the lab page. Submitting needs an account.
-2. Run their code, so its output is submitted with it, and click **Submit lab** (bottom right).
+2. Run their code, so its output is submitted with it, and click **Submit lab** (in the box at the bottom of the lab).
 3. Fill in the author(s) and sources of assistance, and click **Submit**.
 4. Click **Copy link** and paste it into the Moodle assignment. The lab is not handed in until they do.
 

@@ -1,8 +1,9 @@
 /*
  * Submit a lab from the COMP 115 site.
  *
- * On lab pages, a "Submit lab" button (bottom right, above the account
- * button) saves a copy of the page's code cells, and the output showing under
+ * Lab pages end with a box that looks like the "Start Python" one (it uses the
+ * styles of the start banner in editable-cells.js). Its "Submit lab" button
+ * saves a copy of the page's code cells, and the output showing under
  * them, to the Appwrite table "submissions". The student gets a link to that
  * copy (submission.html?id=...) to paste into the Moodle assignment.
  *
@@ -30,7 +31,7 @@
   var here = document.currentScript && document.currentScript.src;
   var BASE = here ? here.replace(/\/[^\/]*$/, '') : location.origin;
 
-  var button = null;
+  var box = null;
   var dialog = null;
   var shownFor = null; // the page and student the dialog was opened for
 
@@ -148,8 +149,8 @@
   // ---- The button and dialog -----------------------------------------------
 
   var CSS = [
-    '.c115-submit{position:fixed;right:16px;bottom:58px;z-index:999;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:7px 16px;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}',
-    '.c115-submit:hover{background:#1d4ed8}',
+    '.c115-submit-box{border-radius:12px;padding-top:14px;padding-bottom:14px;margin-top:32px;margin-bottom:0;display:flow-root}',
+    '.c115-submit-box p{margin:0}',
     '.c115-dlg{width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;margin:auto;padding:20px;border:1px solid #d1d5db;border-radius:12px;background:#fff;color:#1f2937;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.25)}',
     '.c115-dlg::backdrop{background:rgba(0,0,0,.4)}',
     '.c115-dlg h3{margin:0 0 8px;font-size:18px;font-weight:600}',
@@ -177,9 +178,14 @@
 
   function build() {
     document.head.appendChild(el('style', { text: CSS }));
-    button = el('button', { 'class': 'c115-submit', type: 'button', text: 'Submit lab', onclick: open });
+    box = el('div', { 'class': 'c115-start c115-submit-box', role: 'region', 'aria-label': 'Submit your lab' }, [el('p', {}, [
+      el('button', { 'class': 'c115-power c115-submit', type: 'button', text: 'Submit lab', onclick: open }),
+      el('strong', { text: 'Submit your lab: ' }),
+      document.createTextNode('sign in, run your code one last time, then press '),
+      el('strong', { text: 'Submit lab' }),
+      document.createTextNode('. Paste the link you get into the assignment on Moodle. If you change your code later, submit again and paste the new link.')
+    ])]);
     dialog = el('dialog', { 'class': 'c115-dlg', 'aria-label': 'Submit lab' });
-    document.body.appendChild(button);
     document.body.appendChild(dialog);
   }
 
@@ -303,12 +309,20 @@
         closeButton('Done')])]);
   }
 
+  // Keep the box at the end of the lab, just above the links to the previous
+  // and next pages. Wait until the theme's page is live, or it is removed.
+  function place() {
+    var links = document.querySelector('article .myst-footer-links');
+    if (!links || !Object.keys(links).some(function (k) { return k.indexOf('__reactFiber') === 0; })) return;
+    if (box.nextSibling !== links) links.parentNode.insertBefore(box, links);
+  }
+
   // The site changes pages without reloading, so keep checking.
   function tick() {
     if (!document.body) return;
     var on = onLab();
-    if (!button) { if (!on) return; build(); }
-    button.style.display = on ? '' : 'none';
+    if (!box) { if (!on) return; build(); }
+    if (on) place(); else box.remove();
     if (dialog.open && (!on || who() !== shownFor)) dialog.close();
   }
   setInterval(tick, 500);
