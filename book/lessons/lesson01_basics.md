@@ -96,18 +96,18 @@ Similarly, programming languages are formal languages designed to express comput
 +++
 
 Although formal and natural languages have some features in
-common there are important differences:
+common, there are important differences:
 
-* Ambiguity: Natural languages are full of ambiguity, which people deal with by
+* *Ambiguity*: Natural languages are full of ambiguity, which people deal with by
     using contextual clues and other information. Formal languages are
     designed to be nearly or completely unambiguous, which means that
     any program has exactly one meaning, regardless of context.
 
-* Redundancy: In order to make up for ambiguity and reduce misunderstandings,
+* *Redundancy*: In order to make up for ambiguity and reduce misunderstandings,
     natural languages use redundancy. As a result, they are
     often verbose. Formal languages are less redundant and more concise.
 
-* Literalness: Natural languages are full of idiom and metaphor. Formal languages mean exactly what they say.
+* *Literalness*: Natural languages are full of idiom and metaphor. Formal languages mean exactly what they say.
 
 +++
 
@@ -117,6 +117,229 @@ Also, structure matters, so it is not always best to read from top to bottom, le
 Finally, the details matter. Small errors in spelling and
 punctuation, which you can get away with in natural languages, can make
 a big difference in a formal language.  As you learn Python, remember that it is a formal language.
+
++++
+
+## Types, values, and variables
+
++++
+
+When writing in a formal language, specificity helps remove ambiguity.  Think about 42.  Do you 
+mean the integer 42?  Do you mean the real number 42.0? Do you mean the words 'forty two'?  In programming, 
+a kind of value is called a **type**. So, each of these 42s has a different type:
+
+* `42` is an integer,
+
+* `42.0` is a floating-point number, and
+
+* `'forty two'` is a string.
+
+Every value has a type.  
+
+Python provides a function called `type` that tells you the type of any value.
+The type of an integer is `int`.
+
+```{code-cell}
+type(42)
+```
+
+The type of a floating-point number is `float`.
+
+```{code-cell}
+type(42.0)
+```
+
+And the type of a string is `str`.
+
+```{code-cell}
+type('forty two')
+```
+
+We can also use `int`, `float`, and `str` to convert between types.  
+Converting from one type to another is called **casting**.
+For example, `int` can take a floating-point number and convert it to an integer (always rounding down).
+
+```{code-cell}
+int(42.9)
+```
+
+And `float` can convert an integer to a floating-point value.
+
+```{code-cell}
+float(42)
+```
+
+Now, here's something that can be confusing.
+What do you get if you put a sequence of digits in quotes?
+
+```{code-cell}
+'42'
+```
+
+It looks like a number, but it is actually a string.  Python (like most programming languages) distinguishes between the character representation of a digit and the numerical representation of a digit, so `'42'` is the characters `4` and `2`, while `42` is the number forty-two.  When enclosed in quotations, Python interprets digits as their character (ie., string) representation. When not enclosed in quotations, Python interprets digits as their numerical representation.
+
+```{code-cell}
+type('42')
+```
+
+If you try to use it like a number, like dividing by 3, you might get an error.
+
+```{code-cell}
+%%expect TypeError
+
+'126' / 3
+```
+
+This example generates a `TypeError`, which means that the values in the expression, which are called **operands**, have the wrong type.
+The error message indicates that the `/` operator does not support these types (`str` and `int`).
+
+If you have a string that contains digits, you can use `int` to convert it to an integer.
+
+```{code-cell}
+int('126') / 3
+```
+
+If you have a string that contains digits and a decimal point, you can use `float` to convert it to a floating-point number.
+
+```{code-cell}
+float('12.6')
+```
+
+When you write a large integer, you might be tempted to use commas
+between groups of digits, as in `1,000,000`.
+This is a legal expression in Python, but the result is not an integer.
+
+```{code-cell}
+1,000,000
+```
+
+Python interprets `1,000,000` as a comma-separated sequence of integers.
+We'll learn more about this kind of sequence later.
+
+You can use underscores to make large numbers easier to read.
+
+```{code-cell}
+1_000_000
+```
+
++++
+
+### Variables
+
+A **variable** is a name that refers to a value.
+To create a variable, we write an **assignment statement** like this.
+
+```{code-cell}
+n = 17
+```
+
+An assignment statement has three parts: the name of the variable on the left, the equals operator, `=`, and an expression on the right.
+In this example, the expression is an integer.
+In the following example, the expression is a floating-point number.
+
+```{code-cell}
+pi = 3.141592653589793
+```
+
+And in the following example, the expression is a string.
+
+```{code-cell}
+message = 'And now for something completely different'
+```
+
+When you run an assignment statement, there is no output.
+Python creates the variable and gives it a value, but the assignment statement has no visible effect.
+However, after creating a variable, you can use it as an expression.
+So we can display the value of `message` like this:
+
+```{code-cell}
+message
+```
+
+You can also use a variable as part of an expression with arithmetic operators.
+
+```{code-cell}
+n + 25
+```
+
+```{code-cell}
+2 * pi
+```
+
+And you can use a variable when you call a function.
+
+```{code-cell}
+round(pi)
+```
+
+```{code-cell}
+len(message)
+```
+
+We already used variables in this lesson: in `minutes = 205` and `remainder = minutes % 60`, `minutes` and `remainder` are variables.
+
++++
+
+### State diagrams
+
+A common way to represent variables on paper is to write the name with an arrow pointing to its value.
+This kind of figure is called a **state diagram** because it shows what state each of the variables is in (think of it as the variable's state of mind).
+Here is a state diagram for the three variables we just created.
+
+```
+n       ──>  17
+pi      ──>  3.141592653589793
+message ──>  'And now for something completely different'
+```
+
+We will use state diagrams throughout the course to show what variables refer to.
+
++++
+
+### Variable names
+
+Variable names can be as long as you like.
+They can contain both letters and numbers, but they can't begin with a number.
+It is legal to use uppercase letters, but it is conventional to use only lower case for variable names.
+
+The only punctuation that can appear in a variable name is the underscore character, `_`.
+It is often used in names with multiple words, such as `your_name` or `airspeed_of_unladen_swallow`.
+
+If you give a variable an illegal name, you get a syntax error.
+The name `million!` is illegal because it contains punctuation.
+
+```{code-cell}
+%%expect SyntaxError
+
+million! = 1000000
+```
+
+`76trombones` is illegal because it starts with a number.
+
+```{code-cell}
+%%expect SyntaxError
+
+76trombones = 'big parade'
+```
+
+`class` is also illegal, but it might not be obvious why.
+
+```{code-cell}
+%%expect SyntaxError
+
+class = 'Self-Defence Against Fresh Fruit'
+```
+
+It turns out that `class` is a **keyword**, which is a special word used to specify the structure of a program.
+Keywords can't be used as variable names.
+Here are a few of Python's keywords; you will meet most of them in this course.
+
+```
+and    def    elif   else   False  for    if     import
+in     is     None   not    or     pass   return True   while
+```
+
+You don't have to memorize this list. In most editors, keywords are shown in a different colour; if you try to use one as a variable name, you'll know.
 
 +++
 
@@ -424,224 +647,7 @@ Smart quotes, also known as curly quotes, are also illegal.
 ‘Hello’
 ```
 
-## Types, values, and variables
 
-+++
-
-So far we've seen three kinds of values:
-
-* `42` is an integer,
-
-* `42.0` is a floating-point number, and
-
-* `'forty two'` is a string.
-
-A kind of value is called a **type**.
-Every value has a type -- or we sometimes say it "belongs to" a type.
-
-Python provides a function called `type` that tells you the type of any value.
-The type of an integer is `int`.
-
-```{code-cell}
-type(42)
-```
-
-The type of a floating-point number is `float`.
-
-```{code-cell}
-type(42.0)
-```
-
-And the type of a string is `str`.
-
-```{code-cell}
-type('forty two')
-```
-
-The types `int`, `float`, and `str` can be used as functions.
-For example, `int` can take a floating-point number and convert it to an integer (always rounding down).
-
-```{code-cell}
-int(42.9)
-```
-
-And `float` can convert an integer to a floating-point value.
-
-```{code-cell}
-float(42)
-```
-
-Now, here's something that can be confusing.
-What do you get if you put a sequence of digits in quotes?
-
-```{code-cell}
-'42'
-```
-
-It looks like a number, but it is actually a string.  Python (along with most programming languages) distinguish between the character representation of a digit and the numerical representation of a digit, so `'42'` are the characters `4` and `2`, while `42` is the number forty-two.  When enclosed in quotations, Python interprets digits as their character (ie. string) representation. When not enclosed in quotations, Python interprets digits as their numerical representation.
-
-```{code-cell}
-type('42')
-```
-
-If you try to use it like a number, you might get an error.
-
-```{code-cell}
-%%expect TypeError
-
-'126' / 3
-```
-
-This example generates a `TypeError`, which means that the values in the expression, which are called **operands**, have the wrong type.
-The error message indicates that the `/` operator does not support these types (`str` and `int`).
-
-If you have a string that contains digits, you can use `int` to convert it to an integer.
-
-```{code-cell}
-int('126') / 3
-```
-
-If you have a string that contains digits and a decimal point, you can use `float` to convert it to a floating-point number.
-
-```{code-cell}
-float('12.6')
-```
-
-When you write a large integer, you might be tempted to use commas
-between groups of digits, as in `1,000,000`.
-This is a legal expression in Python, but the result is not an integer.
-
-```{code-cell}
-1,000,000
-```
-
-Python interprets `1,000,000` as a comma-separated sequence of integers.
-We'll learn more about this kind of sequence later.
-
-You can use underscores to make large numbers easier to read.
-
-```{code-cell}
-1_000_000
-```
-
-+++
-
-### Variables
-
-A **variable** is a name that refers to a value.
-To create a variable, we write an **assignment statement** like this.
-
-```{code-cell}
-n = 17
-```
-
-An assignment statement has three parts: the name of the variable on the left, the equals operator, `=`, and an expression on the right.
-In this example, the expression is an integer.
-In the following example, the expression is a floating-point number.
-
-```{code-cell}
-pi = 3.141592653589793
-```
-
-And in the following example, the expression is a string.
-
-```{code-cell}
-message = 'And now for something completely different'
-```
-
-When you run an assignment statement, there is no output.
-Python creates the variable and gives it a value, but the assignment statement has no visible effect.
-However, after creating a variable, you can use it as an expression.
-So we can display the value of `message` like this:
-
-```{code-cell}
-message
-```
-
-You can also use a variable as part of an expression with arithmetic operators.
-
-```{code-cell}
-n + 25
-```
-
-```{code-cell}
-2 * pi
-```
-
-And you can use a variable when you call a function.
-
-```{code-cell}
-round(pi)
-```
-
-```{code-cell}
-len(message)
-```
-
-We already used variables in this lesson: in `minutes = 205` and `remainder = minutes % 60`, `minutes` and `remainder` are variables.
-
-+++
-
-### State diagrams
-
-A common way to represent variables on paper is to write the name with an arrow pointing to its value.
-This kind of figure is called a **state diagram** because it shows what state each of the variables is in (think of it as the variable's state of mind).
-Here is a state diagram for the three variables we just created.
-
-```
-n       ──>  17
-pi      ──>  3.141592653589793
-message ──>  'And now for something completely different'
-```
-
-We will use state diagrams throughout the course to show what variables refer to.
-
-+++
-
-### Variable names
-
-Variable names can be as long as you like.
-They can contain both letters and numbers, but they can't begin with a number.
-It is legal to use uppercase letters, but it is conventional to use only lower case for variable names.
-
-The only punctuation that can appear in a variable name is the underscore character, `_`.
-It is often used in names with multiple words, such as `your_name` or `airspeed_of_unladen_swallow`.
-
-If you give a variable an illegal name, you get a syntax error.
-The name `million!` is illegal because it contains punctuation.
-
-```{code-cell}
-%%expect SyntaxError
-
-million! = 1000000
-```
-
-`76trombones` is illegal because it starts with a number.
-
-```{code-cell}
-%%expect SyntaxError
-
-76trombones = 'big parade'
-```
-
-`class` is also illegal, but it might not be obvious why.
-
-```{code-cell}
-%%expect SyntaxError
-
-class = 'Self-Defence Against Fresh Fruit'
-```
-
-It turns out that `class` is a **keyword**, which is a special word used to specify the structure of a program.
-Keywords can't be used as variable names.
-Here are a few of Python's keywords; you will meet most of them in this course.
-
-```
-and    def    elif   else   False  for    if     import
-in     is     None   not    or     pass   return True   while
-```
-
-You don't have to memorize this list. In most editors, keywords are shown in a different colour; if you try to use one as a variable name, you'll know.
 
 +++
 
