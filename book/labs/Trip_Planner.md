@@ -76,13 +76,3 @@ The trip will take you 2 hours, 30 minutes, and 0 seconds.
 ```{code-cell}
 
 ```
-
-### How to Submit Your Work:
-
-1. Click **Sign in to save your work** at the bottom right of this page, and sign in (or create an account).  Your code is then saved as you type.
-
-2. When you are finished, run your code one last time so that its output is submitted with it, then click **Submit lab** at the bottom right.  Fill in the author(s) and your sources of assistance, and click **Submit**.
-
-3. Click **Copy link**, and paste the link into the assignment on Moodle (eLearn).  I will open your work from that link.
-
-4. The link opens a copy of your lab as it was when you submitted it.  If you change your code afterwards, submit again and paste the new link into Moodle.

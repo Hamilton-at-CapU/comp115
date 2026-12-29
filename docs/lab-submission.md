@@ -1,19 +1,19 @@
 # Submitting labs
 
-Students do a lab on the course website, click **Submit lab**, and get a link to paste into the Moodle assignment. The link opens a copy of their lab as it was when they submitted it.
+Students do a lab on the course website, click **Create submission link**, and get a link to paste into the Moodle assignment. The link opens a copy of their lab as it was when they submitted it.
 
-* `book/lab-submit.js` adds the button to the lab pages (the files in `book/labs/`; a new lab gets it with no other change).
+* `book/lab-submit.js` adds a box with the button and short instructions to the bottom of the lab pages (the files in `book/labs/`; a new lab gets it with no other change).
 * `book/submission.html` is the page the link opens.
 * Submissions are stored in Appwrite, in the table `submissions` of the `comp115` database.
 
 ## What students do
 
 1. Sign in on the lab page. Submitting needs an account.
-2. Run their code, so its output is submitted with it, and click **Submit lab** (bottom right).
-3. Fill in the author(s) and sources of assistance, and click **Submit**.
+2. Run their code, so its output is submitted with it, and click **Create submission link** (in the box at the bottom of the lab).
+3. Fill in the author(s) and sources of assistance, and click **Create link**.
 4. Click **Copy link** and paste it into the Moodle assignment. The lab is not handed in until they do.
 
-Each submission is a separate copy with its own link, so students can submit again: the new copy gets a new link, and the earlier links keep showing what they showed before. The Submit lab window lists a student's earlier submissions.
+Each submission is a separate copy with its own link, so students can make another: the new copy gets a new link, and the earlier links keep showing what they showed before. The Create submission link window lists a student's earlier submissions.
 
 ## What you see
 
@@ -30,7 +30,7 @@ Only the student who submitted a lab and the instructors team can open it. Group
 
 * **The output is what the student's page showed.** It could come from an earlier version of the code. Run the code if it matters.
 * **The name is the one on the student's site account,** which they chose themselves. Moodle tells you who handed in the link; check that the two match.
-* **Changes after submitting.** The site gives nobody permission to change a submission. A student who knows the browser's developer tools could make one that they can change; the page shows a warning if a submission was changed or wasn't made with the Submit button.
+* **Changes after submitting.** The site gives nobody permission to change a submission. A student who knows the browser's developer tools could make one that they can change; the page shows a warning if a submission was changed or wasn't made with the site's button.
 * **Late work.** The time on the page is set by Appwrite, not by the student's computer.
 
 ## Moodle
@@ -51,7 +51,7 @@ Run the new version of `workflow/appwrite_setup.mjs` once. It leaves what exists
    It should print `created` for the `submissions` table, its five columns and its index.
 3. **Delete the API key** in the Appwrite console.
 
-Until this is done, students who click Submit are told that their lab was not submitted.
+Until this is done, students are told that their link was not created.
 
 ## Privacy and deleting
 
