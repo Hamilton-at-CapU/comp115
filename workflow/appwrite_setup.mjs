@@ -1,5 +1,5 @@
-// Create the Appwrite database that stores students' saved work and their
-// lab keystroke recordings, and put the project ID into book/student-accounts.js.
+// Create the Appwrite database that stores students' saved work, their lab
+// keystroke recordings and their submitted labs, and put the project ID into book/student-accounts.js.
 //
 // Run on your own computer or in a Codespace, from the repository root
 // (Node 18 or later):
@@ -17,7 +17,7 @@
 // INSTRUCTOR_EMAIL is the email of an account you made with the site's
 // "Sign in" button; that account is put in the "instructors" team, whose
 // members can read every student's keystroke recordings (on
-// keystroke-replay.html). Leave it out to skip that step.
+// keystroke-replay.html) and submitted labs (on submission.html). Leave it out to skip that step.
 //
 // Running it again is safe: anything that already exists is left as it is.
 
@@ -30,6 +30,7 @@ const instructorEmail = (process.env.INSTRUCTOR_EMAIL || '').trim().toLowerCase(
 const DATABASE = 'comp115';
 const TABLE = 'progress';
 const KEYSTROKES = 'keystrokes';
+const SUBMISSIONS = 'submissions';
 const TEAM = 'instructors';
 
 if (!project || !key) {
@@ -138,6 +139,35 @@ async function waitForColumns(table, names) {
 await waitForColumns(KEYSTROKES, ['page', 'student']);
 await step(`index "${KEYSTROKES}.page_student"`, () =>
   call('POST', `/tablesdb/${DATABASE}/tables/${KEYSTROKES}/indexes`,
+    { key: 'page_student', type: 'key', columns: ['page', 'student'] }));
+
+// ---- Submitted labs (book/lab-submit.js, shown by book/submission.html) ----
+
+// Signed-in students may add rows. The site makes each row readable by the
+// student who made it (row security) and gives nobody permission to change
+// it; the instructors team can read every row (table permission).
+await ensure(`table "${SUBMISSIONS}"`, `/tablesdb/${DATABASE}/tables`, {
+    tableId: SUBMISSIONS,
+    name: 'Submitted labs',
+    permissions: ['create("users")', `read("team:${TEAM}")`],
+    rowSecurity: true,
+  });
+
+const subColumns = [
+  ['student', 'varchar', { size: 36 }],
+  ['name', 'varchar', { size: 255, required: false }],
+  ['email', 'varchar', { size: 255, required: false }],
+  ['page', 'varchar', { size: 255 }],
+  ['data', 'longtext', {}],
+];
+for (const [name, type, extra] of subColumns) {
+  await step(`column "${SUBMISSIONS}.${name}"`, () =>
+    call('POST', `/tablesdb/${DATABASE}/tables/${SUBMISSIONS}/columns/${type}`,
+      { key: name, required: true, ...extra }));
+}
+await waitForColumns(SUBMISSIONS, ['page', 'student']);
+await step(`index "${SUBMISSIONS}.page_student"`, () =>
+  call('POST', `/tablesdb/${DATABASE}/tables/${SUBMISSIONS}/indexes`,
     { key: 'page_student', type: 'key', columns: ['page', 'student'] }));
 
 if (instructorEmail) {

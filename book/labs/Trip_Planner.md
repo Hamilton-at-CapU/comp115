@@ -77,12 +77,12 @@ The trip will take you 2 hours, 30 minutes, and 0 seconds.
 
 ```
 
-### How to Save and Submit Your Work:
+### How to Submit Your Work:
 
-1. Save the notebook by making a copy of it to your own Google Drive using the `File -> Save a copy in Drive` option at the top-left of this window.  Note that you will not be able to save any edits you make until you have made a copy.
+1. Click **Sign in to save your work** at the bottom right of this page, and sign in (or create an account).  Your code is then saved as you type.
 
-2. To share your notebook with me, click the `Share` button near the top-right of this window.  Select `Anyone with the link`, and then change `Viewer` to `Commenter` and copy the link provided.  
+2. When you are finished, run your code one last time so that its output is submitted with it, then click **Submit lab** at the bottom right.  Fill in the author(s) and your sources of assistance, and click **Submit**.
 
-3. Paste the URL into the eLearn assignment.  Please make the URL a hyperlink using the tools in the box above the submission text box.  The 'link' tool (looks like a chain link) should be available once you highlight the URL.
+3. Click **Copy link**, and paste the link into the assignment on Moodle (eLearn).  I will open your work from that link.
 
-4. I will access your work from the link you submit and will make comments on your submission (assuming you allowed `Commenter` privilages).
+4. The link opens a copy of your lab as it was when you submitted it.  If you change your code afterwards, submit again and paste the new link into Moodle.

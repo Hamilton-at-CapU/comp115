@@ -38,6 +38,7 @@
   var original = new WeakMap(); // pre -> the cell's code as the page first showed it
   var putBack = new WeakMap();  // pre -> saved code this script put into it
   var pageKey = null;   // the page being shown
+  var loadedPage = null; // the page whose saved work has been fetched
   var saved = {};       // page -> saved data to put back into the cells
   var pending = {};     // page -> data not yet saved online
   var saveTimer = null;
@@ -151,6 +152,17 @@
     });
   }
 
+  // True once this page's saved work has been fetched and put back, so the
+  // cells show the student's own code (lab-submit.js waits for this).
+  function ready() {
+    if (!pageKey || pageKey !== currentPage() || loadedPage !== pageKey) return false;
+    var data = saved[pageKey];
+    var all = cells();
+    if (!all.length || !all.every(function (pre) { return original.has(pre); })) return false;
+    if (!data || !data.cells || !data.cells.length) return true;
+    return all.every(function (pre) { return pre.dataset.restored || pre.dataset.typed; });
+  }
+
   // Put every cell of this page back to the lesson's code.
   function resetPage() {
     cells().forEach(function (pre) {
@@ -224,6 +236,7 @@
       // Only put back what is newer than anything typed since the page opened.
       saved[page] = newer(saved[page], best);
     }
+    if (page === pageKey) loadedPage = page;
   }
 
   // Signing in on a page you edited while signed out keeps those edits.
@@ -274,6 +287,7 @@
       tables: new A.TablesDB(client),
       Permission: A.Permission,
       Role: A.Role,
+      Query: A.Query,
       ID: A.ID
     };
     try { user = await cloud.account.get(); } catch (e) { user = null; }
@@ -282,6 +296,7 @@
 
   async function signedIn() {
     if (user) adoptGuestWork();
+    loadedPage = null;
     saved = {};
     cells().forEach(function (pre) { delete pre.dataset.restored; });
     if (pageKey) await loadPage(pageKey);
@@ -501,6 +516,7 @@
     var page = currentPage();
     if (page !== pageKey) {
       pageKey = page;
+      loadedPage = null;
       saved[page] = null;
       loadPage(page).then(restore);
     }
@@ -524,8 +540,16 @@
   setInterval(tick, 500);
   tick();
 
-  // For keystroke-recorder.js, which records typing on lab pages, and
-  // editable-cells.js, which saves before it restarts Python.
+  function openPanel() {
+    if (!ui) return;
+    ui.open = true;
+    if (!ui.mode) ui.mode = user ? 'account' : 'signin';
+    render();
+  }
+
+  // For keystroke-recorder.js, which records typing on lab pages,
+  // lab-submit.js, which submits a lab page's code, and editable-cells.js,
+  // which saves before it restarts Python.
   window.COMP115Accounts = {
     config: CONFIG,
     user: function () { return user; },
@@ -533,6 +557,9 @@
     page: function () { return pageKey || currentPage(); },
     cells: cells,
     codeText: codeText,
+    starter: function (pre) { return original.get(pre); }, // the lesson's own code
+    ready: ready,
+    openPanel: openPanel,
     save: saveNow
   };
 

@@ -5,12 +5,12 @@ COMP 115 (intro Python, Capilano University) course website. Content comes from 
 ## Layout
 
 - `book/` is the site (MyST Markdown, Jupyter Book 2). `book/myst.yml` holds the title and table of contents; `book/lessons/*.md` and `book/labs/*.md` are the pages. The home page (`/`, "Welcome to COMP 115") is `book/index.md`.
-- `book/editable-cells.js`, `book/student-accounts.js`, `book/keystroke-recorder.js` are our own scripts. `book/keystroke-replay.html` is the instructor's replay page. `book/vendor/appwrite.js` is the vendored Appwrite SDK.
+- `book/editable-cells.js`, `book/student-accounts.js`, `book/keystroke-recorder.js`, `book/lab-submit.js` are our own scripts. `book/keystroke-replay.html` is the instructor's replay page; `book/submission.html` shows one submitted lab. `book/vendor/appwrite.js` is the vendored Appwrite SDK.
 - `workflow/add_site_scripts.py` runs after the build and injects the scripts into every HTML page (the MyST theme has no setting for extra JS).
-- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). It adds a "Start Python" note and a hidden setup cell to every page (it shows a "Source" button) and, on lessons, folds the "Before you begin" download/import cell into it. The note and setup cell go at the very top of every page, above the title (so the theme's title block is hidden with `site: hide_title_block: true`). Some lesson pages have been edited directly in `book/` (e.g. `lesson01_basics.md`), so re-running the converter would undo those edits: diff before committing. The credits/licence block at the end of each lesson notebook was removed from the lesson pages (the book and its licences are credited only in the home page's "A Very Important Acknowledgement" section), so drop it again if you regenerate. It skips `lesson00_introduction.ipynb`, whose page is now `book/index.md`, edited by hand (it keeps the theme's title block, so "Welcome to COMP 115" and the license and GitHub badges show). `solutions/` are the answer notebooks; never publish them.
+- `workflow/notebooks_to_myst.py` regenerates `book/*/*.md` from `workbooks/` (student notebooks). It adds a "Start Python" note and a hidden setup cell to every page (it shows a "Source" button) and, on lessons, folds the "Before you begin" download/import cell into it. The note and setup cell go at the very top of every page, above the title (so the theme's title block is hidden with `site: hide_title_block: true`). Some lesson pages have been edited directly in `book/` (e.g. `lesson01_basics.md`, and the "How to Submit Your Work" steps in two labs), so re-running the converter would undo those edits: diff before committing. The credits/licence block at the end of each lesson notebook was removed from the lesson pages (the book and its licences are credited only in the home page's "A Very Important Acknowledgement" section), so drop it again if you regenerate. It skips `lesson00_introduction.ipynb`, whose page is now `book/index.md`, edited by hand (it keeps the theme's title block, so "Welcome to COMP 115" and the license and GitHub badges show). `solutions/` are the answer notebooks; never publish them.
 - `workflow/appwrite_setup.mjs` sets up the Appwrite backend (see below).
-- `workflow/appwrite_clear_work.mjs` deletes all saved work and recordings from Appwrite (counts only, unless run with `--yes`).
-- `README.md`, `STUDENT_ACCOUNTS.md` and `docs/keystroke-recording.md` are the human docs. Keep them in step when behaviour changes.
+- `workflow/appwrite_clear_work.mjs` deletes all saved work and recordings from Appwrite (counts only, unless run with `--yes`; submitted labs only with `--submissions`).
+- `README.md`, `STUDENT_ACCOUNTS.md`, `docs/keystroke-recording.md` and `docs/lab-submission.md` are the human docs. Keep them in step when behaviour changes.
 
 ## Build and preview
 
@@ -47,8 +47,8 @@ python -m http.server -d book/_build/html 8000
 
 ## Student accounts and saved work (Appwrite)
 
-- Appwrite Cloud, **Toronto region** (`https://tor.cloud.appwrite.io/v1`), Free plan, which allows **one database**. Everything goes in the `comp115` database: tables `progress` (saved code) and `keystrokes` (lab recordings). Add tables there; don't create a second database.
-- `instructors` team: members can read every student's keystrokes.
+- Appwrite Cloud, **Toronto region** (`https://tor.cloud.appwrite.io/v1`), Free plan, which allows **one database**. Everything goes in the `comp115` database: tables `progress` (saved code), `keystrokes` (lab recordings) and `submissions` (submitted labs). Add tables there; don't create a second database.
+- `instructors` team: members can read every student's keystrokes and submissions.
 - Web platforms registered in Appwrite: `comp115.ca` and `hamilton-at-capu.github.io` (plus `localhost` if added for local testing). A new hostname needs a new platform or Appwrite rejects requests (CORS).
 - The project ID and endpoint in `student-accounts.js` are public. **API keys are secret: never commit one, never put one in site code.** The setup script reads it from the environment:
   ```
@@ -71,6 +71,13 @@ So, unless the user accepts students losing saved work:
 - **Lab pages only**, and only for signed-in students. A red "● Typing recorded" label shows on those pages.
 - MyST drops the folder from URLs: `book/labs/Hello_World.md` is served at `/hello-world`, not `/labs/Hello_World`. So `add_site_scripts.py` writes the file names from `book/labs/` into `LAB_FILES` in the built `keystroke-recorder.js`, and `isLab()` compares the last URL segment against them ignoring case and punctuation. A new lab file is picked up automatically. (Matching on `/labs/` in the URL was a real bug: nothing was ever recorded.)
 - `keystroke-replay.html` (at `https://comp115.ca/keystroke-replay.html`, not linked from the site) lets instructors replay recordings. It gets none of the injected scripts and reads the project ID from `student-accounts.js`.
+
+## Lab submission
+
+- `lab-submit.js` shows a "Submit lab" button on lab pages (same page test as the recorder: `COMP115Recorder.recordsThisPage()`). It saves the code cells and their output as a **new row** in `submissions` and gives the student a `submission.html?id=<row ID>` link for Moodle. Links already handed in must keep working: don't rename `submission.html`, change its `id` parameter, or break reading `v: 1` data.
+- Rows are readable by the student and the `instructors` team, and the site gives nobody update or delete permission. `submission.html` warns if a row was changed later or has other permissions.
+- It waits for `COMP115Accounts.ready()` so it never submits starter code before saved work has been put back.
+- Submissions hold student-supplied text and pictures: show them only with `textContent` or `<img>`, never as HTML.
 
 ## Testing
 

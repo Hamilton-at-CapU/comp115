@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>COMP 115 · Submitted lab</title>
+<link rel="icon" href="favicon.svg">
+<style>
+  :root { --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f9fafb; --accent:#2563eb; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--fg); background:var(--soft); }
+  header { background:var(--bg); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header b { font-size:16px; }
+  header .who { margin-left:auto; color:var(--muted); font-size:13px; }
+  main { padding:20px; max-width:900px; margin:0 auto; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  h1 { font-size:22px; margin:0 0 10px; }
+  h2 { font-size:15px; margin:0; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:0; }
+  dt { color:var(--muted); }
+  dd { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  label { font-size:12px; color:var(--muted); display:block; margin-bottom:3px; }
+  input, button { font:inherit; }
+  input { padding:6px 8px; border:1px solid #d1d5db; border-radius:6px; background:#fff; min-width:220px; }
+  button { padding:6px 12px; border:1px solid #d1d5db; border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+  .msg { color:var(--bad); margin-top:8px; }
+  .warn { color:var(--warn); margin:12px 0 0; }
+  .top { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; }
+  .tag { font-size:12px; color:var(--muted); white-space:nowrap; }
+  pre { margin:0; padding:10px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:6px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .out { font-size:12px; color:var(--muted); margin:10px 0 3px; }
+  pre.output { background:#fff; }
+  .card img { display:block; max-width:100%; margin-top:8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .hidden { display:none !important; }
+  @media print { header button, #download { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <b>COMP 115 · Submitted lab</b>
+  <div class="who" id="who"></div>
+  <button id="signout" class="hidden" type="button">Sign out</button>
+</header>
+<main>
+  <div class="card hidden" id="login">
+    <p>Sign in with your COMP 115 course-site account to open this lab. Only the student who submitted it and the instructor can see it.</p>
+    <form id="loginForm" class="row">
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+      <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+  <div class="card hidden" id="problem" role="alert"></div>
+  <div id="view" class="hidden">
+    <div class="card">
+      <h1 id="title"></h1>
+      <dl id="facts"></dl>
+      <div id="warnings"></div>
+      <p style="margin:14px 0 0"><button id="download" type="button">Download code (.py)</button></p>
+    </div>
+    <div id="cells"></div>
+  </div>
+</main>
+
+<script src="vendor/appwrite.js"></script>
+<script>
+// Shows one lab submitted with lab-submit.js: submission.html?id=<row ID>.
+// Appwrite decides who may read the row (the student and the instructors
+// team). Everything in it was sent by a student's browser, so it is only ever
+// shown as text, or as pictures in <img>, which can't run scripts.
+(async function () {
+  'use strict';
+  var TABLE = 'submissions';
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id, on) { $(id).classList.toggle('hidden', !on); }
+  function problem(text) { $('problem').textContent = text; show('problem', !!text); }
+  function add(parent, tag, text, cls) {
+    var node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    parent.appendChild(node);
+    return node;
+  }
+
+  // The project settings live in student-accounts.js; read them from there.
+  var CONFIG = {};
+  try {
+    var src = await (await fetch('student-accounts.js')).text();
+    ['endpoint', 'project', 'database'].forEach(function (k) {
+      CONFIG[k] = (src.match(new RegExp(k + ": '([^']*)'")) || [])[1];
+    });
+  } catch (e) { /* shown below */ }
+  if (!CONFIG.project || !window.Appwrite) { problem('This page could not load. Reload it to try again.'); return; }
+
+  var id = new URLSearchParams(location.search).get('id') || '';
+  if (!/^[A-Za-z0-9_.-]{1,36}$/.test(id)) {
+    problem('This link is incomplete. Copy the whole link from the lab page (Submit lab lists your earlier submissions).');
+    return;
+  }
+
+  var A = window.Appwrite;
+  var client = new A.Client().setEndpoint(CONFIG.endpoint).setProject(CONFIG.project);
+  var account = new A.Account(client);
+  var tables = new A.TablesDB(client);
+  var program = null;
+
+  async function start() {
+    var me = null;
+    problem('');
+    show('view', false);
+    try { me = await account.get(); } catch (e) {
+      if (e.code !== 401) { problem('Could not reach the account service. Check your connection and reload the page.'); return; }
+    }
+    $('who').textContent = me ? (me.name || '') + ' · ' + me.email : '';
+    show('signout', !!me);
+    show('login', !me);
+    if (!me) return;
+    var row;
+    try {
+      row = await tables.getRow({ databaseId: CONFIG.database, tableId: TABLE, rowId: id });
+    } catch (e) {
+      problem(e.code === 404 || e.code === 401
+        ? 'No submission to show. Either the link is wrong, or this account can’t open it: only the student who submitted a lab and the instructors can.'
+        : 'Could not load the submission: ' + e.message);
+      return;
+    }
+    try { draw(row); } catch (e) { problem('This submission can’t be read.'); console.error(e); }
+  }
+
+  function draw(row) {
+    var d = JSON.parse(row.data);
+    var cells = d.cells || [];
+    var title = String(d.title || row.page);
+    document.title = title + ' · ' + (row.name || row.email || 'Submitted lab');
+    $('title').textContent = title;
+    var facts = $('facts');
+    facts.textContent = '';
+    [['Submitted by', (row.name || '(no name)') + ' · ' + (row.email || '')],
+      ['Submitted', new Date(row.$createdAt).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' })],
+      ['Author(s)', d.authors || '—'],
+      ['Sources of assistance', d.sources || '—']].forEach(function (f) { add(facts, 'dt', f[0]); add(facts, 'dd', f[1]); });
+
+    // The site never gives anyone permission to change a submission. These
+    // catch one made or changed by other means (the browser's developer tools).
+    var warnings = $('warnings');
+    warnings.textContent = '';
+    var perms = row.$permissions || [];
+    if (new Date(row.$updatedAt) - new Date(row.$createdAt) > 2000) {
+      add(warnings, 'p', '⚠ This submission was changed after it was submitted, on ' + new Date(row.$updatedAt).toLocaleString() + '.', 'warn');
+    }
+    if (perms.length !== 1 || perms[0] !== 'read("user:' + row.student + '")') {
+      add(warnings, 'p', '⚠ This submission was not made with the site’s Submit button, so its name and contents may not be what they seem.', 'warn');
+    }
+
+    var box = $('cells');
+    box.textContent = '';
+    var last = null;
+    cells.forEach(function (c, i) {
+      var card = add(box, 'div', undefined, 'card');
+      var top = add(card, 'div', undefined, 'top');
+      add(top, 'h2', c.heading && c.heading !== last ? c.heading : 'Cell ' + (i + 1));
+      last = c.heading;
+      add(top, 'span', c.changed ? 'Edited by the student' : 'Unchanged starter code', 'tag');
+      add(card, 'pre', c.code || '(empty)');
+      var images = (c.images || []).filter(function (u) { return /^data:image\//.test(u); });
+      if (c.output || images.length) add(card, 'div', 'Output on the page when it was submitted', 'out');
+      if (c.output) add(card, 'pre', c.output, 'output');
+      images.forEach(function (u) { var img = add(card, 'img'); img.alt = 'Drawing made by the code'; img.src = u; });
+    });
+
+    program = {
+      name: (title.replace(/^Lab:\s*/i, '') + ' ' + (row.name || '')).trim().replace(/[^\w-]+/g, '_') + '.py',
+      text: cells.map(function (c, i) {
+        return '# %% Cell ' + (i + 1) + (c.heading ? ': ' + String(c.heading).replace(/\s+/g, ' ') : '') + '\n' + c.code + '\n';
+      }).join('\n')
+    };
+    show('view', true);
+  }
+
+  $('download').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([program.text], { type: 'text/x-python' }));
+    a.download = program.name;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    $('loginMsg').textContent = '';
+    try {
+      await account.createEmailPasswordSession({ email: $('email').value.trim(), password: $('password').value });
+      $('password').value = '';
+      await start();
+    } catch (err) { $('loginMsg').textContent = err.message || String(err); }
+  });
+  $('signout').addEventListener('click', async function () {
+    try { await account.deleteSession({ sessionId: 'current' }); } catch (e) { /* gone */ }
+    await start();
+  });
+
+  await start();
+})();
+</script>
+</body>
+</html>
