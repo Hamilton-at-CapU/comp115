@@ -53,15 +53,6 @@ if sys.platform == 'emscripten':
 
 +++
 
-List all the authors of your lab (your group members) and your sources of assistance (for example, Runestone, ChatGPT, etc.)
-
-* Author(s):
-
-
-* Sources of Assistance:
-
-+++
-
 Write a program that draws a regular (all sides are equal length) polygon with `n` sides and height `h`. The program should include generalized functions that encapsulate the various parts of the problem.  Here is the math of the problem to help you.  The side length, $s$ of an $n$ sided polynomial (for $n>4$) with height, $h$ is
 
 > $ s = \frac{h}{\tan \theta }$

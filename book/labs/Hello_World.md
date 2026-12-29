@@ -53,18 +53,6 @@ if sys.platform == 'emscripten':
 
 +++
 
-List all the authors of your lab (your group members) and your sources of assistance (for example, Andrew Hamilton gave some advice, Think Python used for basic syntax, www.w3schools.com used to explain variables, Genini to help fix a bug)
-
-### Author(s):
-*   
-
-### Sources of Assistance:
-*   
-
-+++
-
-## Exercise
-
 Write a program that simply prints `Hello <your name>!`, where `<your name>` is your actual name.  
 
 Example output:
