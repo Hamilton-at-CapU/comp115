@@ -424,7 +424,7 @@ Smart quotes, also known as curly quotes, are also illegal.
 ‘Hello’
 ```
 
-## Values and types
+## Types, values, and variables
 
 +++
 
@@ -523,8 +523,6 @@ You can use underscores to make large numbers easier to read.
 ```{code-cell}
 1_000_000
 ```
-
-## Variables and statements
 
 +++
 
@@ -644,6 +642,10 @@ in     is     None   not    or     pass   return True   while
 ```
 
 You don't have to memorize this list. In most editors, keywords are shown in a different colour; if you try to use one as a variable name, you'll know.
+
++++
+
+## Statements
 
 +++
 
