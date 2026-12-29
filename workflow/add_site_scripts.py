@@ -2,9 +2,10 @@
 
 The scripts are book/editable-cells.js (editable code cells),
 book/student-accounts.js (sign-in and saved work, which loads the Appwrite
-SDK from book/vendor/ when it needs it) and book/keystroke-recorder.js
-(records typing on the lab pages). It also copies the instructor's page
-book/keystroke-replay.html, which gets none of the scripts.
+SDK from book/vendor/ when it needs it), book/keystroke-recorder.js
+(records typing on the lab pages) and book/lab-submit.js (the "Submit lab"
+button). It also copies book/keystroke-replay.html (the instructor's page) and
+book/submission.html (shows one submitted lab), which get none of the scripts.
 
 Run after `jupyter-book build --html`, from the repository root:
 
@@ -24,8 +25,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "book" / "_build" / "html"
-SCRIPTS = ["editable-cells.js", "student-accounts.js", "keystroke-recorder.js"]  # in this order
-PAGES = ["keystroke-replay.html"]  # copied as they are, after the others
+SCRIPTS = ["editable-cells.js", "student-accounts.js", "keystroke-recorder.js", "lab-submit.js"]  # in this order
+PAGES = ["keystroke-replay.html", "submission.html"]  # copied as they are, after the others
 FOLDERS = ["vendor"]
 
 

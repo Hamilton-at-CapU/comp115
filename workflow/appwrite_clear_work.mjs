@@ -1,12 +1,13 @@
 // Delete ALL students' saved work and lab keystroke recordings from Appwrite,
 // e.g. after testing or between terms. Accounts, the instructors team and the
 // tables themselves are kept. This cannot be undone.
+// Submitted labs are kept too, unless you add --submissions.
 //
 // Run from the repository root (Node 18 or later). Without --yes it only
 // counts what it would delete:
 //
 //   APPWRITE_PROJECT=<project ID> APPWRITE_API_KEY=<API key> \
-//   node workflow/appwrite_clear_work.mjs [--yes]
+//   node workflow/appwrite_clear_work.mjs [--submissions] [--yes]
 //
 // The API key needs the scopes rows.read and rows.write. It is a secret: keep
 // it out of the repository, and delete it in the Appwrite console afterwards.
@@ -17,6 +18,7 @@ const project = process.env.APPWRITE_PROJECT;
 const key = process.env.APPWRITE_API_KEY;
 const DATABASE = 'comp115';
 const TABLES = ['progress', 'keystrokes'];
+if (process.argv.includes('--submissions')) TABLES.push('submissions');
 const really = process.argv.includes('--yes');
 
 if (!project || !key) {

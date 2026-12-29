@@ -47,4 +47,4 @@ Students' names, emails and code are personal information held by a third party.
 * Choosing the **Toronto** region keeps the stored data in Canada ([Appwrite regions](https://appwrite.io/docs/products/network/regions)), but Appwrite is a US company, so CapU may still want to review it.
 * Accounts are optional: students who don't sign in can use the whole site, with their work saved in their own browser only.
 * To delete a student's data, delete their user under **Auth → Users** and their rows in **Databases → comp115 → progress** (the row ID starts with their user ID).
-* To delete **all** saved work and lab recordings (after testing, or between terms), run `workflow/appwrite_clear_work.mjs` with an API key that has the scopes `rows.read` and `rows.write`. It only counts the rows unless you add `--yes`. Students' accounts are kept.
+* To delete **all** saved work and lab recordings (after testing, or between terms), run `workflow/appwrite_clear_work.mjs` with an API key that has the scopes `rows.read` and `rows.write`. It only counts the rows unless you add `--yes`. Submitted labs are kept unless you also add `--submissions`. Students' accounts are kept.
