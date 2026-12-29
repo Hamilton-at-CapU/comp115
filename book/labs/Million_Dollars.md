@@ -53,15 +53,6 @@ if sys.platform == 'emscripten':
 
 +++
 
-List all the authors of your lab (your group members) and your sources of assistance (for example, Runestone, ChatGPT, etc.)
-
-* Author(s):
-
-
-* Sources of Assistance:
-
-+++
-
 *[If I had a million dollars...](https://www.youtube.com/watch?v=aynCgnbbgbM)*.  In this lab you will calculate what fraction of your salary each month you would need to save in order to have $1,000,000 by the time you retire.  The user will be asked for their current annual salary, the current value of their savings, and the number of years until they retire.  The program will tell the user what fraction of their salary they need to save each month to achieve their retirement dreams.
 
 For example,

@@ -53,15 +53,6 @@ if sys.platform == 'emscripten':
 
 +++
 
-List all the authors of your lab (your group members) and your sources of assistance (for example, Runestone, ChatGPT, etc.)
-
-* Author(s):
-
-
-* Sources of Assistance:
-
-+++
-
 A company's fixed assets, such as a vehicle, decline in value over time and this change is called depreciation. One way to account for this in the company books is called declining balance depreciation. Each year the value of an asset depreciates by a fixed percentage.
 For example, assume that a piece of equipment is purchased for $\$$ 10,000, and it depreciates at 10% per year.  The first year depreciation of the item is: $\$$10,000 * 0.10 = $\$$1000. The item is now valued at $\$$9000. The second year depreciation of the item is: $\$$9,000 * 0.10=$\$$900. The item is now valued at \$8,100.
 

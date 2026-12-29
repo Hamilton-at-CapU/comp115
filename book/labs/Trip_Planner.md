@@ -53,16 +53,6 @@ if sys.platform == 'emscripten':
 
 +++
 
-List all the authors of your lab (your group members) and your sources of assistance (for example, Runestone, ChatGPT, etc.)
-
-* Author(s):
-  
-
-* Sources of Assistance:
-  
-
-+++
-
 You want to make an app that helps people plan their trips.  Write a program that asks the user how far they will be travelling (in km) and how fast they will be driving (in km/h), then prints out how long it will take them in hours, minutes, and seconds.
 
 Example:

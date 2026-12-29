@@ -53,15 +53,6 @@ if sys.platform == 'emscripten':
 
 +++
 
-List all the authors of your lab (your group members) and your sources of assistance (for example, Runestone, ChatGPT, etc.)
-
-* Author(s):  
-
-* Sources of Assistance:
-  
-
-+++
-
 In this lab you will be writing a program that does course registration for a university.  Starting from a file named `students.txt` that contains the course enrolment for a list of students.  Your task is to write a program that prints out class list information.  
 
 +++
