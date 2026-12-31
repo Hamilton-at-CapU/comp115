@@ -87,6 +87,26 @@ These silly examples demonstrate an important feature -- the ability to write yo
 
 +++
 
+## Why functions?
+
+It may not be clear yet why it is worth the trouble to divide a program into
+functions.
+There are several reasons:
+
+-   Creating a new function gives you an opportunity to name a group of
+    statements, which makes your program easier to read and debug.
+
+-   Functions can make a program smaller by eliminating repetitive code.
+    Later, if you make a change, you only have to make it in one place.
+
+-   Dividing a long program into functions allows you to debug the parts
+    one at a time and then assemble them into a working whole.
+
+-   Well-designed functions are often useful for many programs. Once you
+    write and debug one, you can reuse it.
+
++++
+
 ## Defining new functions
 
 A **function definition** specifies the name of a new function and the sequence of statements that run when the function is called. Here's an example:
@@ -531,26 +551,6 @@ line
 ```
 
 A function like this is called a **pure function** because it doesn't display anything or have any other effect -- other than returning a value.  When a function does something besides returning a value, the thing it does is called a **side effect**.  In the `repeat` function defined above printing the word repeatedly is the side effect.  In good code design (at our level of coding), each function should either be a pure function (only return something, no side effects) or be a side effect function (only have side effects, and return `None`).
-
-+++
-
-## Why functions?
-
-It may not be clear yet why it is worth the trouble to divide a program into
-functions.
-There are several reasons:
-
--   Creating a new function gives you an opportunity to name a group of
-    statements, which makes your program easier to read and debug.
-
--   Functions can make a program smaller by eliminating repetitive code.
-    Later, if you make a change, you only have to make it in one place.
-
--   Dividing a long program into functions allows you to debug the parts
-    one at a time and then assemble them into a working whole.
-
--   Well-designed functions are often useful for many programs. Once you
-    write and debug one, you can reuse it.
 
 +++
 
