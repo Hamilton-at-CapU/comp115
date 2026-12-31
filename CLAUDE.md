@@ -64,7 +64,7 @@ So, unless the user accepts students losing saved work:
 - don't change `currentPage()`;
 - don't rename lesson/lab files or change their slugs (the URL comes from the file name);
 - be aware that reordering cells or editing a cell's starter code stops that cell's saved edits from being restored (they stay in Appwrite, just aren't shown).
-- removing or inserting a code cell shifts the position of every later cell, so runs of blank exercise cells can get each other's answers. Saved work stores a format version `v` (now 1): bump it and convert older work when it is loaded (in `loadPage()` in `student-accounts.js`).
+- removing or inserting a code cell shifts the position of every later cell, so runs of blank exercise cells can get each other's answers. Saved work stores a version `v`: add 1 to `VERSION` and add the change to `CELL_MOVES` in `student-accounts.js`, and `upgrade()` moves older work to its cells' new positions when it is loaded.
 
 ## Keystroke recording
 

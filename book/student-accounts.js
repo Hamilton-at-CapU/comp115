@@ -30,6 +30,16 @@
   var SAVE_DELAY = 2000;    // ms after the last keystroke before saving online
   var RETRY_DELAY = 15000;  // ms before retrying a failed save
 
+  // Saved work stores the version (v) of the lessons' cell positions it was
+  // made with. When code cells are added to or removed from a page, add 1 to
+  // VERSION and list the change here, so that older work follows its cells.
+  // 'at' is the position of the first cell removed (or added); 'by' is how many
+  // cells were added there (negative: removed).
+  var VERSION = 2;
+  var CELL_MOVES = [
+    { v: 2, page: '/lesson03-conditionals', at: 67, by: -3 } // "Keyboard input" removed
+  ];
+
   var here = document.currentScript && document.currentScript.src;
   var BASE = here ? here.replace(/\/[^\/]*$/, '') : '';
 
@@ -112,7 +122,20 @@
       var orig = original.get(pre);
       if (code !== orig) list.push({ i: i, h: hash(orig), code: code });
     });
-    return { v: 1, saved: Date.now(), cells: list };
+    return { v: VERSION, saved: Date.now(), cells: list };
+  }
+
+  // Work saved before cells were added to or removed from its page, with each
+  // edit moved to its cell's new position. Edits to removed cells are dropped.
+  function upgrade(page, data) {
+    if (!data || !data.cells || (data.v || 1) >= VERSION) return data;
+    var list = data.cells;
+    CELL_MOVES.forEach(function (m) {
+      if (m.page !== page || m.v <= (data.v || 1)) return;
+      list = list.filter(function (c) { return c.i < m.at || c.i >= m.at - m.by; })
+        .map(function (c) { return c.i < m.at ? c : { i: c.i + m.by, h: c.h, code: c.code }; });
+    });
+    return { v: VERSION, saved: data.saved, cells: list };
   }
 
   // Put saved code back into the cells it came from. A cell is matched by its
@@ -232,6 +255,7 @@
         if (e && e.code !== 404) console.warn('COMP 115: could not load your saved work', e);
       }
     }
+    best = upgrade(page, best);
     if (page === pageKey && best) {
       // Only put back what is newer than anything typed since the page opened.
       saved[page] = newer(saved[page], best);
