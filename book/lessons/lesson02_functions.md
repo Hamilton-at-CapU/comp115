@@ -309,6 +309,8 @@ A frame is a box with the name of a function on the outside and the parameters a
 Here's the stack diagram for the previous example.
 
 ```{code-cell}
+:tags: [hide-input]
+
 from diagram import make_frame, Stack
 
 d1 = dict(line1=line1, line2=line2)
@@ -330,6 +332,8 @@ stack = Stack([frame1, frame2, frame3, frame4], dy=-0.8)
 ```
 
 ```{code-cell}
+:tags: [hide-input]
+
 from diagram import diagram, adjust
 
 
@@ -832,6 +836,8 @@ When we call `circle`, it calls `arc`, which calls `polyline`.
 We can use a stack diagram to show this sequence of function calls and the parameters for each one.
 
 ```{code-cell}
+:tags: [hide-input]
+
 from diagram import make_binding, make_frame, Frame, Stack
 
 frame1 = make_frame(dict(radius=30), name='circle', loc='left')
@@ -845,6 +851,8 @@ stack = Stack([frame1, frame2, frame3], dy=-0.4)
 ```
 
 ```{code-cell}
+:tags: [hide-input]
+
 from diagram import diagram, adjust
 
 width, height, x, y = [3.58, 1.31, 0.98, 1.06]
