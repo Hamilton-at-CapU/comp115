@@ -1085,7 +1085,7 @@ And if you get stuck on any of the exercises below, consider asking an AI assist
 %xmode Verbose
 ```
 
-### Exercise
+### Exercise: `print_right`
 
 Write a function named `print_right` that takes a string named `text` as a parameter and prints the string with enough leading spaces that the last letter of the string is in the 40th column of the display.
 
@@ -1103,7 +1103,7 @@ print_right("Python's")
 print_right("Flying Circus")
 ```
 
-### Exercise
+### Exercise: `pyramid`
 
 Write a function called `pyramid` that takes a string and an integer and draws a pyramid with the given height, made up using copies of the string. Here's an example of a pyramid with `5` levels, using the string `'L'`.
 
@@ -1115,7 +1115,7 @@ Write a function called `pyramid` that takes a string and an integer and draws a
 pyramid('L', 5)
 ```
 
-### Exercise
+### Exercise: `text_rectangle`
 
 Write a function called `text_rectangle` that takes a string and two integers and draws a rectangle with the given width and height, made up using copies of the string. Here's an example of a rectangle with width `5` and height `4`, made up of the string `'H'`.
 
@@ -1127,7 +1127,7 @@ Write a function called `text_rectangle` that takes a string and two integers an
 text_rectangle('H', 5, 4)
 ```
 
-### Exercise
+### Exercise: `bottle_verse`
 
 The song "99 Bottles of Beer" starts with this verse:
 
@@ -1190,7 +1190,7 @@ def jump(length):
     pendown()
 ```
 
-### Exercise
+### Exercise: `rectangle`
 
 Write a function called `rectangle` that draws a rectangle with given side lengths.
 For example, here's a rectangle that's `80` units wide and `40` units tall.
@@ -1206,7 +1206,7 @@ make_turtle()
 rectangle(80, 40)
 ```
 
-### Exercise
+### Exercise: `rhombus`
 
 Write a function called `rhombus` that draws a rhombus with a given side length and a given interior angle. For example, here's a rhombus with side length `50` and an interior angle of `60` degrees.
 
@@ -1221,7 +1221,7 @@ make_turtle()
 rhombus(50, 60)
 ```
 
-### Exercise
+### Exercise: `parallelogram`
 
 Now write a more general function called `parallelogram` that draws a quadrilateral with parallel sides. Then rewrite `rectangle` and `rhombus` to use `parallelogram`.
 
@@ -1250,7 +1250,7 @@ jump(80)
 parallelogram(80, 50, 60)
 ```
 
-### Exercise
+### Exercise: `draw_pie`
 
 Write an appropriately general set of functions that can draw shapes like this.
 
