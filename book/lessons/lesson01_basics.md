@@ -1164,9 +1164,18 @@ It is better to make mistakes deliberately now than accidentally later.
 
 1.  You can use a minus sign to make a negative number like `-2`. What happens if you put a plus sign before a number? What about `2++2`?
 
+```{code-cell}
+```
+
 2.  What happens if you have two values with no operator between them, like `4 2`?
 
+```{code-cell}
+```
+
 3.  If you call a function like `round(42.5)`, what happens if you leave out one or both parentheses?
+
+```{code-cell}
+```
 
 +++
 
@@ -1210,7 +1219,7 @@ The following questions give you a chance to practice writing arithmetic express
 2.  How many miles are there in 10 km? Hint: there are 1.61 km in a mile.
 
 3.  If you run a 10 km race in 42 minutes 42 seconds, what is your average pace in seconds per mile?
-    
+
 4.  What is your average pace in minutes and seconds per mile?
 
 5.  What is your average speed in miles per hour?
@@ -1242,5 +1251,5 @@ The modulo operator `%` can be very useful for periodic structures, like clocks,
 4.  Use a `for` loop to print each day on its own line.
 
 ```{code-cell}
-# make a list called days, then use it to answer the questions above
+
 ```
