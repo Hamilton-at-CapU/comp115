@@ -797,6 +797,84 @@ print(f'{minutes} minutes is {minutes // 60} hours and {minutes % 60} minutes.')
 ```
 
 
+## The `input` function
+
+So far, every value in our programs has been written into the code.
+Often we want the person using the program, called the **user**, to provide a value instead.
+Python has a built-in function called `input` that stops the program and waits for the user to type something.
+When the user presses *Enter* (or *Return*), the program continues, and the value of the function call is whatever the user typed.
+
+*NOTE: Python on this website can't stop and wait for you to type, so `input` gives an error message here. The examples in this section are for reading, and they show what you would see if you ran them. To run them yourself, copy them into a [new Colab notebook](https://colab.research.google.com/#create=true) or an editor on your own computer.*
+
+To use what the user types later in the program, assign it to a variable.
+
+```python
+name = input('What is your name? ')
+print(f'Hello, {name}!')
+```
+
+The argument, `'What is your name? '`, is called a **prompt**. Python displays it to tell the user what to type.
+The space at the end of the prompt keeps the user's answer from being squished up against the question mark.
+If the user types `Arthur` and presses *Enter*, this is what appears:
+
+```
+What is your name? Arthur
+Hello, Arthur!
+```
+
+The prompt is optional, but without one the program just stops and waits, and the user might not know what to do.
+
++++
+
+### Numbers from `input`
+
+The `input` function always gives you a string, even if the user types a number.
+This program tries to work out how old the user will be next year.
+
+```python
+age = input('How old are you? ')
+print(age + 1)
+```
+
+If the user types `19`, then `age` is the string `'19'`, not the integer `19`.
+Python can't add a string and an integer, so the result is a `TypeError`.
+
+```
+How old are you? 19
+TypeError: can only concatenate str (not "int") to str
+```
+
+To fix it, use `int` to cast the string to an integer before doing any arithmetic.
+
+```python
+age = int(input('How old are you? '))
+print(f'Next year you will be {age + 1}.')
+```
+
+```
+How old are you? 19
+Next year you will be 20.
+```
+
+The first line has one function call inside another. Python runs the inner one first: `input` gets the string `'19'`, then `int` converts it to `19`, and then the result is assigned to `age`.
+
+If the number might have a decimal point, use `float` instead of `int`.
+
+```python
+km = float(input('Distance in kilometers: '))
+print(f'That is {round(km / 1.61, 1)} miles.')
+```
+
+```
+Distance in kilometers: 12.5
+That is 7.8 miles.
+```
+
+If the user types something that isn't a number, like `twelve`, then `int` and `float` can't convert it and you get a `ValueError`.
+We'll come back to `input`, and to checking values before we use them, in Lesson 3.
+
++++
+
 ## Lists
 
 +++
@@ -1041,6 +1119,9 @@ Any language that people speak and that evolved naturally.
 
 **operand:**
 One of the values an operator operates on.
+
+**prompt:**
+Text that a program displays to tell the user what to type.
 
 **runtime error:**
 An error that happens while a program is running and makes it stop with an error message.
