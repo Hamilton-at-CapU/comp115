@@ -120,43 +120,45 @@ a big difference in a formal language.  As you learn Python, remember that it is
 
 +++
 
-## Types, values, and variables
+## Types and Variables
 
 +++
 
+### Types
 When writing in a formal language, specificity helps remove ambiguity.  Think about 42.  Do you 
 mean the integer 42?  Do you mean the real number 42.0? Do you mean the words 'forty two'?  In programming, 
-a kind of value is called a **type**. So, each of these 42s has a different type:
+a kind of value is called a **type**. Every value has a type.  So, each of these 42s has a different type:
 
-* `42` is an integer,
+* `42` is an **integer** number (no fractional value or decimal point),
 
-* `42.0` is a floating-point number, and
+* `42.0` is a **floating-point** number (with a decimal point), and
 
-* `'forty two'` is a string.
+* `'forty two'` is a **string** (of characters).
 
-Every value has a type.  
 
-Python provides a function called `type` that tells you the type of any value.
-The type of an integer is `int`.
+Python provides a **function** called `type` that tells you the type of any value. 
+
+We will discuss what a "function" is later, for now just think of it as a instruction telling Python to do something.  In many IDEs, hovering your cursor over a function makes a pop-up window that shows information about the function.  On this course website there is no pop-up, but you can ask an AI assistant or look the function up in the [Python documentation](https://docs.python.org/3/library/functions.html).
+
+Using the `type` function we can see that the type of `42` is `int` (ie. integer).
 
 ```{code-cell}
 type(42)
 ```
 
-The type of a floating-point number is `float`.
+The type of a `42.0` is `float` (ie. floating-point).
 
 ```{code-cell}
 type(42.0)
 ```
 
-And the type of a string is `str`.
+And the type of `forty two` is `str` (ie. string).
 
 ```{code-cell}
 type('forty two')
 ```
 
-We can also use `int`, `float`, and `str` to convert between types.  
-Converting from one type to another is called **casting**.
+We can also use the `int`, `float`, and `str` functions to convert between types. Converting from one type to another is called **casting**.
 For example, `int` can take a floating-point number and convert it to an integer (always rounding down).
 
 ```{code-cell}
@@ -176,13 +178,13 @@ What do you get if you put a sequence of digits in quotes?
 '42'
 ```
 
-It looks like a number, but it is actually a string.  Python (like most programming languages) distinguishes between the character representation of a digit and the numerical representation of a digit, so `'42'` is the characters `4` and `2`, while `42` is the number forty-two.  When enclosed in quotations, Python interprets digits as their character (ie., string) representation. When not enclosed in quotations, Python interprets digits as their numerical representation.
+It looks like a number, but it is actually a string.  Python (like most programming languages) distinguishes between the character representation of a digit and the numerical representation of a digit, so `'42'` is the characters `4` and `2`, while `42` is the number forty-two.  When enclosed in quotations, Python interprets digits as their character (ie., string) representation. 
 
 ```{code-cell}
 type('42')
 ```
 
-If you try to use it like a number, like dividing by 3, you might get an error.
+If you try to use it like a number, by applying a mathematical operation like dividing by 3, you might get an error.
 
 ```{code-cell}
 %%expect TypeError
@@ -190,8 +192,10 @@ If you try to use it like a number, like dividing by 3, you might get an error.
 '126' / 3
 ```
 
-This example generates a `TypeError`, which means that the values in the expression, which are called **operands**, have the wrong type.
-The error message indicates that the `/` operator does not support these types (`str` and `int`).
+This example generates a `TypeError`, which means that the values in the expression have the wrong type.
+The error message indicates that the `/` operation does not support these types (`str` and `int`).
+
+*NOTE: The previous cell uses `%%expect`, which means we expect the code in this cell to produce an error.  You are not expected to learn or use these `%%expect` commands, they are just helpful for the website functionality.*
 
 If you have a string that contains digits, you can use `int` to convert it to an integer.
 
@@ -222,6 +226,8 @@ You can use underscores to make large numbers easier to read.
 1_000_000
 ```
 
+Python has more than just `int`, `float`, and `str` types.  We will see many more, but this is enough for now.
+
 +++
 
 ### Variables
@@ -233,15 +239,15 @@ To create a variable, we write an **assignment statement** like this.
 n = 17
 ```
 
-An assignment statement has three parts: the name of the variable on the left, the equals operator, `=`, and an expression on the right.
-In this example, the expression is an integer.
-In the following example, the expression is a floating-point number.
+An assignment statement has three parts: the name of the variable on the left, the equals operator, `=`, and a value on the right.
+In the above example, the value is an integer.
+In the following example, the value is a floating-point number.
 
 ```{code-cell}
 pi = 3.141592653589793
 ```
 
-And in the following example, the expression is a string.
+And this example, the value is a string.
 
 ```{code-cell}
 message = 'And now for something completely different'
@@ -249,8 +255,7 @@ message = 'And now for something completely different'
 
 When you run an assignment statement, there is no output.
 Python creates the variable and gives it a value, but the assignment statement has no visible effect.
-However, after creating a variable, you can use it as an expression.
-So we can display the value of `message` like this:
+However, after creating a variable, we can display the value of the variable like this:
 
 ```{code-cell}
 message
@@ -266,7 +271,7 @@ n + 25
 2 * pi
 ```
 
-And you can use a variable when you call a function.
+And you can use a variable when you call a function.  Here are two common Python functions, `round` and `len`.  You can probably guess what they do.
 
 ```{code-cell}
 round(pi)
@@ -276,7 +281,6 @@ round(pi)
 len(message)
 ```
 
-We already used variables in this lesson: in `minutes = 205` and `remainder = minutes % 60`, `minutes` and `remainder` are variables.
 
 +++
 
@@ -292,11 +296,11 @@ pi      ──>  3.141592653589793
 message ──>  'And now for something completely different'
 ```
 
-We will use state diagrams throughout the course to show what variables refer to.
+We will use state diagrams throughout the course to show what variables currently refer to. Note that the arrow is not an equal sign. In a math problem, setting a variable equal to a value, like `x = 4`, means that `x` will have value `4` throughout the entire problem. In a computer program, the value of a variable can change throughout the execution of the program. The value of variables are not fixed throughout the program.
 
 +++
 
-### Variable names
+### Variable Names
 
 Variable names can be as long as you like.
 They can contain both letters and numbers, but they can't begin with a number.
@@ -335,15 +339,27 @@ Keywords can't be used as variable names.
 Here are a few of Python's keywords; you will meet most of them in this course.
 
 ```
-and    def    elif   else   False  for    if     import
-in     is     None   not    or     pass   return True   while
+and     break  class  continue  def    elif   else   False  for    if     
+import  in     is     None      not    or     pass   return True   while
 ```
 
 You don't have to memorize this list. In most editors, keywords are shown in a different colour; if you try to use one as a variable name, you'll know.
 
 +++
 
-## Arithmetic operators
+### Expressions and Statements
+
+So far we have seen two kinds of code:
+
+* An **expression**, like `n + 25`, is a combination of values, variables, operators and function calls. It has a value.
+
+* A **statement**, like `n = 17`, is a unit of code that does something but doesn't have a value. An assignment statement creates a variable and gives it a value.
+
+Running a statement is called **executing** it. When Python executes a statement, it does whatever the statement says. In general, statements don't have values.
+
++++
+
+## Arithmetic Operators and Functions
 
 +++
 
@@ -371,17 +387,39 @@ And the forward slash, `/`, performs division:
 84 / 2
 ```
 
-Notice that the result of the division is `42.0` rather than `42`. That's because there are two types of numbers in Python:
+If you add, subtract, or multiply two integers, the result is an integer - as you can see from the first three examples above. But did you notice that the result of the division is `42.0` rather than `42`. That's because the division operator always returns a floating in Python.
 
-* **integers**, which represent numbers with no fractional or decimal part, and
+A collection of operators and numbers is called an **expression**.
+An expression can contain any number of operators and numbers.
+For example, here's an expression that contains two operators.
 
-* **floating-point numbers**, which represent integers and numbers with a decimal point.
+```{code-cell}
+6 + 6 ** 2
+```
+
+Notice that exponentiation happens before addition.
+Python follows the order of operations you might have learned in math class: exponentiation comes before multiplication and division, which come before addition and subtraction.
+
+In the following example, multiplication happens before addition.
+
+```{code-cell}
+12 + 5 * 6
+```
+
+To make addition happen first, you can use parentheses.
+
+```{code-cell}
+(12 + 5) * 6
+```
+
+Every expression has a **value**.
+For example, the expression `6 * 7` has the value `42`.
++++
+
+### Integer Division
 
 +++
 
-### Floor Division (aka Integer Division)
-If you add, subtract, or multiply two integers, the result is an integer.
-But if you divide two integers, the result is a floating-point number.
 Python provides another operator, `//`, that performs **integer division**.
 The result of integer division is always an integer.
 
@@ -395,10 +433,9 @@ Integer division is also called "floor division" because it always rounds down (
 85 // 2
 ```
 
-Here is an example of how it can be useful in time calculations.  We don't normally write hours with decimal points, so we often want the number of hours in some number of minutes - without the remainder.
+Here is an example of how integer division can be useful in time calculations.  We don't normally write hours with decimal points, so we often want the number of hours in some number of minutes - without the remainder.
 
-The first line below, `minutes = 205`, gives the value `205` the name `minutes` so we can use it again in later lines.
-A name like this is called a **variable**; we will look at variables properly later in this lesson.
+The first line below, `minutes = 205`, assigns the value `205` the variable `minutes`. The second line assigns the result of the expression `minutes // 60` to the variable `hours`.
 
 ```{code-cell}
 minutes = 205
@@ -413,20 +450,25 @@ remainder = minutes - hours * 60
 remainder
 ```
 
-Or you could use the **modulo operator**, `%`, which divides two numbers and returns the remainder.
++++
+
+### Modulo Operator
+
++++
+
+Another way to calculate the 'remainder' is the **modulo operator**, `%`, which divides two numbers and returns the remainder.
 
 ```{code-cell}
 remainder = minutes % 60
 remainder
 ```
 
+For example, `7 / 3` has a quotient of `2` with a remainder of `1`, so `7%3` is `1`.
 ```{code-cell}
 7%3
 ```
 
-Why is `7%3 = 1`?  Because `7 / 3` has a quotient of `2` with a remainder of `1`.  The operator is sometimes called the **modulus**, the **modulo**, or the **remainder** operator.
-
-+++
+The modulo operator is sometimes called the **modulus** or **remainder** operator.
 
 The modulo operator is more useful than it might seem.
 For example, it can check whether one number is divisible by another -- if `x % y` is zero, then `x` is divisible by `y`.
@@ -480,58 +522,14 @@ If you are not familiar with bitwise operators, the result might be unexpected:
 I won't cover bitwise operators in this course, but you can read about
 them at <http://wiki.python.org/moin/BitwiseOperators>.
 
-+++
-
-## Expressions
 
 +++
 
-A collection of operators and numbers is called an **expression**.
-An expression can contain any number of operators and numbers.
-For example, here's an expression that contains two operators.
-
-```{code-cell}
-6 + 6 ** 2
-```
-
-Notice that exponentiation happens before addition.
-Python follows the order of operations you might have learned in math class: exponentiation comes before multiplication and division, which come before addition and subtraction.
-
-In the following example, multiplication happens before addition.
-
-```{code-cell}
-12 + 5 * 6
-```
-
-To make addition happen first, you can use parentheses.
-
-```{code-cell}
-(12 + 5) * 6
-```
-
-Every expression has a **value**.
-For example, the expression `6 * 7` has the value `42`.
+### Arithmetic Functions
 
 +++
 
-## Arithmetic functions
-
-+++
-
-In addition to the arithmetic operators, Python provides a few **functions** that work with numbers.
-For example, the `round` function takes a floating-point number and rounds it off to the nearest integer.
-
-```{code-cell}
-round(42.4)
-```
-
-```{code-cell}
-round(42.6)
-```
-
-In Colab and Jupyter, when you hover your cursor over a function, a pop-up window shows information about the function.  This is called a `docstring`; we will learn more about those in Lesson 2.  (On the course website there is no pop-up, but you can ask an AI assistant or look the function up in the [Python documentation](https://docs.python.org/3/library/functions.html).)
-
-+++
+In addition to the arithmetic operators, Python provides a few functions that work with numbers.
 
 The `abs` function computes the absolute value of a number.
 For a positive number, the absolute value is the number itself.
@@ -546,18 +544,32 @@ For a negative number, the absolute value is positive.
 abs(-42)
 ```
 
+The `round` function takes a floating-point number and rounds it off to the nearest integer.
+
+```{code-cell}
+round(42.4)
+```
+
+```{code-cell}
+round(42.6)
+```
+
+The `round` function can also take an additional integer parameter.  Can you see what does?
+
+```{code-cell}
+round(3.141592653589793, 2)
+```
+
+These functions are **built-in** functions - they are built into the Python language. There are many more arithmetic functions available in the math module that we will discuss later. 
+
 When we use a function like this, we say we're **calling** the function.
 An expression that calls a function is a **function call**.
 
 When you call a function, you need parentheses.
 If you leave them out, you get an error message.
 
-+++
-
-NOTE: The following cell uses `%%expect`, which is a Jupyter "magic command" that means we expect the code in this cell to produce an error.  You are not expected to learn these `%%expect` commands in this course.
-
 ```{code-cell}
-%%expect SyntaxError
+%%% expect SyntaxError
 
 abs 42
 ```
@@ -576,6 +588,119 @@ abs
 
 A function name by itself is a legal expression with a value.
 When it's displayed, the value indicates that `abs` is a function and includes additional information I'll explain later.
+
++++
+
+
+
+
+
+
+When we use a function like this, we say we're **calling** the function.
+An expression that calls a function is a **function call**.
+
+When you call a function, you need parentheses.
+If you leave them out, you get an error message.
+
+
+
+
+
+## The `import` Statement
+
+In order to use some Python features, you have to **import** them.
+For example, the following statement imports the `math` module.
+
+```{code-cell}
+import math
+```
+
+A **module** is a collection of variables and functions.
+The math module provides a variable called `pi` that contains the value of the mathematical constant $\pi$.
+We can display its value like this.
+
+```{code-cell}
+math.pi
+```
+
+To use a variable in a module, you have to use the **dot operator** (`.`) between the name of the module and the name of the variable.
+
+The math module also contains functions.
+For example, `sqrt` computes square roots.
+
+```{code-cell}
+math.sqrt(25)
+```
+
+And `pow` raises one number to the power of a second number.
+
+```{code-cell}
+math.pow(5, 2)
+```
+
+At this point we've seen two ways to raise a number to a power: we can use the `math.pow` function or the exponentiation operator, `**`.
+Either one is fine, but the operator is used more often than the function.
+
+The full list of variables and functions available in the math module is in the [Python documentation](https://docs.python.org/3/library/math.html). An AI Assistant (or simply Google) will also give you the content of any Python module. 
+
++++
+
+## The `print` function
+
+When you run code in a cell, Python shows the value of the *last* expression in the cell.
+
+```{code-cell}
+n + 1
+n + 2
+```
+
+To display more than one value, you can use the `print` function.
+
+```{code-cell}
+print(n + 1)
+print(n + 2)
+```
+
+`print` also works with strings, and it leaves out the quotation marks.
+
+```{code-cell}
+print('The value of pi is approximately')
+print(pi)
+```
+
+You can also give `print` several values, separated by commas, and it puts a space between them.
+
+```{code-cell}
+print('The value of pi is approximately', pi)
+```
+
+When you call a function, the expression in parentheses is called an **argument**.
+Normally we would say that a function "takes" an argument.
+For example, `abs` takes one argument, the number we want the absolute value of.
+
+Some functions take more than one argument.
+For example, `math.pow` takes two: the base and the exponent.
+And some functions can take a variable number of arguments.
+For example, `print` can take any number of arguments.
+
+```{code-cell}
+print('Any', 'number', 'of', 'arguments')
+```
+
+Some arguments are optional.
+For example, `round` can take a second argument, which is the number of decimal places to round off to.
+
+```{code-cell}
+round(math.pi, 3)
+```
+
+If you call a function and provide too many arguments, that's a `TypeError`.
+
+```{code-cell}
+%%expect TypeError
+
+float('123.0', 2)
+```
 
 +++
 
@@ -648,125 +773,6 @@ Smart quotes, also known as curly quotes, are also illegal.
 ```
 
 
-
-+++
-
-## Statements
-
-+++
-
-### Expressions and statements
-
-So far we have seen two kinds of code:
-
-* An **expression**, like `n + 25`, is a combination of values, variables, operators and function calls. It has a value.
-
-* A **statement**, like `n = 17`, is a unit of code that does something but doesn't have a value. An assignment statement creates a variable and gives it a value.
-
-Running a statement is called **executing** it. When Python executes a statement, it does whatever the statement says. In general, statements don't have values.
-
-+++
-
-### The import statement
-
-In order to use some Python features, you have to **import** them.
-For example, the following statement imports the `math` module.
-
-```{code-cell}
-import math
-```
-
-A **module** is a collection of variables and functions.
-The math module provides a variable called `pi` that contains the value of the mathematical constant $\pi$.
-We can display its value like this.
-
-```{code-cell}
-math.pi
-```
-
-To use a variable in a module, you have to use the **dot operator** (`.`) between the name of the module and the name of the variable.
-
-The math module also contains functions.
-For example, `sqrt` computes square roots.
-
-```{code-cell}
-math.sqrt(25)
-```
-
-And `pow` raises one number to the power of a second number.
-
-```{code-cell}
-math.pow(5, 2)
-```
-
-At this point we've seen two ways to raise a number to a power: we can use the `math.pow` function or the exponentiation operator, `**`.
-Either one is fine, but the operator is used more often than the function.
-
-+++
-
-### The print function
-
-When you run code in a cell, Python shows the value of the *last* expression in the cell.
-
-```{code-cell}
-n + 1
-n + 2
-```
-
-To display more than one value, you can use the `print` function.
-
-```{code-cell}
-print(n + 1)
-print(n + 2)
-```
-
-`print` also works with strings, and it leaves out the quotation marks.
-
-```{code-cell}
-print('The value of pi is approximately')
-print(pi)
-```
-
-You can also give `print` several values, separated by commas, and it puts a space between them.
-
-```{code-cell}
-print('The value of pi is approximately', pi)
-```
-
-+++
-
-### Arguments
-
-When you call a function, the expression in parentheses is called an **argument**.
-Normally we would say that a function "takes" an argument.
-For example, `abs` takes one argument, the number we want the absolute value of.
-
-Some functions take more than one argument.
-For example, `math.pow` takes two: the base and the exponent.
-And some functions can take a variable number of arguments.
-For example, `print` can take any number of arguments.
-
-```{code-cell}
-print('Any', 'number', 'of', 'arguments')
-```
-
-Some arguments are optional.
-For example, `round` can take a second argument, which is the number of decimal places to round off to.
-
-```{code-cell}
-round(math.pi, 3)
-```
-
-If you call a function and provide too many arguments, that's a `TypeError`.
-
-```{code-cell}
-%%expect TypeError
-
-float('123.0', 2)
-```
-
-+++
-
 ### f-strings
 
 We often want to build a string that contains the values of some variables.
@@ -790,26 +796,6 @@ minutes = 205
 print(f'{minutes} minutes is {minutes // 60} hours and {minutes % 60} minutes.')
 ```
 
-+++
-
-### Comments
-
-As programs get bigger, it is a good idea to add notes that explain in plain language what the program is doing.
-These notes are called **comments**, and they start with the `#` symbol.
-Everything from the `#` to the end of the line is ignored by Python.
-
-```{code-cell}
-# number of seconds in 42:42
-seconds = 42 * 60 + 42
-```
-
-A comment can also go at the end of a line.
-
-```{code-cell}
-miles = 10 / 1.61     # 10 kilometers in miles
-```
-
-Good comments explain *why* the code does something, or what a variable means; the code itself already says *what* it does.
 
 ## Lists
 
@@ -875,37 +861,57 @@ cheeses
 
 We'll learn much more about lists in later lessons.
 
-## Repetition
++++
+
+## Loops
 
 +++
 
 To run code multiple times, we can use a `for` statement.  Here's a simple example.
 
 ```{code-cell}
-for i in range(2):
-  print(i)
+for cheese in ['Cheddar', 'Edam', 'Gouda']:
+  print(cheese)
 ```
 
 The first line is a **header** that ends with a colon.
 The second line is the **body**, which has to be indented.
 
-The header starts with the keyword `for`, a new variable named `i`, and another keyword, `in`.
-It uses the `range` function to create a sequence of two values: `0` and `1`.  
-In Python, we usually start counting from `0`.
-
-When this `for` statement runs, it assigns the first value from `range` to `i` and then runs the `print` function in the body, which displays `0`.
-
-When it reaches the end of the body, it loops back to the header, which is why this statement is called a **loop**.
-The second time through the loop, it assigns the next value from `range` to `i`, and displays it.
-Then, because that's the last value from `range`, the loop ends.
-
-A `for` loop can also go through the elements of a list.
+The header starts with the keyword `for`, a new variable named `cheese`, and another keyword, `in`.
 Each time through the loop, `cheese` refers to the next element.
 
+When this `for` statement runs, it assigns the first value from `['Cheddar', 'Edam', 'Gouda']` to `cheese` and then runs the `print` function in the body, which displays `Cheddar`. When it reaches the end of the body, it loops back to the header (hence the name **loop**). The second time through the loop, it assigns the next value from `['Cheddar', 'Edam', 'Gouda']` to `cheese`, and runs the body which now prints `Edam`.The next iteration prints `Gouda`. Because that's the last value in the list, the loop ends.
+
+It is common to make a loop that simply counts from `0` to some value. The `range` function creates a sequence of integers from `0` to the argument of the function. So,
+
 ```{code-cell}
-for cheese in ['Cheddar', 'Edam', 'Gouda']:
-  print(cheese)
+for i in range(3):
+  print(i)
 ```
+prints `0`, `1`, `2`.  Note that `range(3)` creates a list of `3` consecutive integers starting from `0`.It does not contain the integer `3` because in programming we usually start counting from `0`.  This takes some time for beginner programmers to get used to.
+
+
+
++++
+
+## Comments
+
+As programs get bigger, it is a good idea to add notes that explain in plain language what the program is doing.
+These notes are called **comments**, and they start with the `#` symbol.
+Everything from the `#` to the end of the line is ignored by Python.
+
+```{code-cell}
+# number of seconds in 42:42
+seconds = 42 * 60 + 42
+```
+
+A comment can also go at the end of a line.
+
+```{code-cell}
+miles = 10 / 1.61     # 10 kilometers in miles
+```
+
+Good comments explain *why* the code does something, or what a variable means; the code itself already says *what* it does.
 
 +++
 
