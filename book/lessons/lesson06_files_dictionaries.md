@@ -652,6 +652,8 @@ outfile.write('What is the airspeed velocity of an unladen swallow?\n')
 outfile.close()
 ```
 
+The sequence `\n` at the end of each string represents a **newline**, which is a special character that causes a line break. Without it, all of the questions would be on one line of the file.
+
 The file `silly_questions.txt` now exists in the current folder (in Colab you can see it in the Files tab).  Try adding one more `outfile.write(...)` line to the code above, with the question 'What is the capital of Assyria?' (or whatever other question you would like to add), and run it again.
 
 Next we will read the file.
@@ -948,6 +950,9 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
 
 **mapping:**
   A relationship in which each element of one set corresponds to an element of another set.
+
+**newline:**
+A character that creates a line break between two parts of a string.
 
 **hash table:**
 A collection of key-value pairs organized so that we can look up a key and find its value efficiently.

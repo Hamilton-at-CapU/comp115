@@ -871,7 +871,7 @@ That is 7.8 miles.
 ```
 
 If the user types something that isn't a number, like `twelve`, then `int` and `float` can't convert it and you get a `ValueError`.
-We'll come back to `input`, and to checking values before we use them, in Lesson 3.
+In Lesson 3 we'll see how to check a value before we use it.
 
 +++
 

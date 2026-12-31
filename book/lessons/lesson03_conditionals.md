@@ -905,39 +905,6 @@ There are ways to improve it that we may discuss in later lessons.
 
 +++
 
-## Keyboard input
-
-
-Python provides a built-in function called `input` that stops the program and waits for the user to type something. When the user presses *Return* or *Enter*, the program resumes and `input` returns what the user typed as a string.
-
-```{code-cell}
-text = input()
-text
-```
-
-Before getting input from the user, you might want to display a prompt
-telling the user what to type. `input` can take a prompt as an argument:
-
-```{code-cell}
-name = input('What...is your name?\n')
-name
-```
-
-The sequence `\n` at the end of the prompt represents a **newline**, which is a special character that causes a line break -- that way the user's input appears below the prompt.
-
-If you expect the user to type an integer, you can use the `int` function to convert the return value to `int`.
-
-```{code-cell}
-%%expect ValueError
-prompt = 'What...is the airspeed velocity of an unladen swallow?\n'
-speed = int(input(prompt))
-speed
-```
-
-But if they type something that's not an integer, you'll get a runtime error - specifically a `ValueError`.  Try the above code block with an integer input, then again with a non-integer input.  We will see one way to avoid this kind of error -- checking the type of a value before using it -- in the next section.
-
-+++
-
 ## Checking types
 
 What happens if we call `factorial` and give it `1.5` as an argument?
@@ -1126,9 +1093,6 @@ Checking the parameters of a function to make sure they have the correct types a
 
 **logical operator:**
 One of the operators that combines boolean expressions, including `and`, `or`, and `not`.
-
-**newline:**
-A character that creates a line break between two parts of a string.
 
 **relational operator:**
 One of the operators that compares its operands: `==`, `!=`, `>`, `<`, `>=`, and `<=`.
