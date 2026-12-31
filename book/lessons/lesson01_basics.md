@@ -959,6 +959,12 @@ The part of a loop that gets repeated.
 **bug:**
 An error in a program.
 
+**built-in function:**
+A function that is part of the Python language, like `abs` or `round`, so you can use it without importing a module.
+
+**casting:**
+Converting a value from one type to another, using a function like `int`, `float`, or `str`.
+
 **comment:**
 Text in a program, starting with `#`, that is there for people to read and is ignored by Python.
 
@@ -1026,6 +1032,9 @@ A piece of code that repeats itself.
 
 **module:**
 A collection of variables and functions, like the `math` module.
+
+**modulo operator:**
+The operator, `%`, that divides two numbers and returns the remainder. Also called the modulus or remainder operator.
 
 **natural language:**
 Any language that people speak and that evolved naturally.
