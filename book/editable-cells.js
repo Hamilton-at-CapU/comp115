@@ -84,6 +84,14 @@
     });
   }
 
+  // Tell input-box.js which cell is about to run, and the code it runs.
+  function announceRun(button) {
+    var pre = findCode(button);
+    var cell = pre && findCell(button);
+    if (!cell) return;
+    document.dispatchEvent(new CustomEvent('comp115:run', { detail: { pre: pre, code: String(cell.source) } }));
+  }
+
   function makeEditable(pre) {
     if (pre.dataset.editable) return;
     pre.dataset.editable = '1';
@@ -354,6 +362,7 @@
         var cell = findCell(buttons[i]);
         if (!cell) { buttons[i].click(); continue; }
         if (pre && pre.dataset.edited) cell.source = codeText(pre);
+        announceRun(buttons[i]);
         try { await cell.execute(); } catch (e) { /* keep going, like running each cell */ }
       }
     } finally {
@@ -394,6 +403,10 @@
       if (waited > SETUP_WAIT) { clearInterval(setupTimer); setupTimer = null; return; }
       var button = setupRunButton();
       if (!button || button.disabled) return; // Python not ready yet, or busy
+      // The button works a moment before the cells are connected to Python;
+      // pressing it then does nothing (seen in Safari's engine).
+      var cell = findCell(button);
+      if (!cell || (typeof cell.attachSession === 'function' && !cell.session)) return;
       clearInterval(setupTimer);
       setupTimer = null;
       button.click();
@@ -597,6 +610,7 @@
       runAll();
     } else if (/run|execute/i.test(label)) {
       syncAll();
+      if (button.matches(RUN_SELECTOR)) announceRun(button);
     }
   }, true);
 

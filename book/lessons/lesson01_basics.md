@@ -15,15 +15,12 @@ Press **Start Python** to start Python in your browser and run the setup code fo
 # Sets up Python to run in your browser. In Colab or Jupyter it only loads the lesson's code.
 import sys
 if sys.platform == 'emscripten':
-    import builtins
-
-    # input() can't pause the browser to wait for typing
-    def input(prompt=''):
-        print(prompt, end='')
-        raise RuntimeError("input() can't wait for typing on the course website. "
-                           "Open this page in Colab to try it, or use a value instead, "
-                           "for example: name = 'Arthur'")
-    builtins.input = input
+    # input() shows an answer box under the cell and waits for it
+    from pyodide.http import open_url
+    try:
+        exec(open_url('site_input.py').read(), {'shell': get_ipython()})
+    except Exception:
+        print('input() will not work on this page.')
 
     # cut off very long output, which would freeze the page
     class LimitedOutput:
@@ -804,11 +801,11 @@ Often we want the person using the program, called the **user**, to provide a va
 Python has a built-in function called `input` that stops the program and waits for the user to type something.
 When the user presses *Enter* (or *Return*), the program continues, and the value of the function call is whatever the user typed.
 
-*NOTE: Python on this website can't stop and wait for you to type, so `input` gives an error message here. The examples in this section are for reading, and they show what you would see if you ran them. To run them yourself, copy them into a [new Colab notebook](https://colab.research.google.com/#create=true) or an editor on your own computer.*
+When you run one of the cells in this section, a box appears under the cell. Type your answer in the box and press *Enter*. The cell keeps running until you answer. To stop it without answering, press **Stop**.
 
 To use what the user types later in the program, assign it to a variable.
 
-```python
+```{code-cell}
 name = input('What is your name? ')
 print(f'Hello, {name}!')
 ```
@@ -831,7 +828,9 @@ The prompt is optional, but without one the program just stops and waits, and th
 The `input` function always gives you a string, even if the user types a number.
 This program tries to work out how old the user will be next year.
 
-```python
+```{code-cell}
+%%expect TypeError
+
 age = input('How old are you? ')
 print(age + 1)
 ```
@@ -846,7 +845,7 @@ TypeError: can only concatenate str (not "int") to str
 
 To fix it, use `int` to cast the string to an integer before doing any arithmetic.
 
-```python
+```{code-cell}
 age = int(input('How old are you? '))
 print(f'Next year you will be {age + 1}.')
 ```
@@ -860,7 +859,7 @@ The first line has one function call inside another. Python runs the inner one f
 
 If the number might have a decimal point, use `float` instead of `int`.
 
-```python
+```{code-cell}
 km = float(input('Distance in kilometers: '))
 print(f'That is {round(km / 1.61, 1)} miles.')
 ```

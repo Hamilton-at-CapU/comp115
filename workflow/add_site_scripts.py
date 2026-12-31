@@ -1,11 +1,14 @@
 """Add the site's own scripts to every page of the built site.
 
 The scripts are book/editable-cells.js (editable code cells),
+book/input-box.js (the answer box for Python's input()),
 book/student-accounts.js (sign-in and saved work, which loads the Appwrite
 SDK from book/vendor/ when it needs it), book/keystroke-recorder.js
 (records typing on the lab pages) and book/lab-submit.js (the "Create submission link"
 button). It also copies book/keystroke-replay.html (the instructor's page) and
 book/submission.html (shows one submitted lab), which get none of the scripts.
+For input(), it also copies book/site_input.py and adds
+book/input-service-worker.js to the theme's service-worker.js.
 
 Run after `jupyter-book build --html`, from the repository root:
 
@@ -25,9 +28,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "book" / "_build" / "html"
-SCRIPTS = ["editable-cells.js", "student-accounts.js", "keystroke-recorder.js", "lab-submit.js"]  # in this order
+SCRIPTS = ["editable-cells.js", "input-box.js", "student-accounts.js", "keystroke-recorder.js", "lab-submit.js"]  # in this order
 PAGES = ["keystroke-replay.html", "submission.html"]  # copied as they are, after the others
 FOLDERS = ["vendor"]
+PYTHON = "site_input.py"  # input() for the browser's Python, run by every page's setup cell
+INPUT_WORKER = "input-service-worker.js"  # added to the top of the theme's service-worker.js
 
 
 def main():
@@ -45,6 +50,13 @@ def main():
     recorder.write_text(code.replace(marker, f"var LAB_FILES = {json.dumps(labs)};", 1))
     for folder in FOLDERS:
         shutil.copytree(ROOT / "book" / folder, HTML / folder, dirs_exist_ok=True)
+    shutil.copy(ROOT / "book" / PYTHON, HTML / PYTHON)
+    worker = HTML / "service-worker.js"
+    if not worker.exists():
+        raise SystemExit("the build has no service-worker.js, which input() needs (see input-service-worker.js)")
+    ours, theirs = (ROOT / "book" / INPUT_WORKER).read_text(), worker.read_text()
+    if "comp115Answer" not in theirs:
+        worker.write_text(ours + "\n" + theirs)
     tags = "".join(f'<script src="{base}/{s}" defer></script>' for s in SCRIPTS)
     count = 0
     for page in HTML.rglob("*.html"):

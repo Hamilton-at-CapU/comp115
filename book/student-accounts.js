@@ -35,9 +35,10 @@
   // VERSION and list the change here, so that older work follows its cells.
   // 'at' is the position of the first cell removed (or added); 'by' is how many
   // cells were added there (negative: removed).
-  var VERSION = 2;
+  var VERSION = 3;
   var CELL_MOVES = [
-    { v: 2, page: '/lesson03-conditionals', at: 67, by: -3 } // "Keyboard input" removed
+    { v: 2, page: '/lesson03-conditionals', at: 67, by: -3 }, // "Keyboard input" removed
+    { v: 3, page: '/lesson01-basics', at: 72, by: 4 }         // "The input function" examples made runnable
   ];
 
   var here = document.currentScript && document.currentScript.src;
