@@ -16,15 +16,12 @@ Press **Start Python** to start Python in your browser and run the setup code fo
 import sys
 if sys.platform == 'emscripten':
     %pip install -q matplotlib
-    import builtins
-
-    # input() can't pause the browser to wait for typing
-    def input(prompt=''):
-        print(prompt, end='')
-        raise RuntimeError("input() can't wait for typing on the course website. "
-                           "Open this page in Colab to try it, or use a value instead, "
-                           "for example: name = 'Arthur'")
-    builtins.input = input
+    # input() shows an answer box under the cell and waits for it
+    from pyodide.http import open_url
+    try:
+        exec(open_url('site_input.py').read(), {'shell': get_ipython()})
+    except Exception:
+        print('input() will not work on this page.')
 
     # cut off very long output, which would freeze the page
     class LimitedOutput:
