@@ -21,6 +21,7 @@ The MyST book theme has no setting for extra JavaScript, so this copies the
 scripts into book/_build/html and adds <script> tags to each HTML file.
 """
 
+import hashlib
 import json
 import os
 import shutil
@@ -57,7 +58,10 @@ def main():
     ours, theirs = (ROOT / "book" / INPUT_WORKER).read_text(), worker.read_text()
     if "comp115Answer" not in theirs:
         worker.write_text(ours + "\n" + theirs)
-    tags = "".join(f'<script src="{base}/{s}" defer></script>' for s in SCRIPTS)
+    # ?v= changes with a script's content, so that browsers, which keep files for
+    # a while, never mix a new page or script with an old one.
+    version = lambda s: hashlib.sha256((HTML / s).read_bytes()).hexdigest()[:10]
+    tags = "".join(f'<script src="{base}/{s}?v={version(s)}" defer></script>' for s in SCRIPTS)
     count = 0
     for page in HTML.rglob("*.html"):
         text = page.read_text()

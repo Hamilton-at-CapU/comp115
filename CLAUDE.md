@@ -47,6 +47,8 @@ python -m http.server -d book/_build/html 8000
 - A site address can have only one service worker, and JupyterLite already has one, so `add_site_scripts.py` puts ours at the top of the built `service-worker.js`. **After upgrading Jupyter Book, check that `input()` still works**: it depends on that file, and on the theme creating its Python worker with `window.Worker`.
 - **Paste and drag-and-drop are blocked in every code cell** (`BLOCK_PASTE = true` in `editable-cells.js`). Keep it that way unless asked.
 
+- The script tags end in `?v=<hash of the file>` (added by `add_site_scripts.py`). GitHub Pages lets browsers keep files for 10 minutes, so without it a page can run a new script next to an old one after a deploy (a real bug: `input()` stopped at once).
+
 ## Student accounts and saved work (Appwrite)
 
 - Appwrite Cloud, **Toronto region** (`https://tor.cloud.appwrite.io/v1`), Free plan, which allows **one database**. Everything goes in the `comp115` database: tables `progress` (saved code), `keystrokes` (lab recordings) and `submissions` (submitted labs). Add tables there; don't create a second database.

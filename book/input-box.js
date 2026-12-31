@@ -10,7 +10,9 @@
  * wraps window.Worker to listen to every worker the page makes; that also means
  * a page only ever hears from its own Python, not from other tabs.
  *
- * Needs editable-cells.js, which says which cell is run ("comp115:run" events).
+ * editable-cells.js says which cell is run ("comp115:run" events). If that is
+ * missing, or the cell can't be found, the box goes at the bottom of the window:
+ * a cell is only ever stopped by the student, or by leaving its page.
  */
 (function () {
   'use strict';
@@ -18,7 +20,7 @@
   var RESEND = 1000; // ms before sending an answer again, until Python has it
 
   var runs = [];     // {pre, code} of the cells run, oldest (now running) first
-  var asking = null; // {key, page, pre, box, timer} while Python waits
+  var asking = null; // {key, code, page, block, box, timer} while Python waits
 
   // ---- Listening to Python --------------------------------------------------
 
@@ -46,8 +48,24 @@
   function sameCode(a, b) { return a.trim() === b.trim(); }
 
   document.addEventListener('comp115:run', function (event) {
-    runs.push({ pre: event.detail.pre, code: event.detail.code });
+    runs.push({ pre: event.detail.pre, code: event.detail.code, page: currentPage() });
   });
+
+  function currentPage() { return location.pathname.replace(/\.html$/, '').replace(/\/+$/, ''); }
+
+  // The block to put the box in, or null if the cell isn't found.
+  function findBlock(run, code) {
+    var pre = run && run.pre.isConnected ? run.pre : null;
+    if (!pre) {
+      var squash = function (text) { return text.replace(/\s+/g, ''); };
+      var wanted = squash(code);
+      pre = wanted && Array.prototype.find.call(
+        document.querySelectorAll('.myst-jp-nb-block .myst-code pre'), function (p) {
+          return squash((p.querySelector('code') || p).textContent).slice(-wanted.length) === wanted;
+        });
+    }
+    return pre ? pre.closest('.myst-jp-nb-block') : null;
+  }
 
   function findRun(code) {
     return runs.findIndex(function (run) { return sameCode(run.code, code); });
@@ -70,14 +88,19 @@
 
   function ask(m) {
     var run = runs[Math.max(0, findRun(m.code))];
-    var block = run && run.pre.isConnected && run.pre.closest('.myst-jp-nb-block');
-    asking = { key: m.key, page: location.pathname, block: block, box: null, timer: null };
-    if (!block) return reply({ stop: true }); // the student has left the page
+    asking = { key: m.key, code: m.code, page: run ? run.page : currentPage(), block: null, box: null, timer: null };
+    if (asking.page !== currentPage()) return reply({ stop: true }); // the student has left the page
+    asking.block = findBlock(run, m.code);
     asking.box = makeBox(m.prompt);
-    block.appendChild(asking.box);
+    placeBox();
     var input = asking.box.querySelector('input');
     input.focus({ preventScroll: true });
     asking.box.scrollIntoView({ block: 'nearest' });
+  }
+
+  function placeBox() {
+    asking.box.classList.toggle('c115-input-float', !asking.block);
+    (asking.block || document.body).appendChild(asking.box);
   }
 
   function makeBox(prompt) {
@@ -127,8 +150,11 @@
   // answer to a box that is gone, so stop the cell.
   setInterval(function () {
     if (!asking || asking.timer || !asking.box) return;
-    if (location.pathname !== asking.page || !asking.block.isConnected) reply({ stop: true });
-    else if (!asking.box.isConnected) asking.block.appendChild(asking.box);
+    if (currentPage() !== asking.page) return reply({ stop: true });
+    if (asking.box.isConnected) return;
+    // the theme has redrawn the cell
+    asking.block = findBlock(null, asking.code);
+    placeBox();
   }, 500);
 
   var style = document.createElement('style');
@@ -136,6 +162,8 @@
     '.c115-input { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 8px 0 4px;' +
     ' padding: 10px 12px; border: 1px solid #c7d8ee; border-left: 4px solid #2563eb; border-radius: 8px;' +
     ' background: #eef4fb; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }\n' +
+    '.c115-input-float { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto;' +
+    ' z-index: 1001; box-shadow: 0 6px 24px rgba(0,0,0,.25); }\n' +
     '.c115-input label { flex: 1 1 240px; min-width: 0; }\n' +
     '.c115-input-prompt { display: block; margin-bottom: 4px; white-space: pre-wrap; overflow-wrap: anywhere;' +
     ' font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }\n' +
