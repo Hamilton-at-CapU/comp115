@@ -34,12 +34,27 @@
   // made with. When code cells are added to or removed from a page, add 1 to
   // VERSION and list the change here, so that older work follows its cells.
   // 'at' is the position of the first cell removed (or added); 'by' is how many
-  // cells were added there (negative: removed).
-  var VERSION = 3;
+  // cells were added there (negative: removed). Cells that moved to another page
+  // also have 'to', that page, and 'toAt', the position of the first one there.
+  // Changes are applied in order, so list a page's changes from the bottom up.
+  var VERSION = 4;
   var CELL_MOVES = [
     { v: 2, page: '/lesson03-conditionals', at: 67, by: -3 }, // "Keyboard input" removed
-    { v: 3, page: '/lesson01-basics', at: 72, by: 4 }         // "The input function" examples made runnable
+    { v: 3, page: '/lesson01-basics', at: 72, by: 4 },        // "The input function" examples made runnable
+    // Recursion moved from lesson 3 to its own lesson
+    { v: 4, page: '/lesson03-conditionals', at: 98, by: -10, to: '/lesson07-recursion', toAt: 29 },
+    { v: 4, page: '/lesson03-conditionals', at: 83, by: -2, to: '/lesson07-recursion', toAt: 27 },
+    { v: 4, page: '/lesson03-conditionals', at: 76, by: -2, to: '/lesson07-recursion', toAt: 24 },
+    { v: 4, page: '/lesson03-conditionals', at: 50, by: -23, to: '/lesson07-recursion', toAt: 1 }
   ];
+
+  // Pages whose address changed: new address -> old one. Work saved under the
+  // old address is shown on the new page until it has saved work of its own.
+  // workflow/add_site_scripts.py sends old links to the new address (REDIRECTS).
+  var RENAMED = {
+    '/lesson08-classes': '/lesson07-classes',
+    '/lesson09-review': '/lesson08-review'
+  };
 
   var here = document.currentScript && document.currentScript.src;
   var BASE = here ? here.replace(/\/[^\/]*$/, '') : '';
@@ -123,20 +138,36 @@
       var orig = original.get(pre);
       if (code !== orig) list.push({ i: i, h: hash(orig), code: code });
     });
-    return { v: VERSION, saved: Date.now(), cells: list };
+    var data = { v: VERSION, saved: Date.now(), cells: list };
+    // Keep edits whose cells are now on another page, for that page to pick up.
+    if (saved[pageKey] && saved[pageKey].moved) data.moved = saved[pageKey].moved;
+    return data;
   }
 
   // Work saved before cells were added to or removed from its page, with each
-  // edit moved to its cell's new position. Edits to removed cells are dropped.
+  // edit moved to its cell's new position. Edits to removed cells are dropped,
+  // but edits to cells now on another page are kept in 'moved', under that page.
   function upgrade(page, data) {
     if (!data || !data.cells || (data.v || 1) >= VERSION) return data;
     var list = data.cells;
+    var moved = data.moved;
     CELL_MOVES.forEach(function (m) {
       if (m.page !== page || m.v <= (data.v || 1)) return;
+      if (m.to) {
+        var gone = list.filter(function (c) { return c.i >= m.at && c.i < m.at - m.by; })
+          .map(function (c) { return { i: c.i - m.at + m.toAt, h: c.h, code: c.code }; });
+        if (gone.length) {
+          moved = moved || {};
+          if (!moved[m.to]) moved[m.to] = { v: m.v, saved: data.saved, cells: [] };
+          moved[m.to].cells = moved[m.to].cells.concat(gone);
+        }
+      }
       list = list.filter(function (c) { return c.i < m.at || c.i >= m.at - m.by; })
         .map(function (c) { return c.i < m.at ? c : { i: c.i + m.by, h: c.h, code: c.code }; });
     });
-    return { v: VERSION, saved: data.saved, cells: list };
+    var result = { v: VERSION, saved: data.saved, cells: list };
+    if (moved) result.moved = moved;
+    return result;
   }
 
   // Put saved code back into the cells it came from. A cell is matched by its
@@ -246,17 +277,36 @@
     }
   }
 
-  async function loadPage(page) {
+  // The newest work saved under a page's address, here or online. 'failed' is
+  // true if the online copy couldn't be checked.
+  async function fetchSaved(page) {
     var best = readLocal(page);
+    var failed = false;
     if (cloud && user) {
       try {
         var row = await cloud.tables.getRow({ databaseId: CONFIG.database, tableId: CONFIG.table, rowId: rowId(page) });
         best = newer(best, JSON.parse(row.cells));
       } catch (e) {
+        if (!e || e.code !== 404) failed = true;
         if (e && e.code !== 404) console.warn('COMP 115: could not load your saved work', e);
       }
     }
-    best = upgrade(page, best);
+    return { data: upgrade(page, best), failed: failed };
+  }
+
+  // Work saved for this page's cells while they were at another address.
+  async function fetchEarlier(page) {
+    if (RENAMED[page]) return upgrade(page, (await fetchSaved(RENAMED[page])).data);
+    var from = CELL_MOVES.filter(function (m) { return m.to === page; })[0];
+    if (!from) return null;
+    var data = (await fetchSaved(from.page)).data;
+    return upgrade(page, data && data.moved && data.moved[page]);
+  }
+
+  async function loadPage(page) {
+    var own = await fetchSaved(page);
+    var best = own.data;
+    if (!best && !own.failed) best = await fetchEarlier(page);
     if (page === pageKey && best) {
       // Only put back what is newer than anything typed since the page opened.
       saved[page] = newer(saved[page], best);

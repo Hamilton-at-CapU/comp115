@@ -8,7 +8,8 @@ SDK from book/vendor/ when it needs it), book/keystroke-recorder.js
 button). It also copies book/keystroke-replay.html (the instructor's page) and
 book/submission.html (shows one submitted lab), which get none of the scripts.
 For input(), it also copies book/site_input.py and adds
-book/input-service-worker.js to the theme's service-worker.js.
+book/input-service-worker.js to the theme's service-worker.js. Pages whose
+address changed get a small page at the old address that sends visitors on.
 
 Run after `jupyter-book build --html`, from the repository root:
 
@@ -34,6 +35,10 @@ PAGES = ["keystroke-replay.html", "submission.html"]  # copied as they are, afte
 FOLDERS = ["vendor"]
 PYTHON = "site_input.py"  # input() for the browser's Python, run by every page's setup cell
 INPUT_WORKER = "input-service-worker.js"  # added to the top of the theme's service-worker.js
+
+# Old address -> new address of renamed pages, so old links keep working. List
+# them in RENAMED in student-accounts.js too, so saved work follows.
+REDIRECTS = {"lesson07-classes": "lesson08-classes", "lesson08-review": "lesson09-review"}
 
 
 def main():
@@ -71,6 +76,16 @@ def main():
         count += 1
     for extra in PAGES:
         shutil.copy(ROOT / "book" / extra, HTML / extra)
+    for old, new in REDIRECTS.items():
+        if not (HTML / new / "index.html").exists():
+            raise SystemExit(f"the build has no page {new}, which /{old} redirects to")
+        (HTML / old).mkdir(exist_ok=True)
+        (HTML / old / "index.html").write_text(
+            f'<!DOCTYPE html>\n<meta charset="utf-8">\n<title>This page has moved</title>\n'
+            f'<link rel="canonical" href="{base}/{new}">\n'
+            f'<script>location.replace("{base}/{new}" + location.search + location.hash);</script>\n'
+            f'<meta http-equiv="refresh" content="1; url={base}/{new}">\n'
+            f'<p>This page has moved to <a href="{base}/{new}">{base}/{new}</a>.</p>\n')
     print(f"added {', '.join(SCRIPTS)} to {count} pages; lab pages: {', '.join(labs)}")
 
 

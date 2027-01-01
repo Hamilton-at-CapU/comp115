@@ -14,7 +14,7 @@ Students can sign in on the course website, and the code they edit in each cell 
 * **Signing out** removes the student's code from that browser and puts the lesson's code back, so the next person on a lab computer starts fresh.
 * **Reset this page's code** (in the account panel) puts every cell back to the lesson's code.
 * **Forgot password?** emails a reset link that brings the student back to the same page to choose a new password.
-* Saved code is matched to a cell by its position and its original code. If you change a cell's code in a lesson, students' saved edits for that cell are no longer put back (they aren't lost from Appwrite, just not shown). Removing or adding a cell moves the later cells, so edits saved in them may not be put back, or may land in the wrong blank cell, unless the change is listed in `CELL_MOVES` in `book/student-accounts.js`, which moves older saved work along with its cells.
+* Saved code is matched to a cell by its position and its original code. If you change a cell's code in a lesson, students' saved edits for that cell are no longer put back (they aren't lost from Appwrite, just not shown). Removing or adding a cell moves the later cells, so edits saved in them may not be put back, or may land in the wrong blank cell, unless the change is listed in `CELL_MOVES` in `book/student-accounts.js`, which moves older saved work along with its cells, even to another page. A renamed page must be listed in `RENAMED` in the same file, or its saved work isn't found.
 
 ## One-time setup
 
