@@ -205,6 +205,8 @@ def convert(src: Path, dst: Path, kind: str):
 
 
 SKIP = {"lesson00_introduction"}  # now book/index.md, edited by hand
+# lessons numbered differently on the site: recursion has its own page there, lesson 7
+RENAMED = {"lesson07_classes": "lesson08_classes", "lesson08_review": "lesson09_review"}
 
 
 def main():
@@ -212,7 +214,7 @@ def main():
         for src in sorted((ROOT / "workbooks" / kind).glob("*.ipynb")):
             if src.stem in SKIP:
                 continue
-            convert(src, ROOT / "book" / kind / (src.stem + ".md"), kind)
+            convert(src, ROOT / "book" / kind / (RENAMED.get(src.stem, src.stem) + ".md"), kind)
 
 
 if __name__ == "__main__":

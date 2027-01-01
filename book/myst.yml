@@ -24,8 +24,9 @@ project:
         - file: lessons/lesson04_iteration.md
         - file: lessons/lesson05_sequences.md
         - file: lessons/lesson06_files_dictionaries.md
-        - file: lessons/lesson07_classes.md
-        - file: lessons/lesson08_review.md
+        - file: lessons/lesson07_recursion.md
+        - file: lessons/lesson08_classes.md
+        - file: lessons/lesson09_review.md
     - title: Labs
       children:
         - file: labs/Hello_World.md
