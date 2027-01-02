@@ -695,7 +695,7 @@ float('123.0', 2)
 
 +++
 
-In addition to numbers, Python can also represent sequences of letters, which are called **strings** because the letters are strung together like beads on a necklace.
+As we saw before, Python represents text as sequences of characters, which are called **strings** (because the letters are strung together like beads on a necklace).
 To write a string, we can put a sequence of letters inside straight quotation marks.
 
 ```{code-cell}
