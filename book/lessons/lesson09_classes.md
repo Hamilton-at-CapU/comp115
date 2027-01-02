@@ -1159,7 +1159,7 @@ For example, if you are not sure what type an object is, you can ask.
 type(start)
 ```
 
-You can also use `isinstance`, which we used in Lesson 7 to check for integers, to check whether an object is an instance of a class you defined.
+You can also use `isinstance`, which we used in Lesson 8 to check for integers, to check whether an object is an instance of a class you defined.
 
 ```{code-cell}
 isinstance(end, Time)

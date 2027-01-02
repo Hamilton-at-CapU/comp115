@@ -37,7 +37,9 @@
   // cells were added there (negative: removed). Cells that moved to another page
   // also have 'to', that page, and 'toAt', the position of the first one there.
   // Changes are applied in order, so list a page's changes from the bottom up.
-  var VERSION = 4;
+  // 'page' is the address the work was saved under: for a page in RENAMED, list a
+  // change made after the renaming under its old addresses as well as its new one.
+  var VERSION = 5;
   var CELL_MOVES = [
     { v: 2, page: '/lesson03-conditionals', at: 67, by: -3 }, // "Keyboard input" removed
     { v: 3, page: '/lesson01-basics', at: 72, by: 4 },        // "The input function" examples made runnable
@@ -45,14 +47,22 @@
     { v: 4, page: '/lesson03-conditionals', at: 98, by: -10, to: '/lesson07-recursion', toAt: 29 },
     { v: 4, page: '/lesson03-conditionals', at: 83, by: -2, to: '/lesson07-recursion', toAt: 27 },
     { v: 4, page: '/lesson03-conditionals', at: 76, by: -2, to: '/lesson07-recursion', toAt: 24 },
-    { v: 4, page: '/lesson03-conditionals', at: 50, by: -23, to: '/lesson07-recursion', toAt: 1 }
+    { v: 4, page: '/lesson03-conditionals', at: 50, by: -23, to: '/lesson07-recursion', toAt: 1 },
+    // Files moved from lesson 6 (now "Collections") to their own lesson
+    { v: 5, page: '/lesson06-files-dictionaries', at: 81, by: -1 }, // writing the reversible words to a file removed
+    { v: 5, page: '/lesson06-files-dictionaries', at: 61, by: -5, to: '/lesson07-file-io', toAt: 1 }
   ];
 
   // Pages whose address changed: new address -> old one. Work saved under the
   // old address is shown on the new page until it has saved work of its own.
+  // For a page renamed more than once, list each step: the newest work is found.
   // workflow/add_site_scripts.py sends old links to the new address (REDIRECTS).
   var RENAMED = {
+    '/lesson06-collections': '/lesson06-files-dictionaries',
+    '/lesson08-recursion': '/lesson07-recursion',
+    '/lesson09-classes': '/lesson08-classes',
     '/lesson08-classes': '/lesson07-classes',
+    '/lesson10-review': '/lesson09-review',
     '/lesson09-review': '/lesson08-review'
   };
 
@@ -298,7 +308,12 @@
 
   // Work saved for this page's cells while they were at another address.
   async function fetchEarlier(page) {
-    if (RENAMED[page]) return upgrade(page, (await fetchSaved(RENAMED[page])).data);
+    if (RENAMED[page]) {
+      var old = await fetchSaved(RENAMED[page]);
+      // None there: look where that address's work was before, in turn.
+      if (!old.data && !old.failed) old.data = await fetchEarlier(RENAMED[page]);
+      return upgrade(page, old.data);
+    }
     var from = CELL_MOVES.filter(function (m) { return m.to === page; })[0];
     if (!from) return null;
     var data = (await fetchSaved(from.page)).data;

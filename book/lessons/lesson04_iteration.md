@@ -971,7 +971,7 @@ assert word_score('cartload', 'ACDLORT') == 15, "score for 'cartload' is 15"
 ```
 
 When all of your functions pass their tests, use the following loop to search the word list for acceptable words and add up their scores.
-It reads the words from the file `words.txt` (downloaded earlier in this lesson); you don't need to understand the file code yet, we will cover files in Lesson 6.
+It reads the words from the file `words.txt` (downloaded earlier in this lesson); you don't need to understand the file code yet, we will cover files in Lesson 7.
 
 ```{code-cell}
 available = 'ACDLORT'

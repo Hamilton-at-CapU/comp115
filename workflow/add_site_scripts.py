@@ -38,7 +38,14 @@ INPUT_WORKER = "input-service-worker.js"  # added to the top of the theme's serv
 
 # Old address -> new address of renamed pages, so old links keep working. List
 # them in RENAMED in student-accounts.js too, so saved work follows.
-REDIRECTS = {"lesson07-classes": "lesson08-classes", "lesson08-review": "lesson09-review"}
+REDIRECTS = {
+    "lesson06-files-dictionaries": "lesson06-collections",
+    "lesson07-recursion": "lesson08-recursion",
+    "lesson07-classes": "lesson09-classes",
+    "lesson08-classes": "lesson09-classes",
+    "lesson08-review": "lesson10-review",
+    "lesson09-review": "lesson10-review",
+}
 
 
 def main():

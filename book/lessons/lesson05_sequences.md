@@ -1094,7 +1094,7 @@ This kind of "trimmed" mean is used in some sports with subjective judging -- li
 
 In this example, we will read the screen play of the 1974 film "Monty Python and the Holy Grail" and extract all the lines spoken by a specific character that contain a particular word.
 
-First, download the script and make it into a list of lines.  This is the same thing we did with the `words.txt` file last lesson; again, you don't need to understand the file code yet, we will cover files in Lesson 6.
+First, download the script and make it into a list of lines.  This is the same thing we did with the `words.txt` file last lesson; again, you don't need to understand the file code yet, we will cover files in Lesson 7.
 
 ```{code-cell}
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/datafiles/holygrail.txt')
