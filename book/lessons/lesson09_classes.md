@@ -15,7 +15,6 @@ Press **Start Python** to start Python in your browser and run the setup code fo
 # Sets up Python to run in your browser. In Colab or Jupyter it only loads the lesson's code.
 import sys
 if sys.platform == 'emscripten':
-    %pip install -q matplotlib
     # input() shows an answer box under the cell and waits for it
     from pyodide.http import open_url
     try:
@@ -66,7 +65,6 @@ def download(url):
     return filename
 
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/thinkpython.py')
-download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/diagram.py')
 
 import thinkpython
 
@@ -142,22 +140,15 @@ This example creates attributes called `hour`, `minute`, and `second`, which con
 
 The following diagram shows the state of `lunch` and its attributes after these assignments. 
 
-```{code-cell}
-from diagram import make_frame, make_binding
+:::{div}
+:class: stack-diagram
+lunch → *Time object*
 
-d1 = dict(hour=11, minute=59, second=1)
-frame = make_frame(d1, name='Time', dy=-0.3, offsetx=0.48)
-binding = make_binding('lunch', frame)
-```
-
-```{code-cell}
-from diagram import diagram, adjust
-
-width, height, x, y = [1.77, 1.24, 0.25, 0.86]
-ax = diagram(width, height)
-bbox = binding.draw(ax, x, y)
-#adjust(x, y, bbox)
-```
++ Time
+  - hour → 11
+  - minute → 59
+  - second → 1
+:::
 
 The variable `lunch` refers to a `Time` object, which contains three attributes. 
 Each attribute refers to an integer.
@@ -269,35 +260,21 @@ print_time(start)
 
 The following stack diagram shows the state of the program just before `increment_time` modifies the object.
 
-```{code-cell}
-from diagram import Frame, Binding, Value, Stack
+:::{div}
+:class: stack-diagram
+- `__main__`
+  - start → *Time object*
+- increment_time
+  - time → *Time object*
+  - hours → 1
+  - minutes → 32
+  - seconds → 0
 
-d1 = dict(hour=9, minute=20, second=0)
-obj1 = make_frame(d1, name='Time', dy=-0.25, offsetx=0.78)
-
-binding1 = make_binding('start', frame, draw_value=False, dx=0.7)
-frame1 = Frame([binding1], name='__main__', loc='left', offsetx=-0.2)
-
-binding2 = Binding(Value('time'), draw_value=False, dx=0.7, dy=0.35)
-binding3 = make_binding('hours', 1)
-binding4 = make_binding('minutes',32)
-binding5 = make_binding('seconds', 0)
-frame2 = Frame([binding2, binding3, binding4, binding5], name='increment_time', 
-               loc='left', dy=-0.25, offsetx=0.08)
-
-stack = Stack([frame1, frame2], dx=-0.3, dy=-0.5)
-```
-
-```{code-cell}
-from diagram import Bbox
-
-width, height, x, y = [3.4, 1.89, 1.75, 1.5]
-ax = diagram(width, height)
-bbox1 = stack.draw(ax, x, y)
-bbox2 = obj1.draw(ax, x+0.23, y)
-bbox = Bbox.union([bbox1, bbox2])
-# adjust(x, y, bbox)
-```
++ Time
+  - hour → 9
+  - minute → 20
+  - second → 0
+:::
 
 Inside the function, `time` is an alias for `start`, so when `time` is modified, `start` changes.
 

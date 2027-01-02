@@ -51,7 +51,7 @@ python -m http.server -d book/_build/html 8000
 
 ## Stack diagrams
 
-- Lesson 2's stack diagrams are text in the page, not Python: a nested bulleted list (function, then `name → value` lines) inside `:::{div}` with `:class: stack-diagram`. `book/site.css` (set by `style` in `myst.yml`, so `start` shows it too) draws the boxes; its comment has an example. Put backticks around quoted strings and `__main__`, or MyST makes curly quotes and bold text of them. Lessons 4, 5, 6, 8 and 9 still draw their diagrams with `modules/diagram.py`.
+- Every stack diagram (lessons 2, 5, 8 and 9), and lesson 9's object diagram, is text in the page, not Python: a nested bulleted list (function, then `name → value` lines) inside `:::{div}` with `:class: stack-diagram`. `book/site.css` (set by `style` in `myst.yml`, so `start` shows it too) draws the boxes; its comment has an example. Put backticks around quoted strings and `__main__`, or MyST makes curly quotes and bold text of them. An object that several variables share goes in a second list starting with `+`, and the variables name it in `*asterisks*`. Lessons 4, 5 and 6 still draw their state diagrams with `modules/diagram.py`.
 - These were converted by hand in `book/`, so re-running the converter would undo them.
 
 ## Student accounts and saved work (Appwrite)

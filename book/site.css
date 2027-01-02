@@ -12,13 +12,26 @@
      :::
 
    Each function's name is shown beside a box holding its variables. Put
-   backticks around quoted strings and names like __main__. */
-.stack-diagram { margin: 1.5rem 0; }
+   backticks around quoted strings and names like __main__.
+
+   When variables in different functions refer to the same object, write
+   *its name* between asterisks, and describe the object after a blank line in
+   a second list that starts with + (shown in green, to the right):
+
+     - `__main__`
+       - start → *Time object*
+     - increment_time
+       - time → *Time object*
+
+     + Time
+       - hour → 9
+*/
+.stack-diagram { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; margin: 1.5rem 0; }
 .stack-diagram ul { list-style: none; margin: 0; padding: 0; }
 .stack-diagram > ul { display: grid; grid-template-columns: max-content minmax(0, max-content); gap: 0.6rem 0.9rem; }
 .stack-diagram > ul > li { display: contents; }
 .stack-diagram li, .stack-diagram p { margin: 0; padding: 0; }
-.stack-diagram > ul > li > :first-child { padding-top: 0.45rem; text-align: right; font-weight: 600; }
+.stack-diagram > ul > li > :first-child { grid-column: 1; padding-top: 0.45rem; text-align: right; font-weight: 600; }
 .stack-diagram > ul > li > ul {
   grid-column: 2;
   padding: 0.4rem 1rem;
@@ -29,3 +42,6 @@
 .stack-diagram code { font: inherit; color: inherit; background: none; padding: 0; white-space: pre-wrap; }
 .stack-diagram code::before, .stack-diagram code::after { content: none; }
 .dark .stack-diagram > ul > li > ul { border-color: #3d5f86; background: #1d2b3b; }
+.stack-diagram > ul:not(:first-child) > li > ul { border-color: #a5d3ae; background: #edf8ef; }
+.stack-diagram em { font-style: normal; padding: 0.1rem 0.5rem; border: 1px solid #a5d3ae; border-radius: 0.4rem; background: #edf8ef; }
+.dark .stack-diagram > ul:not(:first-child) > li > ul, .dark .stack-diagram em { border-color: #3f7049; background: #1c3222; }
