@@ -557,10 +557,11 @@ The `round` function can also take an additional integer parameter.  Can you see
 round(3.141592653589793, 2)
 ```
 
-These functions are **built-in** functions - they are built into the Python language. There are many more arithmetic functions available in the math module that we will discuss later. 
-
 When we use a function like this, we say we're **calling** the function.
 An expression that calls a function is a **function call**.
+
+These functions are **built-in** functions - they are built into the Python language. There are many more arithmetic functions available in the math module that we will discuss later. 
+
 
 When you call a function, you need parentheses.
 If you leave them out, you get an error message.
@@ -587,17 +588,6 @@ A function name by itself is a legal expression with a value.
 When it's displayed, the value indicates that `abs` is a function and includes additional information I'll explain later.
 
 +++
-
-
-
-
-
-
-When we use a function like this, we say we're **calling** the function.
-An expression that calls a function is a **function call**.
-
-When you call a function, you need parentheses.
-If you leave them out, you get an error message.
 
 
 
