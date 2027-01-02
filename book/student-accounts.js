@@ -178,7 +178,9 @@
     // code put back into it. Put it back again until the student types.
     cells().forEach(function (pre) {
       if (!putBack.has(pre) || pre.dataset.typed) return;
-      if (codeText(pre) !== putBack.get(pre)) codeElement(pre).textContent = putBack.get(pre);
+      // Compare the exact text: codeText() drops a last line break, so code ending
+      // in blank lines would never match and be put back forever, freezing the page.
+      if (codeElement(pre).textContent !== putBack.get(pre)) codeElement(pre).textContent = putBack.get(pre);
     });
     var data = saved[pageKey];
     if (!data || !data.cells || !data.cells.length) return;
