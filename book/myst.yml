@@ -23,10 +23,11 @@ project:
         - file: lessons/lesson03_conditionals.md
         - file: lessons/lesson04_iteration.md
         - file: lessons/lesson05_sequences.md
-        - file: lessons/lesson06_files_dictionaries.md
-        - file: lessons/lesson07_recursion.md
-        - file: lessons/lesson08_classes.md
-        - file: lessons/lesson09_review.md
+        - file: lessons/lesson06_collections.md
+        - file: lessons/lesson07_file_io.md
+        - file: lessons/lesson08_recursion.md
+        - file: lessons/lesson09_classes.md
+        - file: lessons/lesson10_review.md
     - title: Labs
       children:
         - file: labs/Hello_World.md

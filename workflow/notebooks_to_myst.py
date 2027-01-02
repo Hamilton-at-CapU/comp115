@@ -205,8 +205,13 @@ def convert(src: Path, dst: Path, kind: str):
 
 
 SKIP = {"lesson00_introduction"}  # now book/index.md, edited by hand
-# lessons numbered differently on the site: recursion has its own page there, lesson 7
-RENAMED = {"lesson07_classes": "lesson08_classes", "lesson08_review": "lesson09_review"}
+# lessons named differently on the site: files and recursion have their own pages there,
+# lessons 7 and 8 (the notebooks have them in lessons 6 and 3)
+RENAMED = {
+    "lesson06_files_dictionaries": "lesson06_collections",
+    "lesson07_classes": "lesson09_classes",
+    "lesson08_review": "lesson10_review",
+}
 
 
 def main():
