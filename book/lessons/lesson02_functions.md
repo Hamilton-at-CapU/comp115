@@ -15,7 +15,6 @@ Press **Start Python** to start Python in your browser and run the setup code fo
 # Sets up Python to run in your browser. In Colab or Jupyter it only loads the lesson's code.
 import sys
 if sys.platform == 'emscripten':
-    %pip install -q matplotlib
     # input() shows an answer box under the cell and waits for it
     from pyodide.http import open_url
     try:
@@ -66,7 +65,6 @@ def download(url):
     return filename
 
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/thinkpython.py')
-download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/diagram.py')
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/jupyturtle.py')
 
 import thinkpython
@@ -325,43 +323,20 @@ A frame is a box with the name of a function on the outside and the parameters a
 
 Here's the stack diagram for the previous example.
 
-```{code-cell}
-:tags: [hide-input]
-
-from diagram import make_frame, Stack
-
-d1 = dict(line1=line1, line2=line2)
-frame1 = make_frame(d1, name='__main__', dy=-0.3, loc='left')
-
-d2 = dict(part1=line1, part2=line2, cat=line1+line2)
-frame2 = make_frame(d2, name='cat_twice', dy=-0.3,
-                    offsetx=0.03, loc='left')
-
-d3 = dict(string=line1+line2)
-frame3 = make_frame(d3, name='print_twice',
-                    offsetx=0.04, offsety=-0.3, loc='left')
-
-d4 = {"?": line1+line2}
-frame4 = make_frame(d4, name='print',
-                    offsetx=-0.22, offsety=0, loc='left')
-
-stack = Stack([frame1, frame2, frame3, frame4], dy=-0.8)
-```
-
-```{code-cell}
-:tags: [hide-input]
-
-from diagram import diagram, adjust
-
-
-width, height, x, y = [3.77, 2.9, 1.1, 2.65]
-ax = diagram(width, height)
-bbox = stack.draw(ax, x, y)
-# adjust(x, y, bbox)
-
-import matplotlib.pyplot as plt
-plt.savefig('chap03_stack_diagram.png', dpi=300)
-```
+:::{div}
+:class: stack-diagram
+- `__main__`
+  - line1 → `'Always look on the '`
+  - line2 → `'bright side of life.'`
+- cat_twice
+  - part1 → `'Always look on the '`
+  - part2 → `'bright side of life.'`
+  - cat → `'Always look on the bright side of life.'`
+- print_twice
+  - string → `'Always look on the bright side of life.'`
+- print
+  - ? → `'Always look on the bright side of life.'`
+:::
 
 The frames are arranged in a stack that indicates which function called
 which, and so on. Reading from the bottom, `print` was called by `print_twice`, which was called by `cat_twice`, which was called by `__main__` -- which is a special name for the topmost frame.
@@ -832,31 +807,18 @@ Sometimes refactoring is a sign that you have learned something.
 When we call `circle`, it calls `arc`, which calls `polyline`.
 We can use a stack diagram to show this sequence of function calls and the parameters for each one.
 
-```{code-cell}
-:tags: [hide-input]
-
-from diagram import make_binding, make_frame, Frame, Stack
-
-frame1 = make_frame(dict(radius=30), name='circle', loc='left')
-
-frame2 = make_frame(dict(radius=30, angle=360), name='arc', loc='left', dx=1.1)
-
-frame3 = make_frame(dict(n=60, length=3.04, angle=5.8),
-                    name='polyline', loc='left', dx=1.1, offsetx=-0.27)
-
-stack = Stack([frame1, frame2, frame3], dy=-0.4)
-```
-
-```{code-cell}
-:tags: [hide-input]
-
-from diagram import diagram, adjust
-
-width, height, x, y = [3.58, 1.31, 0.98, 1.06]
-ax = diagram(width, height)
-bbox = stack.draw(ax, x, y)
-#adjust(x, y, bbox)
-```
+:::{div}
+:class: stack-diagram
+- circle
+  - radius → 30
+- arc
+  - radius → 30
+  - angle → 360
+- polyline
+  - n → 30
+  - length → 6.28
+  - angle → 12
+:::
 
 Notice that the value of `angle` in `polyline` is different from the value of `angle` in `arc`.
 Parameters are local, which means you can use the same parameter name in different functions; it's a different variable in each function, and it can refer to a different value.

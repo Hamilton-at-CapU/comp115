@@ -15,7 +15,6 @@ Press **Start Python** to start Python in your browser and run the setup code fo
 # Sets up Python to run in your browser. In Colab or Jupyter it only loads the lesson's code.
 import sys
 if sys.platform == 'emscripten':
-    %pip install -q matplotlib
     # input() shows an answer box under the cell and waits for it
     from pyodide.http import open_url
     try:
@@ -66,7 +65,6 @@ def download(url):
     return filename
 
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/thinkpython.py')
-download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/diagram.py')
 download('https://raw.githubusercontent.com/Hamilton-at-CapU/comp115/main/modules/jupyturtle.py')
 
 import thinkpython
@@ -157,49 +155,34 @@ loop and easy to write with recursion.
 
 Here's a stack diagram that shows the frames created when we called `countdown` with `n = 3`.
 
-```{code-cell}
-from diagram import make_frame, Stack
-
-frames = []
-for n in [3,2,1,0]:
-    d = dict(n=n)
-    frame = make_frame(d, name='countdown', dy=-0.3, loc='left')
-    frames.append(frame)
-
-stack = Stack(frames, dy=-0.5)
-```
-
-```{code-cell}
-from diagram import diagram, adjust
-
-
-width, height, x, y = [1.74, 2.04, 1.05, 1.77]
-ax = diagram(width, height)
-bbox = stack.draw(ax, x, y)
-# adjust(x, y, bbox)
-```
+:::{div}
+:class: stack-diagram
+- countdown
+  - n → 3
+- countdown
+  - n → 2
+- countdown
+  - n → 1
+- countdown
+  - n → 0
+:::
 
 The four `countdown` frames have different values for the parameter `n`.
 The bottom of the stack, where `n=0`, is called the **base case**.
 It does not make a recursive call, so there are no more frames.
 
-```{code-cell}
-from diagram import make_frame, Stack
-from diagram import diagram, adjust
-
-frames = []
-for n in [2,1,0]:
-    d = dict(string='Hello', n=n)
-    frame = make_frame(d, name='print_n_times', dx=1.3, loc='left')
-    frames.append(frame)
-
-stack = Stack(frames, dy=-0.5)
-
-width, height, x, y = [3.53, 1.54, 1.54, 1.27]
-ax = diagram(width, height)
-bbox = stack.draw(ax, x, y)
-# adjust(x, y, bbox)
-```
+:::{div}
+:class: stack-diagram
+- print_n_times
+  - string → `'Hello'`
+  - n → 2
+- print_n_times
+  - string → `'Hello'`
+  - n → 1
+- print_n_times
+  - string → `'Hello'`
+  - n → 0
+:::
 
 ## Infinite recursion
 
@@ -311,43 +294,29 @@ process.
 
 The following figure shows the stack diagram for this sequence of function calls.
 
-```{code-cell}
-from diagram import Frame, Stack, make_binding
+:::{div}
+:class: stack-diagram
+- `__main__`
+  - (no variables)
+- factorial
+  - n → 3
+  - recurse → 2
+  - returns 6
+- factorial
+  - n → 2
+  - recurse → 1
+  - returns 2
+- factorial
+  - n → 1
+  - recurse → 1
+  - returns 1
+- factorial
+  - n → 0
+  - returns 1
+:::
 
-main = Frame([], name='__main__', loc='left')
-frames = [main]
-
-ns = 3, 2, 1
-recurses = 2, 1, 1
-results = 6, 2, 1
-
-for n, recurse, result in zip(ns, recurses, results):
-    binding1 = make_binding('n', n)
-    binding2 = make_binding('recurse', recurse)
-    frame = Frame([binding1, binding2],
-                  name='factorial', value=result,
-                  loc='left', dx=1.2)
-    frames.append(frame)
-
-binding1 = make_binding('n', 0)
-frame = Frame([binding1], name='factorial', value=1,
-              shim=1.2, loc='left', dx=1.4)
-frames.append(frame)
-
-stack = Stack(frames, dy=-0.45)
-```
-
-```{code-cell}
-from diagram import diagram, adjust
-
-width, height, x, y = [2.74, 2.26, 0.73, 2.05]
-ax = diagram(width, height)
-bbox = stack.draw(ax, x, y)
-# adjust(x, y, bbox)
-```
-
-The return values are shown being passed back up the stack.
-In each frame, the return value is the product of `n` and `recurse`.
+The last line in each box is the return value, which is passed back up the stack to the box above.
+In each frame that has both variables, the return value is the product of `n` and `recurse`.
 
 In the last frame, the local variable `recurse` does not exist because the branch that creates it does not run.
 

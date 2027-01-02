@@ -978,27 +978,18 @@ The return value is the first element, as would be expected from the return stat
 
 In this example, the parameter `alist` and the variable `letters` are aliases for the same object, so the state diagram looks like this:
 
-```{code-cell}
-from diagram import Bbox, make_list, adjust, Binding, Value, Frame, Stack, diagram
+:::{div}
+:class: stack-diagram
+- `__main__`
+  - letters → *list*
+- pop_first
+  - alist → *list*
 
-lst = make_list('abc', dy=-0.3, offsetx=0.1)
-binding1 = Binding(Value('letters'), draw_value=False)
-frame1 = Frame([binding1], name='__main__', loc='left')
-
-binding2 = Binding(Value('alist'), draw_value=False, dx=0.61, dy=0.35)
-frame2 = Frame([binding2], name='pop_first', loc='left', offsetx=0.08)
-
-stack = Stack([frame1, frame2], dx=-0.3, dy=-0.5)
-```
-
-```{code-cell}
-width, height, x, y = [2.04, 1.24, 1.06, 0.85]
-ax = diagram(width, height)
-bbox1 = stack.draw(ax, x, y)
-bbox2 = lst.draw(ax, x+0.5, y)
-bbox = Bbox.union([bbox1, bbox2])
-adjust(x, y, bbox)
-```
++ list
+  - 0 → `'a'`
+  - 1 → `'b'`
+  - 2 → `'c'`
+:::
 
 Passing a reference to an object as an argument to a function creates a form of aliasing.
 If the function modifies the object, those changes persist after the function is done.

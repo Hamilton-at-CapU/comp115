@@ -42,3 +42,4 @@ site:
   options:
     logo_text: COMP 115
     favicon: favicon.svg
+    style: site.css

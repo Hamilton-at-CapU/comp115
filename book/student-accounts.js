@@ -39,7 +39,7 @@
   // Changes are applied in order, so list a page's changes from the bottom up.
   // 'page' is the address the work was saved under: for a page in RENAMED, list a
   // change made after the renaming under its old addresses as well as its new one.
-  var VERSION = 5;
+  var VERSION = 6;
   var CELL_MOVES = [
     { v: 2, page: '/lesson03-conditionals', at: 67, by: -3 }, // "Keyboard input" removed
     { v: 3, page: '/lesson01-basics', at: 72, by: 4 },        // "The input function" examples made runnable
@@ -50,7 +50,21 @@
     { v: 4, page: '/lesson03-conditionals', at: 50, by: -23, to: '/lesson07-recursion', toAt: 1 },
     // Files moved from lesson 6 (now "Collections") to their own lesson
     { v: 5, page: '/lesson06-files-dictionaries', at: 81, by: -1 }, // writing the reversible words to a file removed
-    { v: 5, page: '/lesson06-files-dictionaries', at: 61, by: -5, to: '/lesson07-file-io', toAt: 1 }
+    { v: 5, page: '/lesson06-files-dictionaries', at: 61, by: -5, to: '/lesson07-file-io', toAt: 1 },
+    // The stack diagrams (and lesson 9's object diagram) are now text, not code cells
+    { v: 6, page: '/lesson02-functions', at: 66, by: -2 },
+    { v: 6, page: '/lesson02-functions', at: 21, by: -2 },
+    { v: 6, page: '/lesson05-sequences', at: 100, by: -2 },
+    { v: 6, page: '/lesson07-recursion', at: 15, by: -2 },
+    { v: 6, page: '/lesson07-recursion', at: 5, by: -3 },
+    { v: 6, page: '/lesson08-recursion', at: 15, by: -2 },
+    { v: 6, page: '/lesson08-recursion', at: 5, by: -3 },
+    { v: 6, page: '/lesson07-classes', at: 20, by: -2 },
+    { v: 6, page: '/lesson07-classes', at: 6, by: -2 },
+    { v: 6, page: '/lesson08-classes', at: 20, by: -2 },
+    { v: 6, page: '/lesson08-classes', at: 6, by: -2 },
+    { v: 6, page: '/lesson09-classes', at: 20, by: -2 },
+    { v: 6, page: '/lesson09-classes', at: 6, by: -2 }
   ];
 
   // Pages whose address changed: new address -> old one. Work saved under the
