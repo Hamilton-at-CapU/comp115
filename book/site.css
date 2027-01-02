@@ -1,0 +1,31 @@
+/* Styles for the COMP 115 site (loaded by "style" in myst.yml). */
+
+/* Stack diagrams, written in a lesson as a bulleted list:
+
+     :::{div}
+     :class: stack-diagram
+     - circle
+       - radius → 30
+     - arc
+       - radius → 30
+       - angle → 360
+     :::
+
+   Each function's name is shown beside a box holding its variables. Put
+   backticks around quoted strings and names like __main__. */
+.stack-diagram { margin: 1.5rem 0; }
+.stack-diagram ul { list-style: none; margin: 0; padding: 0; }
+.stack-diagram > ul { display: grid; grid-template-columns: max-content minmax(0, max-content); gap: 0.6rem 0.9rem; }
+.stack-diagram > ul > li { display: contents; }
+.stack-diagram li, .stack-diagram p { margin: 0; padding: 0; }
+.stack-diagram > ul > li > :first-child { padding-top: 0.45rem; text-align: right; font-weight: 600; }
+.stack-diagram > ul > li > ul {
+  grid-column: 2;
+  padding: 0.4rem 1rem;
+  border: 1px solid #a9c7ea;
+  border-radius: 0.6rem;
+  background: #eef5fd;
+}
+.stack-diagram code { font: inherit; color: inherit; background: none; padding: 0; white-space: pre-wrap; }
+.stack-diagram code::before, .stack-diagram code::after { content: none; }
+.dark .stack-diagram > ul > li > ul { border-color: #3d5f86; background: #1d2b3b; }

@@ -49,6 +49,11 @@ python -m http.server -d book/_build/html 8000
 
 - The script tags end in `?v=<hash of the file>` (added by `add_site_scripts.py`). GitHub Pages lets browsers keep files for 10 minutes, so without it a page can run a new script next to an old one after a deploy (a real bug: `input()` stopped at once).
 
+## Stack diagrams
+
+- Lesson 2's stack diagrams are text in the page, not Python: a nested bulleted list (function, then `name → value` lines) inside `:::{div}` with `:class: stack-diagram`. `book/site.css` (set by `style` in `myst.yml`, so `start` shows it too) draws the boxes; its comment has an example. Put backticks around quoted strings and `__main__`, or MyST makes curly quotes and bold text of them. Lessons 4, 5, 6, 8 and 9 still draw their diagrams with `modules/diagram.py`.
+- These were converted by hand in `book/`, so re-running the converter would undo them.
+
 ## Student accounts and saved work (Appwrite)
 
 - Appwrite Cloud, **Toronto region** (`https://tor.cloud.appwrite.io/v1`), Free plan, which allows **one database**. Everything goes in the `comp115` database: tables `progress` (saved code), `keystrokes` (lab recordings) and `submissions` (submitted labs). Add tables there; don't create a second database.
