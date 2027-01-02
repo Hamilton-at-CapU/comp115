@@ -30,7 +30,6 @@ project:
         - file: lessons/lesson10_review.md
     - title: Labs
       children:
-        - file: labs/Hello_World.md
         - file: labs/Trip_Planner.md
         - file: labs/Turtle_Polygons.md
         - file: labs/Depreciation.md

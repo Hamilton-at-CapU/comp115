@@ -62,7 +62,7 @@ python -m http.server -d book/_build/html 8000
 
 ### Keep saved-work IDs stable
 
-Saved work and recordings are keyed by **page ID** = `location.pathname` (e.g. `/hello-world`, or `/` for the home page; normalised in `currentPage()` in `student-accounts.js`). Within a page, saved code is matched to a cell by position and a hash of its original code.
+Saved work and recordings are keyed by **page ID** = `location.pathname` (e.g. `/trip-planner`, or `/` for the home page; normalised in `currentPage()` in `student-accounts.js`). Within a page, saved code is matched to a cell by position and a hash of its original code.
 
 So, unless the user accepts students losing saved work:
 - don't change `currentPage()`;
@@ -73,7 +73,7 @@ So, unless the user accepts students losing saved work:
 ## Keystroke recording
 
 - **Lab pages only**, and only for signed-in students. A red "● Typing recorded" label shows on those pages.
-- MyST drops the folder from URLs: `book/labs/Hello_World.md` is served at `/hello-world`, not `/labs/Hello_World`. So `add_site_scripts.py` writes the file names from `book/labs/` into `LAB_FILES` in the built `keystroke-recorder.js`, and `isLab()` compares the last URL segment against them ignoring case and punctuation. A new lab file is picked up automatically. (Matching on `/labs/` in the URL was a real bug: nothing was ever recorded.)
+- MyST drops the folder from URLs: `book/labs/Trip_Planner.md` is served at `/trip-planner`, not `/labs/Trip_Planner`. So `add_site_scripts.py` writes the file names from `book/labs/` into `LAB_FILES` in the built `keystroke-recorder.js`, and `isLab()` compares the last URL segment against them ignoring case and punctuation. A new lab file is picked up automatically. (Matching on `/labs/` in the URL was a real bug: nothing was ever recorded.)
 - `keystroke-replay.html` (at `https://comp115.ca/keystroke-replay.html`, not linked from the site) lets instructors replay recordings. It gets none of the injected scripts and reads the project ID from `student-accounts.js`.
 
 ## Lab submission
@@ -85,7 +85,7 @@ So, unless the user accepts students losing saved work:
 
 ## Testing
 
-- Test against the **real URL shapes** the deployed site produces (`/hello-world`, `/hello-world.html`, trailing slashes), not paths you assume from the folder layout. Build with `add_site_scripts.py` and look at the actual output, or check the live site.
+- Test against the **real URL shapes** the deployed site produces (`/trip-planner`, `/trip-planner.html`, trailing slashes), not paths you assume from the folder layout. Build with `add_site_scripts.py` and look at the actual output, or check the live site.
 - There is no test suite. For script changes, a Playwright run against the locally served build is the best check (Chromium is usually available).
 - Test `input()` in more than one browser engine. Chromium alone hides problems (Safari's engine enables the Run buttons before Python is connected).
 - Appwrite calls only work from a registered hostname, so sign-in and saving can't be fully tested from an arbitrary local port.
