@@ -204,7 +204,10 @@ def convert(src: Path, dst: Path, kind: str):
     print(f"{src.relative_to(ROOT)} -> {dst.relative_to(ROOT)}")
 
 
-SKIP = {"lesson00_introduction"}  # now book/index.md, edited by hand
+SKIP = {
+    "lesson00_introduction",  # now book/index.md, edited by hand
+    "Hello_World",  # lab removed from the site
+}
 # lessons named differently on the site: files and recursion have their own pages there,
 # lessons 7 and 8 (the notebooks have them in lessons 6 and 3)
 RENAMED = {

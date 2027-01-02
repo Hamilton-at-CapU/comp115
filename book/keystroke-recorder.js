@@ -30,7 +30,7 @@
   'use strict';
 
   // The lab pages. The site's addresses don't keep the labs/ folder
-  // (book/labs/Hello_World.md is served as /hello-world), so the build puts
+  // (book/labs/Trip_Planner.md is served as /trip-planner), so the build puts
   // the names of the files in book/labs/ here (workflow/add_site_scripts.py),
   // and a page is a lab if the last part of its address is one of them,
   // ignoring case and punctuation. An address with /labs/ in it also counts.

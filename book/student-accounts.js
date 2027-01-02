@@ -93,7 +93,7 @@
   }
 
   // A page's name in saved work and keystroke recordings: its address, such as
-  // '/hello-world', or '/' for the home page.
+  // '/trip-planner', or '/' for the home page.
   function currentPage() {
     return location.pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   }
